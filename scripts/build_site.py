@@ -3660,6 +3660,7 @@ def render_home(data: dict[str, Any]) -> str:
     under_review_count = len(data.get("manuscripts_under_review", []))
     highlights = [
         ("award", "Dissertation Fellowship", "College of Education, University of Alabama, 2026 to 2027"),
+        ("award", "AECT Young Researcher Award", "Research and Theory Division, 2026"),
         ("award", "AECT Addie Kinsinger Leadership Development Internship Award", "2024"),
         ("award", "Most Outstanding Graduate Student in Research", "Instructional Technology, 2025"),
         ("award", "Alabama Power Innovation and Technology Award", "2025"),
