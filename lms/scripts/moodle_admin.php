@@ -15,6 +15,13 @@
  *   php moodle_admin.php teststudent
  *       Creates (or resets) the "Test Student" account and prints its password.
  *
+ *   php moodle_admin.php scorm --spec=/tmp/lms/elearn.spec.json
+ *       Creates (or reuses) a course and adds one SCORM activity per package in the spec:
+ *       highest-grade scoring out of 100, pass mark 80, unlimited attempts, completion when the
+ *       package reports passed or completed. Running it again replaces the package inside an
+ *       existing activity and keeps learner attempts. Enables self-enrolment and enrols the
+ *       test student. The spec is produced by deploy_scorm.ps1.
+ *
  * The spec JSON is produced by deploy_moodle.ps1 from course.json.
  */
 
@@ -312,6 +319,139 @@ case 'postimport':
     out("DONE converted=$converted");
     break;
 
+case 'scorm':
+    require_once($CFG->dirroot . '/mod/scorm/lib.php');
+    require_once($CFG->dirroot . '/mod/scorm/locallib.php');
+    require_once($CFG->libdir . '/gradelib.php');
+    $spec = $options['spec'] ? json_decode(file_get_contents($options['spec']), true) : null;
+    if (!$spec || empty($spec['packages'])) { cli_error("--spec with a packages list is required"); }
+    \core\cron::setup_user();   // creating activities and draft files needs a real user (the admin)
+
+    $cat = $DB->get_record('course_categories', ['name' => $spec['category']]);
+    if (!$cat) { cli_error("category not found: {$spec['category']} (run setup first)"); }
+    $course = $DB->get_record('course', ['shortname' => $spec['shortname']]);
+    if (!$course) {
+        $course = create_course((object)[
+            'fullname' => $spec['fullname'], 'shortname' => $spec['shortname'], 'category' => $cat->id,
+            'summary' => $spec['summary'] ?? '', 'summaryformat' => FORMAT_HTML, 'format' => 'topics',
+            'numsections' => 1, 'visible' => 1, 'enablecompletion' => 1,
+        ]);
+        out("created course {$course->id}: {$course->fullname}");
+    } else {
+        out("course {$course->id} exists: {$course->fullname}");
+    }
+    course_create_sections_if_missing($course, [0, 1]);
+    $DB->set_field('course_sections', 'name', $spec['sectionname'] ?? 'Modules', ['course' => $course->id, 'section' => 1]);
+
+    $fs = get_file_storage();
+    $scormmodule = $DB->get_field('modules', 'id', ['name' => 'scorm'], MUST_EXIST);
+    $cfg = get_config('scorm');
+    $added = 0; $updated = 0;
+    foreach ($spec['packages'] as $p) {
+        if (!file_exists($p['file'])) { cli_error("package not found: {$p['file']}"); }
+        $filename = basename($p['file']);
+        $existing = $DB->get_record('scorm', ['course' => $course->id, 'name' => $p['name']]);
+        if ($existing) {
+            // Replace the package in place so learner attempts and grades are kept.
+            $cm = get_coursemodule_from_instance('scorm', $existing->id, $course->id, false, MUST_EXIST);
+            $ctx = context_module::instance($cm->id);
+            $fs->delete_area_files($ctx->id, 'mod_scorm', 'package');
+            $fs->create_file_from_pathname(['contextid' => $ctx->id, 'component' => 'mod_scorm', 'filearea' => 'package',
+                'itemid' => 0, 'filepath' => '/', 'filename' => $filename], $p['file']);
+            $existing->reference = $filename;
+            $existing->intro = $p['intro'] ?? $existing->intro;
+            $existing->timemodified = time();
+            $DB->update_record('scorm', $existing);
+            $existing->cmid = $cm->id;
+            $existing->cmidnumber = $cm->idnumber;
+            scorm_parse($existing, true);
+            $updated++;
+            out("updated package: {$p['name']}");
+            continue;
+        }
+
+        $draftid = file_get_unused_draft_itemid();
+        $fs->create_file_from_pathname(['contextid' => context_user::instance($USER->id)->id, 'component' => 'user',
+            'filearea' => 'draft', 'itemid' => $draftid, 'filepath' => '/', 'filename' => $filename], $p['file']);
+
+        $mod = new stdClass();
+        $mod->modulename = 'scorm';
+        $mod->module = $scormmodule;
+        $mod->course = $course->id;
+        $mod->section = 1;
+        $mod->visible = 1;
+        $mod->visibleoncoursepage = 1;
+        $mod->name = $p['name'];
+        $mod->intro = $p['intro'] ?? '';
+        $mod->introformat = FORMAT_HTML;
+        $mod->scormtype = SCORM_TYPE_LOCAL;
+        $mod->packagefile = $draftid;
+        $mod->updatefreq = 0;
+        // Appearance: play inside the Moodle page, no table of contents (each package is one SCO).
+        $mod->popup = 0;
+        $mod->width = $cfg->framewidth ?? 100;
+        $mod->height = $cfg->frameheight ?? 500;
+        $mod->displayattemptstatus = $cfg->displayattemptstatus ?? 1;
+        $mod->displaycoursestructure = 0;
+        $mod->skipview = 0;
+        $mod->hidebrowse = 1;
+        $mod->hidetoc = SCORM_TOC_DISABLED;
+        $mod->nav = 0;
+        $mod->navpositionleft = -100;
+        $mod->navpositiontop = -100;
+        $mod->auto = 0;
+        $mod->autocommit = $cfg->autocommit ?? 0;
+        $mod->timeopen = 0;
+        $mod->timeclose = 0;
+        // Grading: highest grade out of 100, unlimited attempts.
+        $mod->grademethod = 1;          // GRADEHIGHEST
+        $mod->maxgrade = 100;
+        $mod->maxattempt = 0;
+        $mod->whatgrade = 0;            // HIGHESTATTEMPT
+        $mod->forcecompleted = 0;
+        $mod->forcenewattempt = 0;
+        $mod->lastattemptlock = 0;
+        $mod->masteryoverride = 1;
+        // Completion: the package reports passed (2) or completed (4).
+        $mod->completion = COMPLETION_TRACKING_AUTOMATIC;
+        $mod->completionview = 0;
+        $mod->completionstatusrequired = 6;
+        $mod->completionscorerequired = null;
+        $mod->completionstatusallscos = 0;
+        $mod->cmidnumber = ''; $mod->groupmode = 0; $mod->groupingid = 0;
+        $info = add_moduleinfo($mod, $course);
+
+        $gi = grade_item::fetch(['itemtype' => 'mod', 'itemmodule' => 'scorm', 'iteminstance' => $info->instance, 'courseid' => $course->id]);
+        if ($gi) { $gi->gradepass = (float)($spec['passmark'] ?? 80); $gi->update(); }
+        $added++;
+        out("added SCORM activity: {$p['name']} (cm {$info->coursemodule})");
+    }
+
+    // Self enrolment (with key if given) and the test student, as for the cartridge courses.
+    $self = enrol_get_plugin('self');
+    $instances = enrol_get_instances($course->id, false);
+    $selfinst = null;
+    foreach ($instances as $i) { if ($i->enrol === 'self') { $selfinst = $i; } }
+    if (!$selfinst && $self) { $selfinst = $DB->get_record('enrol', ['id' => $self->add_default_instance($course)]); }
+    if ($selfinst) {
+        $DB->update_record('enrol', (object)['id' => $selfinst->id, 'status' => ENROL_INSTANCE_ENABLED,
+            'password' => $spec['enrolkey'] ?? '', 'customint6' => 1]);
+        out("self-enrolment enabled" . (!empty($spec['enrolkey']) ? " with key" : ""));
+    }
+    $student = $DB->get_record('user', ['username' => 'teststudent', 'deleted' => 0]);
+    if ($student) {
+        $studentrole = $DB->get_field('role', 'id', ['shortname' => 'student']);
+        $manual = enrol_get_plugin('manual');
+        foreach (enrol_get_instances($course->id, false) as $i) {
+            if ($i->enrol === 'manual') { $manual->enrol_user($i, $student->id, $studentrole); out("enrolled teststudent"); }
+        }
+    }
+
+    rebuild_course_cache($course->id, true);
+    purge_all_caches();
+    out("SCORM_DONE course={$course->id} added=$added updated=$updated");
+    break;
+
 default:
-    out("commands: setup [--logo=path] | postimport --course=<fullname> --spec=<json> | teststudent");
+    out("commands: setup [--logo=path] | postimport --course=<fullname> --spec=<json> | teststudent | scorm --spec=<json>");
 }

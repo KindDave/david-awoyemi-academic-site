@@ -1,0 +1,178 @@
+{
+  "jobsite-walkthrough/s4_1": {
+    "hash": "258fc4282ffa96e2",
+    "seconds": 11.468
+  },
+  "jobsite-walkthrough/s4_11": {
+    "hash": "97fb67604063a4e0",
+    "seconds": 8.053
+  },
+  "jobsite-walkthrough/s4_2": {
+    "hash": "811518647cda82f7",
+    "seconds": 9.303
+  },
+  "jobsite-walkthrough/s4_3": {
+    "hash": "efbb0f711f07c9ed",
+    "seconds": 3.609
+  },
+  "jobsite-walkthrough/s4_4": {
+    "hash": "7784bb196a05afdb",
+    "seconds": 7.688
+  },
+  "jobsite-walkthrough/s4_5": {
+    "hash": "12a423fd7fa8c81e",
+    "seconds": 6.579
+  },
+  "jobsite-walkthrough/s4_7": {
+    "hash": "e30c6d709bf128c6",
+    "seconds": 14.613
+  },
+  "performance-conversation/s1_1": {
+    "hash": "291d6279a5c86b18",
+    "seconds": 9.903
+  },
+  "performance-conversation/s1_10": {
+    "hash": "6597ae8749043046",
+    "seconds": 9.838
+  },
+  "performance-conversation/s1_11": {
+    "hash": "56feab8e8595e8b3",
+    "seconds": 11.838
+  },
+  "performance-conversation/s1_2": {
+    "hash": "2509eef33693ac2d",
+    "seconds": 12.208
+  },
+  "performance-conversation/s1_3": {
+    "hash": "1102aba46fcc81f9",
+    "seconds": 12.698
+  },
+  "performance-conversation/s1_4": {
+    "hash": "1de45c45e199bd8b",
+    "seconds": 7.703
+  },
+  "performance-conversation/s1_5": {
+    "hash": "3c823f4cc42b2caf",
+    "seconds": 12.328
+  },
+  "performance-conversation/s1_6": {
+    "hash": "14381700ea047caa",
+    "seconds": 3.069
+  },
+  "performance-conversation/s1_6b": {
+    "hash": "178f71f9e344dc13",
+    "seconds": 4.159
+  },
+  "performance-conversation/s1_6c": {
+    "hash": "89c6b242e64780a5",
+    "seconds": 7.649
+  },
+  "performance-conversation/s1_7_hi": {
+    "hash": "95355d3612e2692a",
+    "seconds": 10.708
+  },
+  "performance-conversation/s1_7_lo": {
+    "hash": "a54be174e7855202",
+    "seconds": 5.449
+  },
+  "performance-conversation/s1_7b": {
+    "hash": "b1a679c167ac525a",
+    "seconds": 4.424
+  },
+  "performance-conversation/s1_7c": {
+    "hash": "3f100082333c54aa",
+    "seconds": 3.019
+  },
+  "performance-conversation/s1_9a": {
+    "hash": "2d574417123ff630",
+    "seconds": 11.313
+  },
+  "performance-conversation/s1_9b": {
+    "hash": "d38d48bf79f0cefe",
+    "seconds": 7.069
+  },
+  "performance-conversation/s1_9c": {
+    "hash": "0af3064d06b464ff",
+    "seconds": 9.073
+  },
+  "phishing-simulation/s3_1": {
+    "hash": "9d8eaac06bcc9c0f",
+    "seconds": 12.428
+  },
+  "phishing-simulation/s3_2": {
+    "hash": "79b7a8113675d1b2",
+    "seconds": 12.283
+  },
+  "phishing-simulation/s3_3": {
+    "hash": "103f6fea1c82b2ec",
+    "seconds": 5.449
+  },
+  "phishing-simulation/s3_4": {
+    "hash": "abeff69facbcde72",
+    "seconds": 3.244
+  },
+  "phishing-simulation/s3_4_step1": {
+    "hash": "7ed784840732ef3d",
+    "seconds": 12.792
+  },
+  "phishing-simulation/s3_4_step2": {
+    "hash": "7cfdf78fbc4a690d",
+    "seconds": 8.203
+  },
+  "phishing-simulation/s3_4_step3": {
+    "hash": "cefaa28e86ccf668",
+    "seconds": 5.784
+  },
+  "phishing-simulation/s3_4_step4": {
+    "hash": "996cbfbd5dc6baf2",
+    "seconds": 4.749
+  },
+  "phishing-simulation/s3_9": {
+    "hash": "55b3037820622c5d",
+    "seconds": 7.748
+  },
+  "suspected-ai-use/s2_1": {
+    "hash": "3c3d91029a26b4e8",
+    "seconds": 15.612
+  },
+  "suspected-ai-use/s2_10": {
+    "hash": "a1076476aec4d472",
+    "seconds": 8.318
+  },
+  "suspected-ai-use/s2_2": {
+    "hash": "871dfea54bc4ad5a",
+    "seconds": 7.838
+  },
+  "suspected-ai-use/s2_3": {
+    "hash": "7ee33a6e1165fa2a",
+    "seconds": 12.228
+  },
+  "suspected-ai-use/s2_4a": {
+    "hash": "226ad3c4430f8b40",
+    "seconds": 7.893
+  },
+  "suspected-ai-use/s2_5b": {
+    "hash": "b2af4c24de414710",
+    "seconds": 3.899
+  },
+  "suspected-ai-use/s2_6": {
+    "hash": "92a42f109f5a2895",
+    "seconds": 19.941
+  },
+  "suspected-ai-use/s2_6_lo": {
+    "hash": "fcc08d09837ec403",
+    "seconds": 3.914
+  },
+  "suspected-ai-use/s2_8a": {
+    "hash": "0d9725ed85c62a25",
+    "seconds": 8.518
+  },
+  "suspected-ai-use/s2_8b": {
+    "hash": "df80926a79e72550",
+    "seconds": 6.539
+  },
+  "suspected-ai-use/s2_8c": {
+    "hash": "b05d7773be7623d4",
+    "seconds": 7.113
+  }
+}

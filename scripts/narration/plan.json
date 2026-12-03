@@ -1,0 +1,424 @@
+{
+  "note": "Narration scripts come from the Narration (audio) rows of the Storyline 360 storyboards in elearning/docs. Edit text here, then run: python scripts/narrate_elearning.py",
+  "modules": {
+    "performance-conversation": {
+      "storyboard": "Lesson1_Performance_Conversation_Branching_Scenario.docx",
+      "voices": {
+        "narrator": "Microsoft Zira Desktop",
+        "character": "Microsoft David Desktop"
+      },
+      "clips": [
+        {
+          "id": "s1_1",
+          "slide": "s1_1",
+          "storyboard": "1.1",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "You've noticed a problem on your team, and you know you need to talk about it. The meeting is in an hour. How will you handle it?"
+        },
+        {
+          "id": "s1_2",
+          "slide": "s1_2",
+          "storyboard": "1.2",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "In this scenario you play Jordan, a new team lead. You'll make three key choices. Each one affects how Sam responds and how things look a month from now."
+        },
+        {
+          "id": "s1_3",
+          "slide": "s1_3",
+          "storyboard": "1.3",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Sam has been one of your most reliable analysts for four years. Over the past three weeks, though, three deliverables came in late, and the client has noticed."
+        },
+        {
+          "id": "s1_4",
+          "slide": "s1_4",
+          "storyboard": "1.4",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Good preparation starts with separating what you observed from what you are guessing. Sort your notes."
+        },
+        {
+          "id": "s1_5",
+          "slide": "s1_5",
+          "storyboard": "1.5",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "One simple structure for raising a concern is SBI: describe the situation, the specific behavior, and its impact. Then invite the other person in.",
+          "say": "One simple structure for raising a concern is S B I: describe the situation, the specific behavior, and its impact. Then invite the other person in."
+        },
+        {
+          "id": "s1_6",
+          "slide": "s1_6",
+          "storyboard": "1.6",
+          "voice": "character",
+          "speaker": "Sam",
+          "text": "Hey, you wanted to chat?"
+        },
+        {
+          "id": "s1_6b",
+          "slide": "s1_6b",
+          "storyboard": "1.6B",
+          "voice": "character",
+          "speaker": "Sam",
+          "text": "All good. Busy, but good."
+        },
+        {
+          "id": "s1_6c",
+          "slide": "s1_6c",
+          "storyboard": "1.6C",
+          "voice": "character",
+          "speaker": "Sam",
+          "text": "Sloppy? I've been here four years. Three late reports and suddenly my work is sloppy?"
+        },
+        {
+          "id": "s1_7_hi",
+          "slide": "s1_7",
+          "storyboard": "1.7",
+          "voice": "character",
+          "speaker": "Sam",
+          "text": "You're right, and I'm sorry. My dad's been in and out of the hospital this month and I've been covering a lot at home. I didn't want to make it a big deal.",
+          "when": [
+            {
+              "op": ">=",
+              "value": "50",
+              "var": "Trust"
+            }
+          ]
+        },
+        {
+          "id": "s1_7_lo",
+          "slide": "s1_7",
+          "storyboard": "1.7",
+          "voice": "character",
+          "speaker": "Sam",
+          "text": "Look, I've had family stuff going on. It's handled.",
+          "when": [
+            {
+              "op": "<",
+              "value": "50",
+              "var": "Trust"
+            }
+          ]
+        },
+        {
+          "id": "s1_7b",
+          "slide": "s1_7b",
+          "storyboard": "1.7B",
+          "voice": "character",
+          "speaker": "Sam",
+          "text": "Really? Thanks, that helps a lot."
+        },
+        {
+          "id": "s1_7c",
+          "slide": "s1_7c",
+          "storyboard": "1.7C",
+          "voice": "character",
+          "speaker": "Sam",
+          "text": "Okay. Noted."
+        },
+        {
+          "id": "s1_9a",
+          "slide": "s1_9a",
+          "storyboard": "1.9A",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Thirty days later, the work is back on track, and Sam brought you a problem before it became a crisis. That is what trust looks like on a team."
+        },
+        {
+          "id": "s1_9b",
+          "slide": "s1_9b",
+          "storyboard": "1.9B",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Things improved, but something is missing. Let's look at what shaped this outcome."
+        },
+        {
+          "id": "s1_9c",
+          "slide": "s1_9c",
+          "storyboard": "1.9C",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "The performance problem wasn't solved, and you lost an experienced analyst. Let's look at the choices that led here."
+        },
+        {
+          "id": "s1_10",
+          "slide": "s1_10",
+          "storyboard": "1.10",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Here's your path compared with the model. Notice how each choice moved trust and clarity. Strong outcomes need both."
+        },
+        {
+          "id": "s1_11",
+          "slide": "s1_11",
+          "storyboard": "1.11",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Use the planner before your next conversation. The goal isn't a perfect script. It's a clear, respectful conversation that ends with a plan."
+        }
+      ]
+    },
+    "suspected-ai-use": {
+      "storyboard": "Lesson2_Suspected_AI_Use_Branching_Scenario.docx",
+      "voices": {
+        "narrator": "Microsoft Zira Desktop",
+        "character": "Microsoft David Desktop"
+      },
+      "clips": [
+        {
+          "id": "s2_1",
+          "slide": "s2_1",
+          "storyboard": "2.1",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "It's week eight. You're grading essays, and one stops you. It's polished, fluent, and doesn't sound like this student at all. Then the detector flags it. What do you do?"
+        },
+        {
+          "id": "s2_2",
+          "slide": "s2_2",
+          "storyboard": "2.2",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Take a moment to think about your own experience. Then step into Dr. Morgan Ellis's office.",
+          "say": "Take a moment to think about your own experience. Then step into Doctor Morgan Ellis's office."
+        },
+        {
+          "id": "s2_3",
+          "slide": "s2_3",
+          "storyboard": "2.3",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Alex is engaged in class and asks good questions. Alex's week-three essay had strong ideas but many grammar errors. This one reads very differently."
+        },
+        {
+          "id": "s2_4a",
+          "slide": "s2_4a",
+          "storyboard": "2.4A",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Evidence rarely points in one direction. Look at each item and notice what it does and does not tell you."
+        },
+        {
+          "id": "s2_5b",
+          "slide": "s2_5b",
+          "storyboard": "2.5B",
+          "voice": "character",
+          "speaker": "Alex",
+          "text": "I don't understand. I wrote it."
+        },
+        {
+          "id": "s2_6",
+          "slide": "s2_6",
+          "storyboard": "2.6",
+          "voice": "character",
+          "speaker": "Alex",
+          "text": "I wrote the whole draft myself. My grammar is not good, so I put my paragraphs into an AI tool and asked it to fix the grammar and make it flow better. Then I changed some parts back. I didn't think that counted as AI writing it. The syllabus said brainstorming was okay.",
+          "say": "I wrote the whole draft myself. My grammar is not good, so I put my paragraphs into an A I tool and asked it to fix the grammar and make it flow better. Then I changed some parts back. I didn't think that counted as A I writing it. The syllabus said brainstorming was okay."
+        },
+        {
+          "id": "s2_6_lo",
+          "slide": "s2_6",
+          "storyboard": "2.6",
+          "voice": "character",
+          "speaker": "Alex",
+          "text": "Honestly, I'm scared to say anything now.",
+          "when": [
+            {
+              "op": "<",
+              "value": "40",
+              "var": "Fairness"
+            }
+          ],
+          "after": "s2_6"
+        },
+        {
+          "id": "s2_8a",
+          "slide": "s2_8a",
+          "storyboard": "2.8A",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "You protected the integrity of the course and treated Alex fairly, and the whole class now has clearer expectations."
+        },
+        {
+          "id": "s2_8b",
+          "slide": "s2_8b",
+          "storyboard": "2.8B",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "The immediate situation ended quietly, but the underlying problem didn't go away."
+        },
+        {
+          "id": "s2_8c",
+          "slide": "s2_8c",
+          "storyboard": "2.8C",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "The process found in Alex's favor, and a student who was engaged in your course has stepped away."
+        },
+        {
+          "id": "s2_10",
+          "slide": "s2_10",
+          "storyboard": "2.10",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Most cases like Alex's start with an unclear expectation. Take a few minutes to make yours clear."
+        }
+      ]
+    },
+    "phishing-simulation": {
+      "storyboard": "Lesson3_Phishing_Inbox_Simulation.docx",
+      "voices": {
+        "narrator": "Microsoft Zira Desktop"
+      },
+      "clips": [
+        {
+          "id": "s3_1",
+          "slide": "s3_1",
+          "storyboard": "3.1",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "It looks like your principal needs a favor. It's friendly, it's urgent, and it's probably not your principal. In this lesson, you'll learn to spot the difference."
+        },
+        {
+          "id": "s3_2",
+          "slide": "s3_2",
+          "storyboard": "3.2",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "One compromised account can expose student records or redirect a paycheck. And with AI writing tools, phishing emails no longer give themselves away with typos.",
+          "say": "One compromised account can expose student records or redirect a paycheck. And with A I writing tools, phishing emails no longer give themselves away with typos."
+        },
+        {
+          "id": "s3_3",
+          "slide": "s3_3",
+          "storyboard": "3.3",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Select each tab to see where that red flag shows up in a real message."
+        },
+        {
+          "id": "s3_4",
+          "slide": "s3_4",
+          "storyboard": "3.4",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Watch how to check this message."
+        },
+        {
+          "id": "s3_4_step1",
+          "slide": "s3_4",
+          "storyboard": "3.4",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "First, click the sender's name. The display name says Riverbend Benefits, but the address ends in riverbend-benefits.net, not our district domain.",
+          "say": "First, click the sender's name. The display name says Riverbend Benefits, but the address ends in riverbend dash benefits dot net, not our district domain.",
+          "layer": "Lw0"
+        },
+        {
+          "id": "s3_4_step2",
+          "slide": "s3_4",
+          "storyboard": "3.4",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Next, hover over the button without clicking. The real link goes to a login page on a different site.",
+          "layer": "Lw1"
+        },
+        {
+          "id": "s3_4_step3",
+          "slide": "s3_4",
+          "storyboard": "3.4",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Notice the pressure: enroll in 24 hours or lose coverage.",
+          "layer": "Lw2"
+        },
+        {
+          "id": "s3_4_step4",
+          "slide": "s3_4",
+          "storyboard": "3.4",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Three red flags. Click Report Phish.",
+          "layer": "Lw3"
+        },
+        {
+          "id": "s3_9",
+          "slide": "s3_9",
+          "storyboard": "3.9",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Anyone can be fooled. What matters most is reporting quickly so IT can contain the problem.",
+          "say": "Anyone can be fooled. What matters most is reporting quickly so I T can contain the problem."
+        }
+      ]
+    },
+    "jobsite-walkthrough": {
+      "storyboard": "Lesson4_Focus_Four_Jobsite_Walkthrough.docx",
+      "voices": {
+        "narrator": "Microsoft David Desktop"
+      },
+      "clips": [
+        {
+          "id": "s4_1",
+          "slide": "s4_1",
+          "storyboard": "4.1",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Every shift starts the same way: you walk onto a site that changed since yesterday. The question is whether you'll see what changed before it hurts someone."
+        },
+        {
+          "id": "s4_2",
+          "slide": "s4_2",
+          "storyboard": "4.2",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Four hazards account for the majority of construction fatalities. Learn to see them and you protect yourself and your crew."
+        },
+        {
+          "id": "s4_3",
+          "slide": "s4_3",
+          "storyboard": "4.3",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Select each tab to see an example."
+        },
+        {
+          "id": "s4_4",
+          "slide": "s4_4",
+          "storyboard": "4.4",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Zone one is elevated work. Take your time and scan the whole scene, top to bottom."
+        },
+        {
+          "id": "s4_5",
+          "slide": "s4_5",
+          "storyboard": "4.5",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Zone two has excavation and heavy equipment. Look up as well as down."
+        },
+        {
+          "id": "s4_7",
+          "slide": "s4_7",
+          "storyboard": "4.7",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Recognizing a hazard is half the job. When you choose a control, start at the top of the hierarchy. PPE matters, but it's the last line of defense, not the first.",
+          "say": "Recognizing a hazard is half the job. When you choose a control, start at the top of the hierarchy. P P E matters, but it's the last line of defense, not the first."
+        },
+        {
+          "id": "s4_11",
+          "slide": "s4_11",
+          "storyboard": "4.11",
+          "voice": "narrator",
+          "speaker": "",
+          "text": "Make this scan a habit at the start of every shift. You have the right and the responsibility to speak up."
+        }
+      ]
+    }
+  }
+}

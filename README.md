@@ -56,6 +56,23 @@ deploys the site about a minute later.
 - From a terminal: `python scripts/sync_cv.py --dry-run` previews without
   changing anything; `--yes` skips the prompt; `--no-push` commits locally.
 
+## eLearning modules: narration and Moodle
+
+The four interactive modules in `elearning/` are OpenStory exports. Two scripts finish them.
+
+**Narration.** `python scripts/narrate_elearning.py` reads `scripts/narration/plan.json`
+(the Narration rows of the storyboards in `elearning/docs`), synthesizes each clip with the
+Windows speech synthesizer, and attaches the audio and its captions to both the web version
+and the SCORM package of every module. Run it again after every fresh export from OpenStory,
+because an export does not carry the narration. To use a recorded voice, replace the matching
+file in `scripts/narration/audio/<module>/<clip>.mp3` and run the script again.
+
+**Moodle.** `powershell -File lms/scripts/start_moodle.ps1` starts Docker Desktop and the
+Moodle stack at http://localhost:8080 (it also clears the stale Docker socket files that
+block startup after an unclean shutdown). `powershell -File lms/scripts/deploy_scorm.ps1`
+then adds the SCORM packages to the course "Interactive eLearning Modules" (ELEARN). Run it
+again after changing a package: activities are updated in place and attempts are kept.
+
 ## Suggested update loop
 
 1. Edit `David_CV.docx`.
