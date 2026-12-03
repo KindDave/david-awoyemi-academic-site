@@ -12,14 +12,14 @@ Purpose: give whoever prepares David Awoyemi's job materials (CV, resume, cover 
 
 ## 2. Facts about the project (as of 2026-09-17)
 
-**The platform ("David Awoyemi Learning Studio")**
+**The platform ("Edukenda Learning Studio")**
 
 - A self-hosted learning management system on Moodle 4.5 LTS, deployed with Docker Compose (Moodle, MariaDB, Caddy reverse proxy with automatic HTTPS). Running and verified locally; production configuration prepared for a `learn.davidawoyemi.net` deployment.
 - Site branded to match his academic website (theme colours, logo, Crimson Pro and Atkinson Hyperlegible typography), four course categories, self-enrolment with keys, test-student account.
 - An authoring pipeline he owns: courses are written as structured source files (Markdown pages, JSON quizzes, a JSON course map) and compiled by a Python builder into **IMS Common Cartridge 1.1** packages with **QTI 1.2** assessments, which import into Moodle, Canvas, and Blackboard. The builder also produces a browser preview of every course.
 - A scripted deployment (PowerShell plus two PHP admin scripts run inside the Moodle container) that brands the site, creates categories, restores the cartridges from the command line (Moodle's own CLI cannot restore cartridges; he ships a working replacement), converts assignment pages into graded Assignment activities with the right points, sets quiz and forum options, and enrols a test student. Re-runnable from a fresh clone.
 - A video pipeline: narration scripts are rendered into branded slide videos with WebVTT captions and Markdown transcripts (24 videos, about 107 minutes total), embedded in the courses.
-- Public showcase at **https://www.davidawoyemi.net/learn/** (catalog, full course previews with videos and quizzes, downloadable course packages) and a "Learning Studio" section on **https://www.davidawoyemi.net/portfolio.html**. Published through the site's GitHub Actions deployment.
+- Public showcase at **https://www.davidawoyemi.net/learn/** (catalog, full course previews with videos and quizzes, downloadable course packages) and an "Edukenda Learning Studio" section on **https://www.davidawoyemi.net/portfolio.html**. Published through the site's GitHub Actions deployment.
 
 **The courses (both complete, imported and verified in Moodle)**
 
@@ -55,7 +55,7 @@ GENAI 101 grows out of the Arts-Integrated GenAI Literacy Development Program he
 **INSTRUCTIONAL DESIGN EXPERIENCE (new entry, place first)**
 
 ```
-Designer and Developer, David Awoyemi Learning Studio (self-hosted LMS)	Sept. 2026-present
+Designer and Developer, Edukenda Learning Studio (self-hosted LMS)	Sept. 2026-present
 Independent project; Moodle 4.5, Docker, IMS Common Cartridge, GitHub Actions
 Designed and deployed a self-hosted learning management system with a course-authoring pipeline that compiles structured source files into IMS Common Cartridge packages importable into Moodle, Canvas, and Blackboard, and a scripted deployment that restores, configures, and enrols courses from the command line.
 Built two complete online courses (86 activities, 21 rubrics and quizzes, 24 captioned videos) to a WCAG 2.2 AA and UDL content standard, including GENAI 101, developed from the arts-integrated GenAI literacy program delivered to pre-service teachers in 2025, and ID 553, a graduate introduction to instructional design with two original case studies.

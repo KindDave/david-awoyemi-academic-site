@@ -1,4 +1,4 @@
-# LMS Design: David Awoyemi Learning Studio
+# LMS Design: Edukenda Learning Studio
 
 This document is the design specification for the learning management system (LMS) that hosts David Awoyemi's online instructional courses. It records the platform decision, the architecture, the branding, the course template standard every course follows, and the quality checklist used before a course is published.
 
@@ -62,7 +62,7 @@ The LMS carries the same identity as the academic website so the two read as one
 
 | Element | Value |
 | --- | --- |
-| Site name | David Awoyemi Learning Studio |
+| Site name | Edukenda Learning Studio |
 | Logo | `assets/images/brand-logo.png` from the website repository |
 | Primary color (Boost theme "Brand colour") | `#0f2d6b` (navy) |
 | Accent | `#c3902f` (gold) |

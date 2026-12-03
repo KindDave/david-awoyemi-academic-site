@@ -23,7 +23,7 @@ ROOT_STYLES = ROOT / "styles.css"
 ASSET_DIR = ROOT / "assets"
 DIST_ASSET_DIR = DIST_DIR / "assets"
 
-# Learning Studio: the LMS courses in lms/ are published as static previews at /learn/.
+# Edukenda Learning Studio: the LMS courses in lms/ are published as static previews at /learn/.
 LMS_DIR = ROOT / "lms"
 LMS_COURSES_DIR = LMS_DIR / "courses"
 LMS_SCRIPTS_DIR = LMS_DIR / "scripts"
@@ -3296,7 +3296,7 @@ def add_section_anchors(body: str) -> str:
 def validate_nav_anchors(active: str, body: str) -> None:
     anchors = [anchor for _label, anchor in NAV_MENUS.get(active, [])]
     missing = [anchor for anchor in anchors if f'id="{anchor}"' not in body]
-    # A secondary page (such as the Learning Studio showcase) reuses a tab
+    # A secondary page (such as the Edukenda Learning Studio showcase) reuses a tab
     # highlight without carrying that page's sections; only flag partial gaps.
     if missing and len(missing) != len(anchors):
         raise ValueError(f"Navigation menu for '{active}' points at missing section ids: {', '.join(missing)}")

@@ -1,4 +1,4 @@
-# David Awoyemi Learning Studio (LMS)
+# Edukenda Learning Studio (LMS)
 
 A self-hosted Moodle learning management system plus an authoring pipeline that turns Markdown and JSON course sources into importable course packages.
 
