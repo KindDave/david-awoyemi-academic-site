@@ -10,6 +10,7 @@ http.server does not, so use this instead when previewing locally:
 from __future__ import annotations
 
 import os
+import re
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -31,9 +32,51 @@ class CleanURLHandler(SimpleHTTPRequestHandler):
                 return candidate
         return full
 
+    def send_head(self):
+        """Honour single byte-range requests, as GitHub Pages does. Browsers need this to
+        seek inside audio and video; without it a seek restarts the file from zero."""
+        header = self.headers.get("Range", "")
+        match = re.fullmatch(r"bytes=(\d*)-(\d*)", header.strip())
+        path = self.translate_path(self.path)
+        if not match or not os.path.isfile(path) or not (match.group(1) or match.group(2)):
+            return super().send_head()
+        size = os.path.getsize(path)
+        if match.group(1):
+            start = int(match.group(1))
+            end = min(int(match.group(2)), size - 1) if match.group(2) else size - 1
+        else:                                   # "bytes=-N": the last N bytes
+            start, end = max(0, size - int(match.group(2))), size - 1
+        if start >= size or start > end:
+            self.send_error(416, "Requested Range Not Satisfiable")
+            return None
+        handle = open(path, "rb")
+        handle.seek(start)
+        self.send_response(206)
+        self.send_header("Content-Type", self.guess_type(path))
+        self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.send_header("Content-Length", str(end - start + 1))
+        self.send_header("Last-Modified", self.date_time_string(os.path.getmtime(path)))
+        self.end_headers()
+        self._remaining = end - start + 1
+        return handle
+
+    def copyfile(self, source, outputfile) -> None:
+        remaining = getattr(self, "_remaining", None)
+        if remaining is None:
+            super().copyfile(source, outputfile)
+            return
+        self._remaining = None
+        while remaining > 0:
+            chunk = source.read(min(64 * 1024, remaining))
+            if not chunk:
+                break
+            outputfile.write(chunk)
+            remaining -= len(chunk)
+
     def end_headers(self) -> None:
         # Always revalidate so edits show up on the next reload.
         self.send_header("Cache-Control", "no-cache")
+        self.send_header("Accept-Ranges", "bytes")
         super().end_headers()
 
 

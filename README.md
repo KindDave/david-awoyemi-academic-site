@@ -60,12 +60,17 @@ deploys the site about a minute later.
 
 The four interactive modules in `elearning/` are OpenStory exports. Two scripts finish them.
 
-**Narration.** `python scripts/narrate_elearning.py` reads `scripts/narration/plan.json`
-(the Narration rows of the storyboards in `elearning/docs`), synthesizes each clip with the
-Windows speech synthesizer, and attaches the audio and its captions to both the web version
-and the SCORM package of every module. Run it again after every fresh export from OpenStory,
-because an export does not carry the narration. To use a recorded voice, replace the matching
-file in `scripts/narration/audio/<module>/<clip>.mp3` and run the script again.
+**Narration and sound.** `python scripts/narrate_elearning.py` reads `scripts/narration/plan.json`
+(narration text from the Narration rows of the storyboards in `elearning/docs`, sound cues from
+their Audio lines) and attaches narration with captions, feedback sounds, and the ambient jobsite
+sound with its mute toggle to both the web version and the SCORM package of every module. Run it
+again after every fresh export from OpenStory, because an export does not carry any of this.
+
+The voice is Kokoro, a free neural voice model (Apache 2.0) that runs on this computer. Set it up
+once with `powershell -File scripts/narration/setup_voice.ps1` (about 340 MB, stored outside
+OneDrive). Without it the script falls back to the built-in Windows voices. Voices and reading
+speed are set in the plan. To use a recorded voice, replace the matching file in
+`scripts/narration/audio/<module>/<clip>.mp3` and run the script again without `--force`.
 
 **Moodle.** `powershell -File lms/scripts/start_moodle.ps1` starts Docker Desktop and the
 Moodle stack at http://localhost:8080 (it also clears the stale Docker socket files that

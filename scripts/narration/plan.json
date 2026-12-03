@@ -1,11 +1,54 @@
 {
-  "note": "Narration scripts come from the Narration (audio) rows of the Storyline 360 storyboards in elearning/docs. Edit text here, then run: python scripts/narrate_elearning.py",
+  "note": "Audio plan for the eLearning modules. Narration text comes from the Narration (audio) rows of the Storyline 360 storyboards in elearning/docs; sound cues come from their Audio lines. Edit here, then run: python scripts/narrate_elearning.py",
+  "engine": "kokoro",
+  "speed": {
+    "narrator": 0.9,
+    "character": 0.97
+  },
+  "effects": {
+    "correct": {
+      "file": "sfx-correct.mp3",
+      "alt": "Correct answer chime",
+      "caption": "[Chime: correct]",
+      "volume": 0.7,
+      "seconds": 0.75,
+      "synth": "0.45*sin(2*PI*659.25*t)*exp(-9*t)+0.45*gt(t,0.11)*sin(2*PI*987.77*(t-0.11))*exp(-6*(t-0.11))"
+    },
+    "incorrect": {
+      "file": "sfx-incorrect.mp3",
+      "alt": "Not quite tone",
+      "caption": "[Low tone: not quite]",
+      "volume": 0.7,
+      "seconds": 0.9,
+      "synth": "0.5*sin(2*PI*311.13*t)*exp(-7*t)+0.5*gt(t,0.17)*sin(2*PI*233.08*(t-0.17))*exp(-5*(t-0.17))"
+    },
+    "jobsite": {
+      "file": "sfx-jobsite-ambience.mp3",
+      "alt": "Ambient jobsite sound",
+      "transcript": "Ambient sound of an active construction site.",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Construction.ogg",
+      "filter": "pan=mono|c0=0.5*c0+0.5*c1,highpass=f=70,lowpass=f=6000,acompressor=threshold=-24dB:ratio=3:attack=20:release=400,loudnorm=I=-26:TP=-3:LRA=7,afade=t=in:d=2,afade=t=out:st=201:d=3",
+      "credit": {
+        "title": "Construction (field recording)",
+        "creator": "Dsw4",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Construction.ogg",
+        "source": "Wikimedia Commons"
+      }
+    }
+  },
   "modules": {
     "performance-conversation": {
       "storyboard": "Lesson1_Performance_Conversation_Branching_Scenario.docx",
       "voices": {
-        "narrator": "Microsoft Zira Desktop",
-        "character": "Microsoft David Desktop"
+        "narrator": {
+          "kokoro": "af_heart",
+          "windows": "Microsoft Zira Desktop"
+        },
+        "character": {
+          "kokoro": "am_michael",
+          "windows": "Microsoft David Desktop"
+        }
       },
       "clips": [
         {
@@ -164,8 +207,14 @@
     "suspected-ai-use": {
       "storyboard": "Lesson2_Suspected_AI_Use_Branching_Scenario.docx",
       "voices": {
-        "narrator": "Microsoft Zira Desktop",
-        "character": "Microsoft David Desktop"
+        "narrator": {
+          "kokoro": "af_heart",
+          "windows": "Microsoft Zira Desktop"
+        },
+        "character": {
+          "kokoro": "am_puck",
+          "windows": "Microsoft David Desktop"
+        }
       },
       "clips": [
         {
@@ -271,7 +320,10 @@
     "phishing-simulation": {
       "storyboard": "Lesson3_Phishing_Inbox_Simulation.docx",
       "voices": {
-        "narrator": "Microsoft Zira Desktop"
+        "narrator": {
+          "kokoro": "af_heart",
+          "windows": "Microsoft Zira Desktop"
+        }
       },
       "clips": [
         {
@@ -353,12 +405,219 @@
           "text": "Anyone can be fooled. What matters most is reporting quickly so IT can contain the problem.",
           "say": "Anyone can be fooled. What matters most is reporting quickly so I T can contain the problem."
         }
+      ],
+      "cues": [
+        {
+          "slide": "s3_5",
+          "layer": "Lok",
+          "effect": "correct"
+        },
+        {
+          "slide": "s3_5",
+          "layer": "Lno",
+          "effect": "incorrect"
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf1",
+          "effect": "correct",
+          "when": [
+            {
+              "op": "==",
+              "value": "true",
+              "var": "E1Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf1",
+          "effect": "incorrect",
+          "when": [
+            {
+              "op": "==",
+              "value": "false",
+              "var": "E1Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf2",
+          "effect": "correct",
+          "when": [
+            {
+              "op": "==",
+              "value": "true",
+              "var": "E2Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf2",
+          "effect": "incorrect",
+          "when": [
+            {
+              "op": "==",
+              "value": "false",
+              "var": "E2Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf3",
+          "effect": "correct",
+          "when": [
+            {
+              "op": "==",
+              "value": "true",
+              "var": "E3Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf3",
+          "effect": "incorrect",
+          "when": [
+            {
+              "op": "==",
+              "value": "false",
+              "var": "E3Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf4",
+          "effect": "correct",
+          "when": [
+            {
+              "op": "==",
+              "value": "true",
+              "var": "E4Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf4",
+          "effect": "incorrect",
+          "when": [
+            {
+              "op": "==",
+              "value": "false",
+              "var": "E4Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf5",
+          "effect": "correct",
+          "when": [
+            {
+              "op": "==",
+              "value": "true",
+              "var": "E5Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf5",
+          "effect": "incorrect",
+          "when": [
+            {
+              "op": "==",
+              "value": "false",
+              "var": "E5Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf6",
+          "effect": "correct",
+          "when": [
+            {
+              "op": "==",
+              "value": "true",
+              "var": "E6Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf6",
+          "effect": "incorrect",
+          "when": [
+            {
+              "op": "==",
+              "value": "false",
+              "var": "E6Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf7",
+          "effect": "correct",
+          "when": [
+            {
+              "op": "==",
+              "value": "true",
+              "var": "E7Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf7",
+          "effect": "incorrect",
+          "when": [
+            {
+              "op": "==",
+              "value": "false",
+              "var": "E7Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf8",
+          "effect": "correct",
+          "when": [
+            {
+              "op": "==",
+              "value": "true",
+              "var": "E8Ok"
+            }
+          ]
+        },
+        {
+          "slide": "s3_7",
+          "layer": "Lf8",
+          "effect": "incorrect",
+          "when": [
+            {
+              "op": "==",
+              "value": "false",
+              "var": "E8Ok"
+            }
+          ]
+        }
       ]
     },
     "jobsite-walkthrough": {
       "storyboard": "Lesson4_Focus_Four_Jobsite_Walkthrough.docx",
       "voices": {
-        "narrator": "Microsoft David Desktop"
+        "narrator": {
+          "kokoro": "am_fenrir",
+          "windows": "Microsoft David Desktop"
+        }
       },
       "clips": [
         {
@@ -417,6 +676,34 @@
           "voice": "narrator",
           "speaker": "",
           "text": "Make this scan a habit at the start of every shift. You have the right and the responsibility to speak up."
+        }
+      ],
+      "ambient": [
+        {
+          "effect": "jobsite",
+          "slides": [
+            "s4_4",
+            "s4_5"
+          ],
+          "volume": 0.4,
+          "fadeIn": 1500,
+          "toggle": {
+            "variable": "SfxSiteSound",
+            "mute_label": "Mute site sound",
+            "unmute_label": "Unmute site sound",
+            "x": 796,
+            "y": 8,
+            "w": 150,
+            "h": 30,
+            "style": {
+              "background": "transparent",
+              "border": "1.5px solid rgba(255,255,255,0.75)",
+              "borderRadius": 8,
+              "color": "#FFFFFF",
+              "fontSize": 12,
+              "fontWeight": 600
+            }
+          }
         }
       ]
     }
