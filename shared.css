@@ -3996,3 +3996,7 @@ main section[id],
   font-size: 0.92rem;
   font-weight: 500;
 }
+
+/* Storyline 360 projects: two-column module grid */
+.elearning-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .elearning-grid { grid-template-columns: 1fr; } }

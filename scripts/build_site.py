@@ -31,6 +31,97 @@ LEARN_DIR = DIST_DIR / "learn"
 LEARN_URL = "learn/"
 
 
+# Storyline 360 projects: scenario-based eLearning modules designed from Storyline 360
+# storyboards and built in OpenStory. Published web versions live in elearning/<slug>/,
+# SCORM 1.2 packages in elearning/scorm/, and design documents in elearning/docs/.
+ELEARNING_DIR = ROOT / "elearning"
+ELEARNING_URL = "elearning/"
+ELEARNING_MODULES: list[dict[str, Any]] = [
+    {
+        "slug": "performance-conversation",
+        "badge": "Branching scenario",
+        "title": "The Conversation You've Been Avoiding",
+        "course": "Leading with Clarity: Essential Conversations for New Managers",
+        "summary": "New managers practice a performance conversation with Sam, an analyst whose deadlines have slipped. Three decisions shift hidden Trust and Clarity scores that lead to one of three endings, with on-demand coaching and a debrief that compares each choice to a model response.",
+        "audience": "New people managers",
+        "time": "20 to 25 minutes",
+        "facts": ["3 decision points", "3 endings", "Trust and Clarity variables", "Flip cards", "5-question graded quiz", "Certificate"],
+        "doc": "Lesson1_Performance_Conversation_Branching_Scenario.docx",
+        "scorm": "performance-conversation-scorm12.zip",
+        "image": "elearning-lesson1.png",
+    },
+    {
+        "slug": "suspected-ai-use",
+        "badge": "Branching scenario",
+        "title": "When the Paper Doesn't Sound Like Them",
+        "course": "Teaching in the Age of Generative AI",
+        "summary": "Instructors respond to an essay flagged by an AI detector. Learners review an evidence board, choose how to open a conversation with the student, and resolve the case under a written policy, while Fairness and Policy scores determine the outcome.",
+        "audience": "Faculty and teaching assistants",
+        "time": "20 to 25 minutes",
+        "facts": ["Evidence board", "3 endings", "Confidence slider", "Typed reflections", "5-question graded quiz", "Certificate"],
+        "doc": "Lesson2_Suspected_AI_Use_Branching_Scenario.docx",
+        "scorm": "suspected-ai-use-scorm12.zip",
+        "image": "elearning-lesson2.png",
+    },
+    {
+        "slug": "phishing-simulation",
+        "badge": "Software simulation",
+        "title": "Inbox Under Attack",
+        "course": "Cyber Smart Schools: Security Essentials for Educators",
+        "summary": "School staff learn to spot phishing in a simulated email client. Watch, Try, and Test modes build from a guided demonstration to an eight-email inbox challenge with link previews, per-message feedback, and a timed speed-round quiz.",
+        "audience": "K-12 teachers and staff",
+        "time": "15 to 20 minutes",
+        "facts": ["Watch, Try, Test", "8-email inbox challenge", "Myth-or-fact flip cards", "Timed quiz", "Certificate"],
+        "doc": "Lesson3_Phishing_Inbox_Simulation.docx",
+        "scorm": "phishing-simulation-scorm12.zip",
+        "image": "elearning-lesson3.png",
+    },
+    {
+        "slug": "jobsite-walkthrough",
+        "badge": "Interactive exploration",
+        "title": "Jobsite Walkthrough: Recognizing the Focus Four",
+        "course": "Safe from Day One: Construction Hazard Recognition",
+        "summary": "New construction workers hunt for OSHA's Focus Four hazards in two illustrated jobsite zones, sort them by category, choose controls with the hierarchy of controls, and finish with a graded knowledge check.",
+        "audience": "New construction workers and students",
+        "time": "20 to 25 minutes",
+        "facts": ["Hotspot hazard hunt", "Drag-and-drop sort", "Clickable hierarchy of controls", "5-question graded quiz", "Certificate"],
+        "doc": "Lesson4_Focus_Four_Jobsite_Walkthrough.docx",
+        "scorm": "jobsite-walkthrough-scorm12.zip",
+        "image": "elearning-lesson4.png",
+    },
+]
+ELEARNING_DISCLOSURE = (
+    "Each module was designed as an Articulate Storyline 360 project, with a full storyboard covering "
+    "slides, layers, states, triggers, and variables, and was built in OpenStory, a browser-based "
+    "Storyline-style authoring tool. The design documents follow the Storyline 360 storyboard format."
+)
+
+
+def render_elearning_cards(base: str = "", asset_base: str = "") -> str:
+    """Cards for the Storyline 360 projects. `base` prefixes links (\"../\" from /learn/)."""
+    cards = []
+    for m in ELEARNING_MODULES:
+        launch = f"{base}{ELEARNING_URL}{m['slug']}/index.html"
+        doc = f"{base}{ELEARNING_URL}docs/{m['doc']}"
+        scorm = f"{base}{ELEARNING_URL}scorm/{m['scorm']}"
+        facts = "".join(f"<li>{escape(f)}</li>" for f in m["facts"])
+        cards.append(f"""
+        <article class="card learn-card fade">
+          <figure class="learn-card-media"><img src="{asset_base}assets/images/{m['image']}" alt="Cover image: {escape(m['title'])}" loading="lazy" decoding="async"></figure>
+          <span class="eyebrow">{escape(m['badge'])}</span>
+          <h3>{escape(m['title'])}</h3>
+          <p>{escape(m['summary'])}</p>
+          <p class="muted"><strong>Course:</strong> {escape(m['course'])}<br><strong>For:</strong> {escape(m['audience'])}. <strong>Time:</strong> {escape(m['time'])}.</p>
+          <ul class="learn-facts">{facts}</ul>
+          <div class="portfolio-links">
+            <a class="button" href="{launch}" target="_blank" rel="noopener">Launch module</a>
+            <a class="button-secondary" href="{doc}" download>Design document</a>
+            <a class="button-secondary" href="{scorm}" download>SCORM 1.2</a>
+          </div>
+        </article>""")
+    return "".join(cards)
+
+
 def load_learning_studio() -> list[dict[str, Any]]:
     """Read every course.json under lms/courses and count what each course contains."""
     courses: list[dict[str, Any]] = []
@@ -138,6 +229,17 @@ def render_learn_landing(courses: list[dict[str, Any]], data: dict[str, Any]) ->
           <a class="button-secondary" href="https://github.com/KindDave/david-awoyemi-academic-site/tree/main/lms" target="_blank" rel="noopener">See the source on GitHub</a>
         </div>
       </article>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-heading">
+      <span class="eyebrow">Interactive eLearning modules</span>
+      <h2>Short scenario-based modules you can try now.</h2>
+      <p>Self-paced modules with branching decisions, simulations, graded knowledge checks, and certificates. Each runs in the browser here and is also packaged as SCORM 1.2 for Moodle and other learning management systems.</p>
+      <p class="muted" style="font-size:0.92rem;">{escape(ELEARNING_DISCLOSURE)}</p>
+    </div>
+    <div class="learn-grid elearning-grid">
+      {render_elearning_cards("../", "../")}
     </div>
   </section>
   </main>"""
@@ -3143,6 +3245,7 @@ NAV_MENUS: dict[str, list[tuple[str, str]]] = {
     ],
     "portfolio": [
         ("Rise 360 Tutorial", "rise-360-tutorial"),
+        ("Storyline 360 Projects", "storyline-360-projects"),
         ("Canvas Course Prototype", "canvas-course-prototype"),
         ("Faculty Training Prototype", "faculty-training-prototype"),
         ("AI-IVR Project", "ai-ivr-design-and-development-project"),
@@ -4547,6 +4650,21 @@ def render_portfolio(data: dict[str, Any]) -> str:
     </div>
   </section>
 
+  <section class="section" id="storyline-360-projects">
+    <div class="section-inner">
+      <div class="section-heading">
+        <span class="eyebrow">Storyline 360 Projects</span>
+        <h2>Scenario-based eLearning: branching, simulation, and exploration.</h2>
+        <p>Four interactive modules that put learners in realistic decisions, with consequences, coaching, graded knowledge checks, and completion certificates. Launch any module to try it, or download its design document and SCORM 1.2 package.</p>
+        <p class="muted" style="font-size:0.92rem;">{escape(ELEARNING_DISCLOSURE)}</p>
+      </div>
+      <div class="learn-grid elearning-grid">
+        {render_elearning_cards("", "")}
+      </div>
+      {render_tag_group(["Storyline 360 storyboarding", "Branching scenarios", "Software simulation", "Variables and conditional triggers", "Graded assessment", "SCORM 1.2", "Action mapping"], 'portfolio-skill-tags')}
+    </div>
+  </section>
+
   <section class="section" id="canvas-course-prototype">
     <div class="section-inner">
       <div class="section-heading">
@@ -4687,7 +4805,7 @@ def render_portfolio(data: dict[str, Any]) -> str:
     <div class="section-heading">
       <span class="eyebrow">Edukenda Learning Studio</span>
       <h2>Complete online courses on Edukenda, my own learning management system.</h2>
-      <p>I design, build, and teach full online courses on a self-hosted Moodle platform. Each course is published in full so you can open every lesson, watch the videos, and try the knowledge checks. Enrolment and graded work run on the live platform.</p>
+      <p>I design, build, and teach full online courses on a self-hosted Moodle platform. Each course is published in full so you can open every lesson, watch the videos, and try the knowledge checks. Enrolment and graded work run on the live platform. The studio also offers the four interactive modules from <a href="#storyline-360-projects">Storyline 360 Projects</a> as SCORM 1.2 packages.</p>
     </div>
     <div class="grid-3 learn-grid">
       {render_learning_studio_cards(load_learning_studio(), LEARN_URL)}
@@ -4919,6 +5037,8 @@ def write_outputs(data: dict[str, Any]) -> None:
     if ASSET_DIR.exists():
         shutil.copytree(ASSET_DIR, DIST_ASSET_DIR, dirs_exist_ok=True)
     shutil.copy2(SOURCE_DOCX, DIST_DIR / SOURCE_DOCX.name)
+    if ELEARNING_DIR.exists():
+        shutil.copytree(ELEARNING_DIR, DIST_DIR / "elearning", dirs_exist_ok=True)
     write_learn_outputs(data)
     NOJEKYLL.write_text("", encoding="utf-8")
 
