@@ -8,7 +8,7 @@
     "affiliation": "Department of Educational Leadership, Policy, and Technology Studies",
     "location": "Tuscaloosa, Alabama",
     "email": "idawoyemi@crimson.ua.edu",
-    "expected_phd": "Spring 2027",
+    "expected_phd": "May 2027",
     "role": "Instructional Technology Researcher | AI and XR in Education | Learning Designer"
   },
   "profile_summary": "Doctoral candidate in Instructional Technology. My research designs and studies immersive virtual reality and embodied AI systems for high-stakes learning, and uses multimodal learning analytics to examine how learners build perceptual, cognitive, and behavioral expertise. This work spans construction safety training, K-12 STEM, and pre-service teacher preparation.",
@@ -16,13 +16,13 @@
     {
       "degree": "Ph.D., Instructional Technology",
       "institution": "The University of Alabama, Tuscaloosa, AL",
-      "date": "Expected Spring 2027",
+      "date": "Expected May 2027",
       "note": "Dissertation: Development of Evidence-Based Immersive Virtual Reality-Supported Construction Safety Engineering Training"
     },
     {
       "degree": "Graduate Certificate in College Teaching",
       "institution": "The University of Alabama, Tuscaloosa, AL (12-credit, four-course sequence)",
-      "date": "2025",
+      "date": "2026",
       "note": ""
     },
     {
@@ -93,12 +93,12 @@
   ],
   "metrics": [
     {
-      "value": 15,
+      "value": 16,
       "label": "Journal Articles",
       "href": "academic#peer-reviewed-journal-articles"
     },
     {
-      "value": 25,
+      "value": 33,
       "label": "Conference Presentations",
       "href": "academic#conference-presentations"
     },
@@ -108,12 +108,12 @@
       "href": "research#core-roles"
     },
     {
-      "value": 18,
+      "value": 19,
       "label": "Awards and Scholarships",
       "href": "./#awards"
     },
     {
-      "value": 7,
+      "value": 9,
       "label": "Awarded Projects",
       "href": "academic#grants"
     }
@@ -122,7 +122,7 @@
     {
       "title": "Graduate Research Assistant, Cyber Sentinel Co-Pilot (Reachy Mini Social Robot Learning Environment)",
       "organization": "Adaptive Design of Immersive e-Learning (ADIE) Lab, The University of Alabama, Tuscaloosa, AL",
-      "date": "2026-2027",
+      "date": "2026–2027",
       "details": [
         "Developed browser-based middleware for a social robot supporting voice, text, and visual interaction, delivering five guided cybersecurity lessons, and maintaining participant-specific conversation histories with participant and robot selection.",
         "Engineered on-robot deployment with automated startup and fault recovery so the system runs in classrooms without technical support.",
@@ -134,34 +134,44 @@
     {
       "title": "Graduate Research Assistant",
       "organization": "Adaptive Design of Immersive e-Learning (ADIE) Lab, The University of Alabama, Tuscaloosa, AL",
-      "date": "2023-present",
+      "date": "2023–present",
       "details": [
-        "Designed, developed, and validated an immersive virtual reality hazard-recognition intervention for undergraduate civil engineering students and evaluated its effect on hazard-recognition performance.",
-        "Conducted microgenetic analysis of learning within an immersive virtual reality environment and applied sequential data analytics to uncover students' learning trajectories, yielding a behavioral scheme of 10 categories and 31 codes that is now the analytic backbone of an AI feedback agent.",
+        "Designed, developed, and validated an immersive virtual reality hazard-recognition intervention for undergraduate civil engineering students, then applied microgenetic analysis and sequential data analytics to uncover their learning trajectories, yielding a behavioral scheme of 10 categories and 31 codes that now anchors an AI feedback agent.",
         "Conducted quantitative and qualitative analysis, including Bayesian cognitive diagnostic modeling, sequential behavioral analysis, and eye-tracking and physiological data analysis.",
-        "Co-designed and delivered professional development for district teachers and physiological computing instruction for upper-elementary students under the NSF ITEST project.",
-        "Managed data collection, entry, and quality assurance across concurrent studies; contributed to manuscripts and grant proposals.",
-        "Mentored four early-career researchers through a methodological apprenticeship, bringing each into an active project as a co-author."
+        "Mentored four junior graduate researchers through a methodological apprenticeship, bringing each into an active project as a co-author."
       ],
-      "summary": "Designed, developed, and validated an immersive virtual reality hazard-recognition intervention for undergraduate civil engineering students and evaluated its effect on hazard-recognition performance. Conducted...",
+      "summary": "Designed, developed, and validated an immersive virtual reality hazard-recognition intervention for undergraduate civil engineering students, then applied microgenetic analysis and sequential data analytics to...",
+      "group": ""
+    },
+    {
+      "title": "Graduate Research Assistant (Volunteer)",
+      "organization": "NSF ITEST Physiological Computing Project (PI: Dr. Feiya Luo), The University of Alabama, Tuscaloosa, AL",
+      "date": "Feb. 2023–July 2025",
+      "details": [
+        "Co-designed, developed, and delivered computer-based physiological computing instruction for upper-elementary students over five semesters, leading into the project's summer camp.",
+        "Worked primarily in three elementary schools, supporting classroom teachers as they implemented the lessons and teaching students directly in some sessions.",
+        "Co-designed and delivered professional development for the participating district teachers.",
+        "Trained interested students in robotics and prepared them for their robotics competition."
+      ],
+      "summary": "Co-designed, developed, and delivered computer-based physiological computing instruction for upper-elementary students over five semesters, leading into the project's summer camp. Worked primarily in three elementary...",
       "group": ""
     },
     {
       "title": "Research and Instructional Design Assistant",
       "organization": "Federal University of Technology, Minna, Nigeria",
-      "date": "2016-2022",
+      "date": "2016–2022",
       "details": [
         "Conducted studies on lecturers' awareness and utilization of mathematics software applications and on virtual classroom use in tertiary instruction.",
-        "Taught research methods to undergraduate and graduate research students and prepared them for oral research defenses.",
+        "Mentored undergraduate and graduate students in research methodology and analysis, and prepared them for their research defense presentations.",
         "Developed instructional materials and digital learning content; analyzed quantitative and qualitative research data; contributed to manuscript and proposal preparation."
       ],
-      "summary": "Conducted studies on lecturers' awareness and utilization of mathematics software applications and on virtual classroom use in tertiary instruction. Taught research methods to undergraduate and graduate research...",
+      "summary": "Conducted studies on lecturers' awareness and utilization of mathematics software applications and on virtual classroom use in tertiary instruction. Mentored undergraduate and graduate students in research...",
       "group": ""
     },
     {
       "title": "Instructor and Course Co-Designer, AI Fluency for the Workforce (CIE 499)",
       "organization": "Undergraduate, The University of Alabama",
-      "date": "May-July 2026",
+      "date": "May–July 2026",
       "details": [
         "Co-designed and taught an undergraduate course on applied AI, ethics, and workforce readiness for approximately 30 students.",
         "Designed and evaluated scaffolded, project-based assessments, including an AI toolkit, portfolio artifacts, and a chatbot development project.",
@@ -169,13 +179,26 @@
       ],
       "summary": "Co-designed and taught an undergraduate course on applied AI, ethics, and workforce readiness for approximately 30 students. Designed and evaluated scaffolded, project-based assessments, including an AI toolkit,...",
       "group": "Courses Taught and Co-Designed"
+    },
+    {
+      "title": "Designer and Developer, Edukenda Learning Studio (self-hosted LMS)",
+      "organization": "Independent project; Moodle 4.5, Docker, IMS Common Cartridge, GitHub Actions",
+      "date": "Sept. 2026–present",
+      "details": [
+        "Designed and deployed a self-hosted learning management system with a course-authoring pipeline that compiles structured source files into IMS Common Cartridge packages importable into Moodle, Canvas, and Blackboard, and a scripted deployment that restores, configures, and enrols courses from the command line.",
+        "Built two complete online courses (86 activities, 12 rubric-graded assignments, 17 knowledge checks, 24 captioned lesson videos) to a WCAG 2.2 AA and UDL content standard: GENAI 101, developed from the arts-integrated GenAI literacy program delivered to pre-service teachers in 2025, and ID 553, a graduate introduction to instructional design with two original case studies.",
+        "Engineered an AI-assisted media pipeline with agentic coding tools that renders narration scripts into captioned, transcribed lesson videos, and applied responsible-AI disclosure practices across the platform.",
+        "Published the courses as a public showcase at davidawoyemi.net/learn through an automated build and deployment pipeline."
+      ],
+      "summary": "Designed and deployed a self-hosted learning management system with a course-authoring pipeline that compiles structured source files into IMS Common Cartridge packages importable into Moodle, Canvas, and Blackboard,...",
+      "group": ""
     }
   ],
   "research_entries": [
     {
       "title": "Graduate Research Assistant, Cyber Sentinel Co-Pilot (Reachy Mini Social Robot Learning Environment)",
       "organization": "Adaptive Design of Immersive e-Learning (ADIE) Lab, The University of Alabama, Tuscaloosa, AL",
-      "date": "2026-2027",
+      "date": "2026–2027",
       "details": [
         "Developed browser-based middleware for a social robot supporting voice, text, and visual interaction, delivering five guided cybersecurity lessons, and maintaining participant-specific conversation histories with participant and robot selection.",
         "Engineered on-robot deployment with automated startup and fault recovery so the system runs in classrooms without technical support.",
@@ -187,28 +210,38 @@
     {
       "title": "Graduate Research Assistant",
       "organization": "Adaptive Design of Immersive e-Learning (ADIE) Lab, The University of Alabama, Tuscaloosa, AL",
-      "date": "2023-present",
+      "date": "2023–present",
       "details": [
-        "Designed, developed, and validated an immersive virtual reality hazard-recognition intervention for undergraduate civil engineering students and evaluated its effect on hazard-recognition performance.",
-        "Conducted microgenetic analysis of learning within an immersive virtual reality environment and applied sequential data analytics to uncover students' learning trajectories, yielding a behavioral scheme of 10 categories and 31 codes that is now the analytic backbone of an AI feedback agent.",
+        "Designed, developed, and validated an immersive virtual reality hazard-recognition intervention for undergraduate civil engineering students, then applied microgenetic analysis and sequential data analytics to uncover their learning trajectories, yielding a behavioral scheme of 10 categories and 31 codes that now anchors an AI feedback agent.",
         "Conducted quantitative and qualitative analysis, including Bayesian cognitive diagnostic modeling, sequential behavioral analysis, and eye-tracking and physiological data analysis.",
-        "Co-designed and delivered professional development for district teachers and physiological computing instruction for upper-elementary students under the NSF ITEST project.",
-        "Managed data collection, entry, and quality assurance across concurrent studies; contributed to manuscripts and grant proposals.",
-        "Mentored four early-career researchers through a methodological apprenticeship, bringing each into an active project as a co-author."
+        "Mentored four junior graduate researchers through a methodological apprenticeship, bringing each into an active project as a co-author."
       ],
-      "summary": "Designed, developed, and validated an immersive virtual reality hazard-recognition intervention for undergraduate civil engineering students and evaluated its effect on hazard-recognition performance. Conducted...",
+      "summary": "Designed, developed, and validated an immersive virtual reality hazard-recognition intervention for undergraduate civil engineering students, then applied microgenetic analysis and sequential data analytics to...",
+      "group": ""
+    },
+    {
+      "title": "Graduate Research Assistant (Volunteer)",
+      "organization": "NSF ITEST Physiological Computing Project (PI: Dr. Feiya Luo), The University of Alabama, Tuscaloosa, AL",
+      "date": "Feb. 2023–July 2025",
+      "details": [
+        "Co-designed, developed, and delivered computer-based physiological computing instruction for upper-elementary students over five semesters, leading into the project's summer camp.",
+        "Worked primarily in three elementary schools, supporting classroom teachers as they implemented the lessons and teaching students directly in some sessions.",
+        "Co-designed and delivered professional development for the participating district teachers.",
+        "Trained interested students in robotics and prepared them for their robotics competition."
+      ],
+      "summary": "Co-designed, developed, and delivered computer-based physiological computing instruction for upper-elementary students over five semesters, leading into the project's summer camp. Worked primarily in three elementary...",
       "group": ""
     },
     {
       "title": "Research and Instructional Design Assistant",
       "organization": "Federal University of Technology, Minna, Nigeria",
-      "date": "2016-2022",
+      "date": "2016–2022",
       "details": [
         "Conducted studies on lecturers' awareness and utilization of mathematics software applications and on virtual classroom use in tertiary instruction.",
-        "Taught research methods to undergraduate and graduate research students and prepared them for oral research defenses.",
+        "Mentored undergraduate and graduate students in research methodology and analysis, and prepared them for their research defense presentations.",
         "Developed instructional materials and digital learning content; analyzed quantitative and qualitative research data; contributed to manuscript and proposal preparation."
       ],
-      "summary": "Conducted studies on lecturers' awareness and utilization of mathematics software applications and on virtual classroom use in tertiary instruction. Taught research methods to undergraduate and graduate research...",
+      "summary": "Conducted studies on lecturers' awareness and utilization of mathematics software applications and on virtual classroom use in tertiary instruction. Mentored undergraduate and graduate students in research...",
       "group": ""
     }
   ],
@@ -216,7 +249,7 @@
     {
       "title": "Instructor and Course Co-Designer, AI Fluency for the Workforce (CIE 499)",
       "organization": "Undergraduate, The University of Alabama",
-      "date": "May-July 2026",
+      "date": "May–July 2026",
       "details": [
         "Co-designed and taught an undergraduate course on applied AI, ethics, and workforce readiness for approximately 30 students.",
         "Designed and evaluated scaffolded, project-based assessments, including an AI toolkit, portfolio artifacts, and a chatbot development project.",
@@ -228,7 +261,7 @@
     {
       "title": "Co-Designer and Instructor, Art-Integrated GenAI Literacy",
       "organization": "Online (UA Blackboard), pre-service music and theater teachers",
-      "date": "April-June 2025",
+      "date": "April–June 2025",
       "details": [
         "Co-designed and delivered a fully online course of two modules and eight hands-on lessons building computational thinking, prompt engineering, problem solving with AI, creativity across traditional and digital art forms, AI feedback evaluation, and AI ethics.",
         "Every participant who completed a module produced a shareable digital artifact and a written rationale."
@@ -239,11 +272,11 @@
     {
       "title": "Graduate Teaching Assistant, Electronic Instructional Design (AIL 602)",
       "organization": "Graduate, The University of Alabama. Mentored graduate teaching; Dr. Feiya Luo, instructor of record",
-      "date": "Jan-May 2025",
+      "date": "Jan–May 2025",
       "details": [
         "Supported a fully online graduate design studio, observing and assisting with course components and co-evaluating five assignment sets, including both instructional-design case analyses.",
         "Reviewed course activities and rubrics for accuracy, applied outcome-aligned rubrics to student submissions, and wrote individual criterion-based feedback for every team.",
-        "Evaluated through the University of Alabama Mentor/Preceptor Evaluation Report; the instructor of record recommended a final grade of A and rated professional and ethical interaction with students and colleagues, initiative and response to feedback, and critical thinking at the highest level."
+        "Evaluated through The University of Alabama Mentor/Preceptor Evaluation Report; the instructor of record recommended a final grade of A and rated professional and ethical interaction with students and colleagues, initiative and response to feedback, and critical thinking at the highest level."
       ],
       "summary": "Supported a fully online graduate design studio, observing and assisting with course components and co-evaluating five assignment sets, including both instructional-design case analyses. Reviewed course activities...",
       "group": "Courses Taught and Co-Designed"
@@ -283,7 +316,7 @@
     {
       "title": "Mathematics Educator and Classroom Instructor",
       "organization": "Model Secondary School, Federal University of Technology, Minna, Nigeria",
-      "date": "2016-2022",
+      "date": "2016–2022",
       "details": [
         "Taught mathematics and further mathematics; redesigned instruction around student reasoning, and a tutored senior-secondary cohort reached a 90% pass rate.",
         "Developed technology-supported instructional materials and led enrichment tutorials for high-achieving students.",
@@ -295,7 +328,7 @@
     {
       "title": "Mathematics Educator",
       "organization": "Abarikpo Community Secondary School, Ahoada, Rivers State, Nigeria",
-      "date": "2015-2016",
+      "date": "2015–2016",
       "details": [
         "Taught secondary mathematics, designed quizzes and examinations, and provided targeted tutoring in mathematics and further mathematics."
       ],
@@ -305,9 +338,22 @@
   ],
   "design_entries": [
     {
+      "title": "Designer and Developer, Edukenda Learning Studio (self-hosted LMS)",
+      "organization": "Independent project; Moodle 4.5, Docker, IMS Common Cartridge, GitHub Actions",
+      "date": "Sept. 2026–present",
+      "details": [
+        "Designed and deployed a self-hosted learning management system with a course-authoring pipeline that compiles structured source files into IMS Common Cartridge packages importable into Moodle, Canvas, and Blackboard, and a scripted deployment that restores, configures, and enrols courses from the command line.",
+        "Built two complete online courses (86 activities, 12 rubric-graded assignments, 17 knowledge checks, 24 captioned lesson videos) to a WCAG 2.2 AA and UDL content standard: GENAI 101, developed from the arts-integrated GenAI literacy program delivered to pre-service teachers in 2025, and ID 553, a graduate introduction to instructional design with two original case studies.",
+        "Engineered an AI-assisted media pipeline with agentic coding tools that renders narration scripts into captioned, transcribed lesson videos, and applied responsible-AI disclosure practices across the platform.",
+        "Published the courses as a public showcase at davidawoyemi.net/learn through an automated build and deployment pipeline."
+      ],
+      "summary": "Designed and deployed a self-hosted learning management system with a course-authoring pipeline that compiles structured source files into IMS Common Cartridge packages importable into Moodle, Canvas, and Blackboard,...",
+      "group": ""
+    },
+    {
       "title": "Instructional Designer",
       "organization": "Office of Teaching Innovation and Digital Education, The University of Alabama",
-      "date": "Aug.-Dec. 2023",
+      "date": "Aug.–Dec. 2023",
       "details": [
         "Developed interactive e-learning modules in Articulate Storyline 360 and built courses in Blackboard Learn.",
         "Collaborated with subject-matter experts to translate technical content into learner-facing instruction, and applied quality-assurance review to completed modules."
@@ -330,24 +376,17 @@
   "selected_publications": [
     {
       "title": "From experience to action: Sequential dynamics of experiential learning in immersive virtual reality-supported safety training",
-      "context": "Interactive Learning Environments, 1-20",
+      "context": "Interactive Learning Environments, 1–20",
       "status": "Published",
       "year": "2026",
-      "raw": "Awoyemi, I. D., Moon, J., Abu, S., & Song, S. (2026). From experience to action: Sequential dynamics of experiential learning in immersive virtual reality-supported safety training. Interactive Learning Environments, 1-20. https://doi.org/10.1080/10494820.2026.2709674"
+      "raw": "Awoyemi, I. D., Moon, J., Abu, S., & Song, S. (2026). From experience to action: Sequential dynamics of experiential learning in immersive virtual reality-supported safety training. Interactive Learning Environments, 1–20. https://doi.org/10.1080/10494820.2026.2709674"
     },
     {
       "title": "Human-centered generative AI in education: Ethical challenges and equity-driven solutions",
-      "context": "Ethics & Behavior, 1-27",
+      "context": "Ethics & Behavior, 1–27",
       "status": "Published",
       "year": "2026",
-      "raw": "Abu, S., Uddin, M. M., Moon, J., Awoyemi, I. D., Baah-Mintah, R., & Ghooreian, A. (2026). Human-centered generative AI in education: Ethical challenges and equity-driven solutions. Ethics & Behavior, 1-27. https://doi.org/10.1080/10508422.2026.2685014"
-    },
-    {
-      "title": "Decoding immersive learning states: A reproducible microgenetic pipeline for behavioral data in virtual reality safety training",
-      "context": "Behaviormetrika, 53, 739-768",
-      "status": "Published",
-      "year": "2026",
-      "raw": "Moon, J., Awoyemi, I., Abu, S., Marchiori, R., & Song, S. (2026). Decoding immersive learning states: A reproducible microgenetic pipeline for behavioral data in virtual reality safety training. Behaviormetrika, 53, 739-768. https://doi.org/10.1007/s41237-025-00286-1"
+      "raw": "Abu, S., Uddin, M. M., Moon, J., Awoyemi, I. D., Baah-Mintah, R., & Ghooreian, A. (2026). Human-centered generative AI in education: Ethical challenges and equity-driven solutions. Ethics & Behavior, 1–27. https://doi.org/10.1080/10508422.2026.2685014"
     },
     {
       "title": "Promoting elementary students' computer science conceptual knowledge and coding performance: A mixed methods case study",
@@ -355,65 +394,81 @@
       "status": "Published",
       "year": "2026",
       "raw": "Luo, F., Amayou, J., Nasrin, F., Abedini, P., Mousavi, V., Awoyemi, I. D., Hutchison, A., Cao, C., & Crawford, C. (2026). Promoting elementary students' computer science conceptual knowledge and coding performance: A mixed methods case study. Journal of Research on Technology in Education. Advance online publication."
+    },
+    {
+      "title": "Decoding immersive learning states: A reproducible microgenetic pipeline for behavioral data in virtual reality safety training",
+      "context": "Behaviormetrika, 53, 739–768",
+      "status": "Published",
+      "year": "2026",
+      "raw": "Moon, J., Awoyemi, I., Abu, S., Marchiori, R., & Song, S. (2026). Decoding immersive learning states: A reproducible microgenetic pipeline for behavioral data in virtual reality safety training. Behaviormetrika, 53, 739–768. https://doi.org/10.1007/s41237-025-00286-1"
     }
   ],
   "publication_sections": [
     {
       "title": "Peer-Reviewed Journal Articles",
       "items": [
-        "Awoyemi, I. D., Moon, J., Abu, S., & Song, S. (2026). From experience to action: Sequential dynamics of experiential learning in immersive virtual reality-supported safety training. Interactive Learning Environments, 1-20. https://doi.org/10.1080/10494820.2026.2709674",
-        "Abu, S., Uddin, M. M., Moon, J., Awoyemi, I. D., Baah-Mintah, R., & Ghooreian, A. (2026). Human-centered generative AI in education: Ethical challenges and equity-driven solutions. Ethics & Behavior, 1-27. https://doi.org/10.1080/10508422.2026.2685014",
-        "Moon, J., Awoyemi, I., Abu, S., Marchiori, R., & Song, S. (2026). Decoding immersive learning states: A reproducible microgenetic pipeline for behavioral data in virtual reality safety training. Behaviormetrika, 53, 739-768. https://doi.org/10.1007/s41237-025-00286-1",
+        "Awoyemi, I. D., Moon, J., Abu, S., & Song, S. (2026). From experience to action: Sequential dynamics of experiential learning in immersive virtual reality-supported safety training. Interactive Learning Environments, 1–20. https://doi.org/10.1080/10494820.2026.2709674",
+        "Abu, S., Uddin, M. M., Moon, J., Awoyemi, I. D., Baah-Mintah, R., & Ghooreian, A. (2026). Human-centered generative AI in education: Ethical challenges and equity-driven solutions. Ethics & Behavior, 1–27. https://doi.org/10.1080/10508422.2026.2685014",
         "Luo, F., Amayou, J., Nasrin, F., Abedini, P., Mousavi, V., Awoyemi, I. D., Hutchison, A., Cao, C., & Crawford, C. (2026). Promoting elementary students' computer science conceptual knowledge and coding performance: A mixed methods case study. Journal of Research on Technology in Education. Advance online publication.",
-        "McNeill, L., Uddin, M. M., Abu, S., Pei, M., Awoyemi, I. D., & Regalado, L. (2025). Identifying the AI literacy gap: A mixed-methods analysis of industry needs and graduate preparedness. Frontiers in Education. (Accepted)",
+        "Moon, J., Awoyemi, I., Abu, S., Marchiori, R., & Song, S. (2026). Decoding immersive learning states: A reproducible microgenetic pipeline for behavioral data in virtual reality safety training. Behaviormetrika, 53, 739–768. https://doi.org/10.1007/s41237-025-00286-1",
+        "Apata, O. E., Awoyemi, I. D., Onalo, N., Sani, G., Oladipo, E. T., Saidu, G. O., & Olodude, I. O. (2026). Academic-integrity concerns, satisfaction, and perceived learning benefits of ChatGPT across 15 national higher education contexts: A multigroup study. Culture, 2(4), 28. https://doi.org/10.3390/culture2040028",
+        "McNeill, L., Uddin, M. M., Abu, S., Pei, M., Awoyemi, I. D., & Regalado, L. (2026). Bridging the AI literacy gap: Mixed-methods evidence from employers on workforce readiness and curriculum priorities. Frontiers in Education, 11, Article 1876200. https://doi.org/10.3389/feduc.2026.1876200",
         "Hong, S., Moon, J., Eom, T., Awoyemi, I. D., & Hwang, J. (2025). Generative AI-enhanced virtual reality simulation for pre-service teacher education: A mixed-methods analysis of usability and instructional utility for course integration. Education Sciences, 15(8), 997. https://doi.org/10.3390/educsci15080997",
         "Marchiori, R., Song, S., Moon, J., Awoyemi, I. D., Ghooreian, A., & Ramenzapour, E. (2025). A systematic review of technology-enhanced learning approaches to foster construction engineering and management competencies. Computer Applications in Engineering Education, 33(5), e70074. https://doi.org/10.1002/cae.70074",
         "Luo, F., Nasrin, F., & Awoyemi, I. D. (2025). Broadening participation in computing through cultivating teacher professional growth: Stories from teachers of color. Education Sciences, 15(7), 848. https://doi.org/10.3390/educsci15070848",
-        "Apata, O. E., Ajose, S. T., Apata, B. O., Olaitan, G. I., Oyewole, P. O., Awoyemi, I. D., ... Feyijimi, T. (2025). Artificial intelligence in higher education: A systematic review of contributions to SDG 4 (quality education) and SDG 10 (reduced inequality). International Journal of Educational Management, 1-18. https://doi.org/10.1108/IJEM-12-2024-0856",
-        "Awoyemi, I. D., Feliza Marie, S. M., & Moon, J. (2024). A narrative review on immersive virtual reality in enhancing high school students' mathematics competence: From a TPACK perspective. Journal of the Korean Society of Mathematical Education Series A, 63(2), 295-318. https://doi.org/10.7468/mathedu.2024.63.2.295",
-        "Samaila, D., Awoyemi, I. D., Gwandu, Z. L., Isah, S., & Murtala, A. (2024). Effect of parental socio-economic background on secondary school students' career choice in Kebbi State, Nigeria. International Journal of Research and Innovation in Social Science, 8(3), 370-385.",
+        "Apata, O. E., Ajose, S. T., Apata, B. O., Olaitan, G. I., Oyewole, P. O., Awoyemi, I. D., ... Feyijimi, T. (2025). Artificial intelligence in higher education: A systematic review of contributions to SDG 4 (quality education) and SDG 10 (reduced inequality). International Journal of Educational Management, 1–18. https://doi.org/10.1108/IJEM-12-2024-0856",
+        "Awoyemi, I. D., Feliza Marie, S. M., & Moon, J. (2024). A narrative review on immersive virtual reality in enhancing high school students' mathematics competence: From a TPACK perspective. Journal of the Korean Society of Mathematical Education Series A, 63(2), 295–318. https://doi.org/10.7468/mathedu.2024.63.2.295",
+        "Samaila, D., Awoyemi, I. D., Gwandu, Z. L., Isah, S., & Murtala, A. (2024). Effect of parental socio-economic background on secondary school students' career choice in Kebbi State, Nigeria. International Journal of Research and Innovation in Social Science, 8(3), 370–385.",
         "Falode, O. C., Usman, Z. N., Ilufoye, T. O., & Awoyemi, I. D. (2019). Education lecturers' perception towards massive open online courses. American Journal of Social Research, 1, 10.",
-        "Falode, O. C., Ilufoye, T. O., Awoyemi, I. D., & Usman, Z. N. (2018). Lecturers' awareness and readiness towards the adoption of open educational resources for teaching in tertiary institutions in Niger State, Nigeria. International Journal of Education and Educational Research, 1(2), 1-15.",
-        "Falode, O. C., Awoyemi, I. D., Ilufoye, T. O., & Usman, Z. N. (2018). Mathematics lecturers' awareness and utilization of mathematics software applications for developing mathematics instruction in tertiary institutions in Niger State, Nigeria. Al-Hikmah Journal of Education, 2(2), 125-140.",
-        "Falode, O. C., Gambari, A. I., Shittu, T., Gimba, R. W., Falode, M. E., & Awoyemi, I. D. (2015). Effectiveness of virtual classroom in teaching and learning of senior secondary school mathematics concepts in Minna. Indo-African Journal of Educational Research, 3(4), 1-4."
+        "Falode, O. C., Ilufoye, T. O., Awoyemi, I. D., & Usman, Z. N. (2018). Lecturers' awareness and readiness towards the adoption of open educational resources for teaching in tertiary institutions in Niger State, Nigeria. International Journal of Education and Educational Research, 1(2), 1–15.",
+        "Falode, O. C., Awoyemi, I. D., Ilufoye, T. O., & Usman, Z. N. (2018). Mathematics lecturers' awareness and utilization of mathematics software applications for developing mathematics instruction in tertiary institutions in Niger State, Nigeria. Al-Hikmah Journal of Education, 2(2), 125–140.",
+        "Falode, O. C., Gambari, A. I., Shittu, T., Gimba, R. W., Falode, M. E., & Awoyemi, I. D. (2015). Effectiveness of virtual classroom in teaching and learning of senior secondary school mathematics concepts in Minna. Indo-African Journal of Educational Research, 3(4), 1–4."
       ]
     },
     {
       "title": "Manuscripts Under Review and In Revision",
       "items": [
-        "Awoyemi, I. D., Moon, J., Aldemir, T., Ghooreian, A., & Sabanwar, V. (under review). A systematic review of empirical research on AI in K-12 STEM education (2020-2025) through a sociotechnical lens. Educational Technology Research and Development.",
-        "Awoyemi, I. D., Moon, J., Abu, S., & Song, S. (under review). Design and development research of immersive virtual reality-supported safety training for construction engineering education. Educational Technology Research and Development.",
+        "Awoyemi, I. D., Moon, J., Aldemir, T., Ghooreian, A., & Sabanwar, V. (under review). A systematic review of empirical research on AI in K-12 STEM education (2020–2025) through a sociotechnical lens. Educational Technology Research and Development.",
+        "Awoyemi, I. D., Moon, J., & Song, S. (under review). Designing feedback-supported immersive virtual reality for safety training. TechTrends.",
         "Awoyemi, I. D., Abu, S., Yuvaraja, H. K., Patiballa, S. K., & Moon, J. (under review). Exploring fidelity dimensions in extended reality technologies for mechanical engineering education: A systematic review. TechTrends.",
         "Abu, S., Moon, J., Awoyemi, I. D., & Ghooreian, A. (under review). Embodied arts-integrated AI literacy: A nested mixed-methods study with K-12 educators. TechTrends.",
-        "Moon, J., Awoyemi, I. D., Abu, S., Kim, E., & Marchiori, R. (submitted). A Bayesian meta-analysis of virtual reality-based safety training in the construction sector. Virtual Reality."
+        "Moon, J., Awoyemi, I. D., Abu, S., Kim, E., & Marchiori, R. (in revision). A Bayesian meta-analysis of virtual reality-based safety training in the construction sector. Virtual Reality."
       ]
     },
     {
       "title": "Book Chapters",
       "items": [
         "Abu, S., Ghooreian, A., Ogunniran, M., Awoyemi, I., & Moon, J. (2026). Game-based learning for social change. In P. P. Trifonas (Ed.), Handbook of theory and research in digital media and education (Springer International Handbooks of Education). Springer. https://doi.org/10.1007/978-3-032-04596-6_29-1",
-        "Awoyemi, I. D., & Ilufoye, T. O. (2020). Maximizing virtual classroom for effective teaching. In O. C. Falode (Ed.), Novel practices in education (pp. 96-115). Novel Education Research Group."
+        "Awoyemi, I. D., & Ilufoye, T. O. (2020). Maximizing virtual classroom for effective teaching. In O. C. Falode (Ed.), Novel practices in education (pp. 96–115). Novel Education Research Group."
       ]
     },
     {
       "title": "Refereed Conference Proceedings",
       "items": [
-        "Luo, F., Liu, R., Awoyemi, I. D., Crawford, C., & Nasrin, F. (2024). Novel insights into elementary girls' experiences in physiological computing. Proceedings of the 55th ACM Technical Symposium on Computer Science Education (SIGCSE), 1, 764-770.",
-        "Moon, J., Song, S., Awoyemi, I. D., Marchiori, R., & Kavianpour, S. (2023). Immersive technology-enhanced learning system design in civil engineering education. Immersive Learning Research Network - Practitioner, 109-111.",
-        "Awoyemi, I. D., & Moon, J. (2023). Teachers' integration of immersive virtual reality in enhancing high school students' mathematics competence in an online learning environment: A narrative review. Immersive Learning Research Network - Practitioner, 21-25."
+        "Luo, F., Liu, R., Awoyemi, I. D., Crawford, C., & Nasrin, F. (2024). Novel insights into elementary girls' experiences in physiological computing. Proceedings of the 55th ACM Technical Symposium on Computer Science Education (SIGCSE), 1, 764–770.",
+        "Moon, J., Song, S., Awoyemi, I. D., Marchiori, R., & Kavianpour, S. (2023). Immersive technology-enhanced learning system design in civil engineering education. Immersive Learning Research Network - Practitioner, 109–111.",
+        "Awoyemi, I. D., & Moon, J. (2023). Teachers' integration of immersive virtual reality in enhancing high school students' mathematics competence in an online learning environment: A narrative review. Immersive Learning Research Network - Practitioner, 21–25."
       ]
     },
     {
       "title": "Conference Presentations",
       "items": [
-        "Regalado, L., Uddin, M. M., & Awoyemi, I. D. (2026, May 18-20). Teaching responsible AI skills for professional success. ITLC Lilly Conference, Austin, TX.",
-        "Awoyemi, I. D., Moon, J., Abu, S., Marchiori, R., & Song, S. (2026, April 8-12). Unpacking in-VR learning dynamics for heat stress training: A microgenetic and sequential behavior analysis [Roundtable session]. American Educational Research Association (AERA) Annual Meeting, Los Angeles, CA.",
-        "Awoyemi, I. D., Moon, J., Abu, S., Marchiori, R., & Song, S. (2026, April 8-12). Feedback-driven strategic shifts in immersive virtual reality training: A multi-phase behavioral-mining study [Poster session]. AERA Annual Meeting, Los Angeles, CA.",
-        "Moon, J., & Awoyemi, I. D. (2026, April 8-12). Revisiting the effectiveness of virtual reality for construction safety training: A Bayesian meta-analysis [Poster session]. AERA Annual Meeting, Los Angeles, CA.",
-        "Abu, S., Moon, J., Awoyemi, I. D., Marchiori, R., & Song, S. (2026, April 8-12). Modeling behavioral dynamics and cognitive states in VR safety training: A learning analytics approach [Poster session]. AERA Annual Meeting, Los Angeles, CA.",
-        "Abu, S., Ghooreian, A., Awoyemi, I. D., & Moon, J. (2026, April 8-12). Embodied arts-integrated AI literacy: A nested mixed-methods preliminary study with K-12 educators [Poster session]. AERA Annual Meeting, Los Angeles, CA.",
-        "Nasrin, F., Amayou, J., Awoyemi, I. D., Abedini, P., Mousavi, V., Uddin, M. M., Luo, F., & Hutchison, A. C. (2026, April 8-12). A mixed methods case study on enhancing CS knowledge and coding skills in elementary students [Poster session]. AERA Annual Meeting, Los Angeles, CA.",
-        "Hossain, S., Huang, W., Li, J., Hadis, S., Li, L., Haniya, S., Khanam, S., Awoyemi, I. D., & Ahmadi, S. (2026, April 8-12). Designing a responsible AI literacy framework for education: Integrating ethics, equity, and empowerment [Roundtable session]. AERA Annual Meeting, Los Angeles, CA.",
+        "Awoyemi, I. D., Abu, S., & Moon, J. (2026, November 3–7). A social robot playground for teaching cybersecurity to K-12 teachers [Playground session]. Association for Educational Communications and Technology (AECT) International Convention, Chicago, IL.",
+        "Awoyemi, I. D., Abu, S., Apata, O., Okunoye, T., Ijeluola, A., & Mhungu, B. (2026, November 3–7). AI-enhanced feedback in immersive virtual reality-supported construction safety training: A systematic review [Poster presentation]. Association for Educational Communications and Technology (AECT) International Convention, Chicago, IL.",
+        "Awoyemi, I. D., Moon, J., & Abu, S. (2026, November 3–7). Bridging AI and human instruction: Student experiences with AI-powered formative feedback via embodied pedagogical agent [Concurrent session]. Association for Educational Communications and Technology (AECT) International Convention, Chicago, IL.",
+        "Ibitoye, D. D., Awoyemi, I. D., & Abu, S. (2026, November 3–7). Building bridges through equity: A systematic review of culturally responsive instructional design and technology-mediated outcomes [Concurrent session]. Association for Educational Communications and Technology (AECT) International Convention, Chicago, IL.",
+        "Abu, S., Awoyemi, I. D., Okunoye, T., Mhungu, B., & Ijeluola, A. (2026, November 3–7). From storyboard to simulation: Contradictions in instructional designers' vibe-coding for interactive learning [Poster presentation]. Association for Educational Communications and Technology (AECT) International Convention, Chicago, IL.",
+        "Apata, O., Awoyemi, I. D., Oyewole, P., & Alatise, T. (2026, November 3–7). Instructional uses of generative AI in African science and STEM classrooms: A systematic review of implementation, supports, and equity [Concurrent session]. Association for Educational Communications and Technology (AECT) International Convention, Chicago, IL.",
+        "Awoyemi, I. D., Abu, S., & Moon, J. (2026, November 3–7). TeachPlay: Earn and verify a cryptographically signed microcredential in real time [Playground session]. Association for Educational Communications and Technology (AECT) International Convention, Chicago, IL.",
+        "Okunoye, T., Ijeluola, A. S., Abu, S. E., Awoyemi, I. D., & Mhungu, B. A. (2026, November 3–7). Tracing the evolution of knowledge claims: An AI-supported inquiry framework for historical web analysis [Poster presentation]. Association for Educational Communications and Technology (AECT) International Convention, Chicago, IL.",
+        "Regalado, L., Uddin, M. M., & Awoyemi, I. D. (2026, May 18–20). Teaching responsible AI skills for professional success. ITLC Lilly Conference, Austin, TX.",
+        "Awoyemi, I. D., Moon, J., Abu, S., Marchiori, R., & Song, S. (2026, April 8–12). Unpacking in-VR learning dynamics for heat stress training: A microgenetic and sequential behavior analysis [Roundtable session]. American Educational Research Association (AERA) Annual Meeting, Los Angeles, CA.",
+        "Awoyemi, I. D., Moon, J., Abu, S., Marchiori, R., & Song, S. (2026, April 8–12). Feedback-driven strategic shifts in immersive virtual reality training: A multi-phase behavioral-mining study [Poster session]. AERA Annual Meeting, Los Angeles, CA.",
+        "Moon, J., & Awoyemi, I. D. (2026, April 8–12). Revisiting the effectiveness of virtual reality for construction safety training: A Bayesian meta-analysis [Poster session]. AERA Annual Meeting, Los Angeles, CA.",
+        "Abu, S., Moon, J., Awoyemi, I. D., Marchiori, R., & Song, S. (2026, April 8–12). Modeling behavioral dynamics and cognitive states in VR safety training: A learning analytics approach [Poster session]. AERA Annual Meeting, Los Angeles, CA.",
+        "Abu, S., Ghooreian, A., Awoyemi, I. D., & Moon, J. (2026, April 8–12). Embodied arts-integrated AI literacy: A nested mixed-methods preliminary study with K-12 educators [Poster session]. AERA Annual Meeting, Los Angeles, CA.",
+        "Nasrin, F., Amayou, J., Awoyemi, I. D., Abedini, P., Mousavi, V., Uddin, M. M., Luo, F., & Hutchison, A. C. (2026, April 8–12). A mixed methods case study on enhancing CS knowledge and coding skills in elementary students [Poster session]. AERA Annual Meeting, Los Angeles, CA.",
+        "Hossain, S., Huang, W., Li, J., Hadis, S., Li, L., Haniya, S., Khanam, S., Awoyemi, I. D., & Ahmadi, S. (2026, April 8–12). Designing a responsible AI literacy framework for education: Integrating ethics, equity, and empowerment [Roundtable session]. AERA Annual Meeting, Los Angeles, CA.",
         "Awoyemi, I. D., Abu, S., Yuvaraja, H., Moon, J., & Patiballa, S. (2025, October). Exploring fidelity dimensions in extended reality technologies for mechanical engineering education: A systematic review [Paper presentation]. Association for Educational Communications and Technology (AECT) Convention, Las Vegas, NV.",
         "Abu, S., Awoyemi, I. D., & Moon, J. (2025, October). Preliminary design and development of AI-enhanced VR spring dynamics simulations to foster metacognitive regulation in engineering education [Poster presentation]. AECT Convention, Las Vegas, NV.",
         "Abu, S., McNeill, L., Pei, M., Uddin, M. M., Awoyemi, I. D., & Regalado, L. (2025, October). The AI-WISE project: Bridging the AI skills gap through industry-informed curriculum design [Paper presentation]. AECT Convention, Las Vegas, NV.",
@@ -421,13 +476,13 @@
         "Awoyemi, I. D., Nasrin, F., Luo, F., & Crawford, C. (2025, April). Elementary students' conceptions and engagement in physiological computing: A case study of lesson implementation [Roundtable presentation]. AERA Annual Meeting, Denver, CO.",
         "Nasrin, F., Awoyemi, I. D., Luo, F., Liu, R., & Crawford, C. (2025, April). Pupil diameter reveals elementary students' cognitive load manifestation in physiological computing [Poster presentation]. AERA Annual Meeting, Denver, CO.",
         "Luo, F., Nasrin, F., & Awoyemi, I. D. (2025, April). Broadening participation in computing through cultivating professional growth in teachers of color [Roundtable presentation]. AERA Annual Meeting, Denver, CO.",
-        "Awoyemi, I. D., Moon, J., Song, S., & Marchiori, R. (2024, October). Development of immersive virtual reality-based training to develop hazard identification skills in civil engineering education [Poster presentation].",
-        "Awoyemi, I. D., Lee, U., & Moon, J. (2024, October). Integration of automatic video-based behavior assessment in VR-based safety training [Poster presentation].",
+        "Awoyemi, I. D., Moon, J., Song, S., & Marchiori, R. (2024, October). Development of immersive virtual reality-based training to develop hazard identification skills in civil engineering education [Poster presentation]. 16th Annual Southeastern Universities Graduate Research Symposium.",
+        "Awoyemi, I. D., Lee, U., & Moon, J. (2024, October). Integration of automatic video-based behavior assessment in VR-based safety training [Poster presentation]. 16th Annual Southeastern Universities Graduate Research Symposium.",
         "Awoyemi, I. D., Moon, J., Song, S., & Marchiori, R. (2024, October). Exploring immersive virtual reality for hazard identification training in civil engineering education [Paper presentation]. 16th Annual Southeastern Universities Graduate Research Symposium.",
         "Awoyemi, I. D., Abu, S., & Moon, J. (2024, October). Exploring educators' perceptions of integrating game-based learning into high school mathematics instruction [Paper presentation]. 16th Annual Southeastern Universities Graduate Research Symposium.",
-        "Ijeluola, S., Awoyemi, I. D., & Adefisayo, A. (2024, October). Leveraging generative artificial intelligence in learning design: A mixed-methods examination of instructional designers' experience [Paper presentation].",
-        "Ijeluola, S., Adefisayo, A., & Awoyemi, I. D. (2024, October). Fostering technology integration and game-based learning solutions for underserved Nigerian schools [Paper presentation].",
-        "Awoyemi, I. D., & Baah-Mintah, R. (2024, October). A literature review on educational leadership and artificial intelligence [Paper presentation].",
+        "Ijeluola, S., Awoyemi, I. D., & Adefisayo, A. (2024, October). Leveraging generative artificial intelligence in learning design: A mixed-methods examination of instructional designers' experience [Paper presentation]. Association for Educational Communications and Technology (AECT) Convention, Kansas City, MO.",
+        "Ijeluola, S., Adefisayo, A., & Awoyemi, I. D. (2024, October). Fostering technology integration and game-based learning solutions for underserved Nigerian schools [Paper presentation]. Association for Educational Communications and Technology (AECT) Convention, Kansas City, MO.",
+        "Awoyemi, I. D., & Baah-Mintah, R. (2024, October). A literature review on educational leadership and artificial intelligence [Paper presentation]. 16th Annual Southeastern Universities Graduate Research Symposium.",
         "Awoyemi, I. D., & Moon, J. (2024, June). A systematic review of extended reality technology in K-12 STEM education: Enhancing learning experiences and outcomes [Paper presentation]. Alabama Educational Technology Conference.",
         "Liu, R., Luo, F., Crawford, C., & Awoyemi, I. D. (2024, April). Elementary students' problem-solving and visual attention in a physiological computing environment: A cross-case study [Paper session]. AERA Annual Meeting, Philadelphia, PA.",
         "Barielnen, V., & Awoyemi, I. D. (2024, April). Improving leadership and functional university education delivery in public universities in Rivers State for sustainable development [Paper presentation]. 16th Annual Southeastern Universities Graduate Research Symposium."
@@ -437,17 +492,24 @@
   "grants": [
     {
       "title": "Doctoral Researcher, Immersive Remembrance: AI-Driven Archival Retrieval for VR Learning",
-      "date": "2026-2029",
-      "context": "Institute of Museum and Library Services (IMLS). Lead PI: Dr. Jewoong Moon. PIs: J. Kim and F. Hu. $476,424 · 2026-2029",
+      "date": "2026–2029",
+      "context": "Institute of Museum and Library Services (IMLS). Lead PI: Dr. Jewoong Moon. PIs: J. Kim and F. Hu. $476,424 · 2026–2029",
       "status": "Awarded",
       "amount": "$476,424"
     },
     {
       "title": "Graduate Research Assistant, Large Language Model-based Cyber Sentinel Co-Pilot: Professional Development for Alabama Secondary Teacher Training",
-      "date": "2026-2027",
-      "context": "College of Education RisingTide Grant Program, The University of Alabama. Lead PI: Dr. Jewoong Moon. PIs: Dr. Feiya Luo and Dr. James Hardin. $30,000 · 2026-2027",
+      "date": "2026–2027",
+      "context": "College of Education RisingTide Grant Program, The University of Alabama. Lead PI: Dr. Jewoong Moon. PIs: Dr. Feiya Luo and Dr. James Hardin. $30,000 · 2026–2027",
       "status": "Awarded",
       "amount": "$30,000"
+    },
+    {
+      "title": "Graduate Research Assistant, The Alabama Generative Engineering Textbook (AL-GET): AI-Enhanced Personalized Learning for STEM Education",
+      "date": "2026",
+      "context": "Office for Sponsored Programs, The University of Alabama. Lead PI: Dr. Jewoong Moon. $15,000 · 2026",
+      "status": "Awarded",
+      "amount": "$15,000"
     },
     {
       "title": "PhD Student Researcher, AI Workforce Readiness Summit and UA Student Showcase",
@@ -457,16 +519,23 @@
       "amount": "$15,000"
     },
     {
+      "title": "Graduate Research Assistant, TeachPlay: AI-Enhanced Educational Gamelet Design",
+      "date": "2025–2026",
+      "context": "Alabama Commission on Higher Education. PI: Dr. Jewoong Moon. $5,000 · 2025–2026",
+      "status": "Awarded",
+      "amount": "$5,000"
+    },
+    {
       "title": "Co-Investigator, AI-WISE: AI Workforce Integration and Skill Enhancement",
-      "date": "2024-2025",
-      "context": "College of Education RisingTide Grant Program, The University of Alabama. PI: Dr. Laura McNeill. $30,000 · 2024-2025",
+      "date": "2024–2025",
+      "context": "College of Education RisingTide Grant Program, The University of Alabama. PI: Dr. Laura McNeill. $30,000 · 2024–2025",
       "status": "Awarded",
       "amount": "$30,000"
     },
     {
       "title": "Graduate Research Assistant, Fostering Elementary Students' Computing Career Aspirations through a Physiological Computing Curriculum",
-      "date": "2023-present",
-      "context": "National Science Foundation, Innovative Technology Experiences for Students and Teachers (ITEST). PI: Dr. Feiya Luo. $1,125,666 · 2023-present",
+      "date": "2023–present",
+      "context": "National Science Foundation, Innovative Technology Experiences for Students and Teachers (ITEST). PI: Dr. Feiya Luo. $1,125,666 · 2023–present",
       "status": "Awarded",
       "amount": "$1,125,666"
     },
@@ -485,18 +554,22 @@
       "amount": "$4,000"
     }
   ],
-  "grants_note": "Combined awards on funded projects listed below exceed $1.69 million.",
+  "grants_note": "Combined awards on funded projects listed below exceed $1.71 million.",
   "manuscripts_under_review": [
-    "Awoyemi, I. D., Moon, J., Aldemir, T., Ghooreian, A., & Sabanwar, V. (under review). A systematic review of empirical research on AI in K-12 STEM education (2020-2025) through a sociotechnical lens. Educational Technology Research and Development.",
-    "Awoyemi, I. D., Moon, J., Abu, S., & Song, S. (under review). Design and development research of immersive virtual reality-supported safety training for construction engineering education. Educational Technology Research and Development.",
+    "Awoyemi, I. D., Moon, J., Aldemir, T., Ghooreian, A., & Sabanwar, V. (under review). A systematic review of empirical research on AI in K-12 STEM education (2020–2025) through a sociotechnical lens. Educational Technology Research and Development.",
+    "Awoyemi, I. D., Moon, J., & Song, S. (under review). Designing feedback-supported immersive virtual reality for safety training. TechTrends.",
     "Awoyemi, I. D., Abu, S., Yuvaraja, H. K., Patiballa, S. K., & Moon, J. (under review). Exploring fidelity dimensions in extended reality technologies for mechanical engineering education: A systematic review. TechTrends.",
     "Abu, S., Moon, J., Awoyemi, I. D., & Ghooreian, A. (under review). Embodied arts-integrated AI literacy: A nested mixed-methods study with K-12 educators. TechTrends.",
-    "Moon, J., Awoyemi, I. D., Abu, S., Kim, E., & Marchiori, R. (submitted). A Bayesian meta-analysis of virtual reality-based safety training in the construction sector. Virtual Reality."
+    "Moon, J., Awoyemi, I. D., Abu, S., Kim, E., & Marchiori, R. (in revision). A Bayesian meta-analysis of virtual reality-based safety training in the construction sector. Virtual Reality."
   ],
   "awards": [
     {
       "name": "College of Education Dissertation Fellowship, The University of Alabama ($20,160)",
-      "date": "2026-2027"
+      "date": "2026–2027"
+    },
+    {
+      "name": "Young Researcher Award, Research and Theory Division, Association for Educational Communications and Technology (AECT), for “From experience to action: Sequential dynamics of experiential learning in immersive virtual reality-supported safety training”",
+      "date": "2026"
     },
     {
       "name": "College of Education Research Assistant Award, The University of Alabama ($4,500)",
@@ -592,9 +665,10 @@
   "skills": [
     {
       "category": "Research methods",
-      "details": "Design and development research, descriptive and multiple case study, mixed methods, systematic review and meta-analysis, microgenetic behavioral coding, sequential behavior analysis, Bayesian cognitive diagnostic modeling",
+      "details": "Design and development research, quantitative and qualitative research, descriptive and multiple case study, mixed methods, systematic review and meta-analysis, microgenetic behavioral coding, sequential behavior analysis, Bayesian cognitive diagnostic modeling",
       "items": [
         "Design and development research",
+        "Quantitative and qualitative research",
         "Descriptive and multiple case study",
         "Mixed methods",
         "Systematic review and meta-analysis",
@@ -639,12 +713,41 @@
         "Blackboard Learn and Canvas",
         "UDL-aligned materials development"
       ]
+    },
+    {
+      "category": "Learning platforms and standards",
+      "details": "Moodle administration and theming, Blackboard Learn, Canvas, IMS Common Cartridge and QTI authoring, SCORM and xAPI packaging, Docker-based LMS deployment, WCAG 2.2 AA and UDL implementation, captioning and transcripts",
+      "items": [
+        "Moodle administration and theming",
+        "Blackboard Learn",
+        "Canvas",
+        "IMS Common Cartridge and QTI authoring",
+        "SCORM and xAPI packaging",
+        "Docker-based LMS deployment",
+        "WCAG 2.2 AA and UDL implementation",
+        "Captioning and transcripts"
+      ]
+    },
+    {
+      "category": "Automation and agentic AI",
+      "details": "Python build pipelines, GitHub Actions CI/CD, Docker Compose, PowerShell scripting, document-to-web generation, AI-assisted media production, directing LLM-based agentic coding assistants, prompt engineering, responsible-AI disclosure practices",
+      "items": [
+        "Python build pipelines",
+        "GitHub Actions CI/CD",
+        "Docker Compose",
+        "PowerShell scripting",
+        "Document-to-web generation",
+        "AI-assisted media production",
+        "Directing LLM-based agentic coding assistants",
+        "Prompt engineering",
+        "Responsible-AI disclosure practices"
+      ]
     }
   ],
   "primary_skill_tags": [
     "Design and development research",
+    "Quantitative and qualitative research",
     "Descriptive and multiple case study",
-    "Mixed methods",
     "Multimodal learning analytics",
     "Eye tracking",
     "Physiological sensing",
@@ -656,21 +759,21 @@
     {
       "title": "Lab Manager",
       "organization": "Adaptive Design of Immersive e-Learning (ADIE) Lab, The University of Alabama",
-      "date": "2023-present",
+      "date": "2023–present",
       "details": [],
       "summary": ""
     },
     {
       "title": "Senator",
       "organization": "Student Government Association (graduate representation), The University of Alabama",
-      "date": "2024-2025",
+      "date": "2024–2025",
       "details": [],
       "summary": ""
     },
     {
       "title": "Graduate Student Ambassador",
       "organization": "The University of Alabama",
-      "date": "2023-2025",
+      "date": "2023–2025",
       "details": [],
       "summary": ""
     },
@@ -716,8 +819,8 @@
     },
     {
       "eyebrow": "Conference Service",
-      "title": "6 conference roles",
-      "body": "Chair, AI-Enhanced Student Learning Outcomes; Chair, AI-Mediated Learning Environments; and more."
+      "title": "5 conference roles",
+      "body": "Chair and Discussant, AI-Enhanced Student Learning Outcomes; Chair, CLT07; and more."
     },
     {
       "eyebrow": "Leadership",
@@ -738,48 +841,44 @@
   "journal_service": [
     {
       "name": "Computers & Education",
-      "date": "2026-present"
+      "date": "2026–present"
     },
     {
       "name": "Computers in Human Behavior Reports",
-      "date": "2026-present"
+      "date": "2026–present"
     },
     {
       "name": "Journal of Computer-Assisted Learning",
-      "date": "2023-present"
+      "date": "2023–present"
     },
     {
       "name": "Behaviour & Information Technology",
-      "date": "2025-present"
+      "date": "2025–present"
     },
     {
       "name": "Computers & Education: X Reality",
-      "date": "2025-present"
+      "date": "2025–present"
     },
     {
       "name": "Education and Information Technologies",
-      "date": "2025-present"
+      "date": "2025–present"
     },
     {
       "name": "Teaching Repository: AI-Infused Learning",
-      "date": "2025-present"
+      "date": "2025–present"
     },
     {
       "name": "Asian Journal of Education and Social Studies",
-      "date": "2025-present"
+      "date": "2025–present"
     }
   ],
   "conference_service": [
     {
-      "name": "Chair, AI-Enhanced Student Learning Outcomes. AERA Annual Meeting, Los Angeles, CA",
+      "name": "Chair and Discussant (one session each), AI-Enhanced Student Learning Outcomes; AI-Mediated Learning Environments: Scaffolding Inquiry, Metacognition, and Engagement. AERA Annual Meeting, Los Angeles, CA",
       "date": "2026"
     },
     {
-      "name": "Chair, AI-Mediated Learning Environments: Scaffolding Inquiry, Metacognition, and Engagement. AERA Annual Meeting, Los Angeles, CA",
-      "date": "2026"
-    },
-    {
-      "name": "Discussant, CLT07: Designing for and Modeling Cultural Competence. Association for Educational Communications and Technology (AECT) Convention, Kansas City, MO",
+      "name": "Chair, CLT07: Designing for and Modeling Cultural Competence. Association for Educational Communications and Technology (AECT) Convention, Kansas City, MO",
       "date": "2024"
     },
     {
@@ -788,11 +887,11 @@
     },
     {
       "name": "ACM Special Interest Group on Computer Science Education (SIGCSE)",
-      "date": "2024-present"
+      "date": "2024–present"
     },
     {
       "name": "Association for Educational Communications and Technology (AECT)",
-      "date": "2023-present"
+      "date": "2023–present"
     }
   ],
   "research_case_studies": [

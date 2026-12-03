@@ -286,6 +286,7 @@ DOCX_NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
 SECTION_ALIASES: dict[str, str] = {
     "profile summary": "PROFILE SUMMARY",
     "research summary": "PROFILE SUMMARY",
+    "research interests and areas of specialization": "PROFILE SUMMARY",
     "education": "EDUCATION",
     "research experience": "RESEARCH EXPERIENCE",
     "teaching experience": "TEACHING EXPERIENCE",
@@ -349,6 +350,18 @@ ORG_HINTS = (
     "Minna",
     "Alabama",
     "Pepperdine",
+)
+
+# Status subheadings inside the CV's Conference Presentations section.
+PRESENTATION_SUBHEADING = re.compile(r"^(accepted for presentation\b.*|presented|upcoming\b.*|forthcoming\b.*)$", re.IGNORECASE)
+
+# The website's profile summary. On 2026-12-02 the CV summary was rewritten and the author
+# chose to keep this wording on the website. Set it to "" to follow the CV's summary again.
+WEBSITE_PROFILE_SUMMARY = (
+    "Doctoral candidate in Instructional Technology. My research designs and studies immersive virtual "
+    "reality and embodied AI systems for high-stakes learning, and uses multimodal learning analytics to "
+    "examine how learners build perceptual, cognitive, and behavioral expertise. This work spans "
+    "construction safety training, K-12 STEM, and pre-service teacher preparation."
 )
 
 PUBLICATION_SUBHEADINGS: dict[str, str] = {
@@ -2469,19 +2482,22 @@ if (particleCanvas) {
 
 
 def read_docx_paragraphs(path: Path) -> list[str]:
-    """Return non-empty paragraph strings in document order.
+    """Return non-empty lines of the document in reading order.
 
-    Tab characters are preserved as a literal tab because the CV uses one to
-    separate a title from its date on the same line, e.g.
-    "Ph.D., Instructional Technology<TAB>Expected Spring 2027".
+    The CV separates a title from its date in one of two ways, and both come out
+    as "title<TAB>date" on one line:
+
+    * a tab character, e.g. "Ph.D., Instructional Technology<TAB>Expected Spring 2027";
+    * a two-column table row, title in the first cell and the date in the last.
     """
     with ZipFile(path) as docx_zip:
         xml = docx_zip.read("word/document.xml")
     root = ET.fromstring(xml)
-    text_tag = f"{{{DOCX_NS['w']}}}t"
-    tab_tag = f"{{{DOCX_NS['w']}}}tab"
-    paragraphs: list[str] = []
-    for paragraph in root.findall(".//w:p", DOCX_NS):
+    ns = DOCX_NS["w"]
+    text_tag, tab_tag = f"{{{ns}}}t", f"{{{ns}}}tab"
+    para_tag, table_tag, row_tag, cell_tag = f"{{{ns}}}p", f"{{{ns}}}tbl", f"{{{ns}}}tr", f"{{{ns}}}tc"
+
+    def paragraph_text(paragraph) -> str:
         pieces: list[str] = []
         # Only look at run children: a <w:tab/> that lives under <w:pPr><w:tabs>
         # is a tab-stop definition, not a character, and must be ignored.
@@ -2491,10 +2507,35 @@ def read_docx_paragraphs(path: Path) -> list[str]:
                     pieces.append(child.text or "")
                 elif child.tag == tab_tag:
                     pieces.append("\t")
-        text = normalize_whitespace("".join(pieces))
-        if text:
-            paragraphs.append(text)
-    return paragraphs
+        return normalize_whitespace("".join(pieces))
+
+    lines: list[str] = []
+
+    def walk(container) -> None:
+        for element in container:
+            if element.tag == para_tag:
+                text = paragraph_text(element)
+                if text:
+                    lines.append(text)
+            elif element.tag == table_tag:
+                for row in element.findall(row_tag):
+                    cells = [[t for t in (paragraph_text(q) for q in cell.iter(para_tag)) if t] for cell in row.findall(cell_tag)]
+                    cells = [cell for cell in cells if cell]
+                    if not cells:
+                        continue
+                    if len(cells) == 1:
+                        lines.extend(cells[0])
+                        continue
+                    # First line of the first cell, a tab, then the last cell; anything
+                    # else in the first cell follows as its own lines.
+                    lines.append(f"{cells[0][0]}\t{' '.join(cells[-1])}")
+                    lines.extend(cells[0][1:])
+            else:
+                walk(element)       # content controls and other wrappers
+
+    body = root.find("w:body", DOCX_NS)
+    walk(body if body is not None else root)
+    return lines
 
 
 def normalize_whitespace(text: str) -> str:
@@ -2993,7 +3034,13 @@ def build_site_data() -> dict[str, Any]:
     book_chapters = [remove_reference_prefix(item) for item in list_items(publications_grouped.get("Book Chapters", []))]
     proceedings = [remove_reference_prefix(item) for item in list_items(publications_grouped.get("Referred Conference Proceedings", []))]
     manuscripts_under_review = [remove_reference_prefix(item) for item in list_items(publications_grouped.get("Manuscripts Under Review", []))]
-    conference_presentations = [remove_reference_prefix(item) for item in list_items(sections.get("CONFERENCE PRESENTATIONS", []))]
+    # The CV groups presentations under status subheadings ("Accepted for Presentation, AECT 2026",
+    # "Presented"). The site shows one list of presentations, so the subheadings are dropped.
+    presentation_lines = [
+        line for line in sections.get("CONFERENCE PRESENTATIONS", [])
+        if not PRESENTATION_SUBHEADING.match(line.strip())
+    ]
+    conference_presentations = [remove_reference_prefix(item) for item in list_items(presentation_lines)]
     grants, grants_note = parse_grants(sections.get("GRANTS", []))
     research_entries = parse_entries(sections.get("RESEARCH EXPERIENCE", []))
     teaching_entries = parse_entries(sections.get("TEACHING EXPERIENCE", []))
@@ -3022,20 +3069,24 @@ def build_site_data() -> dict[str, Any]:
     service_outreach = parse_named_date_pairs(service_grouped.get("Community/Outreach/ Conferences Services", []))
     service_leadership = parse_named_date_pairs(service_grouped.get("University and Professional Leadership", []))
 
+    education = parse_education(sections.get("EDUCATION", []))
     header_text = " ".join(header)
     email = extract_email(header_text)
     phone = extract_phone(header_text)
-    profile_summary = sections.get("PROFILE SUMMARY", [""])[0]
+    profile_summary = WEBSITE_PROFILE_SUMMARY or sections.get("PROFILE SUMMARY", [""])[0]
 
-    stable_roles = [
-        entry
-        for entry in (research_entries + teaching_entries + design_entries)
-        if "guest lecture" not in entry["title"].lower()
-        and "workshop facilitator" not in entry["title"].lower()
-        and is_showcase_role(entry)
-    ]
+    def showcase(entries: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
+        return [
+            entry
+            for entry in entries
+            if "guest lecture" not in entry["title"].lower()
+            and "workshop facilitator" not in entry["title"].lower()
+            and is_showcase_role(entry)
+        ][:limit]
 
-    featured_roles = stable_roles[:4]
+    # Core roles: the research appointments, then the current teaching and design roles,
+    # so a new research entry does not push the other two off the page.
+    featured_roles = showcase(research_entries, 4) + showcase(teaching_entries, 1) + showcase(design_entries, 1)
     selected_publications = [parse_citation(item, "Journal Article") for item in journal_articles[:4]]
     top_awards = awards[:6]
     funded_grants = [grant for grant in grants if grant["status"] == "Awarded"]
@@ -3050,7 +3101,7 @@ def build_site_data() -> dict[str, Any]:
         "email": email,
         # Phone deliberately omitted: site-data.json is published alongside
         # the site, so anything included here is publicly readable.
-        "expected_phd": "Spring 2027",
+        "expected_phd": re.sub(r"^Expected\s+", "", education[0]["date"]) if education else "",
         "role": "Instructional Technology Researcher | AI and XR in Education | Learning Designer",
     }
 
@@ -3123,7 +3174,7 @@ def build_site_data() -> dict[str, Any]:
         "source_file": SOURCE_DOCX.name,
         "person": person,
         "profile_summary": profile_summary,
-        "education": parse_education(sections.get("EDUCATION", [])),
+        "education": education,
         "profile_links": PROFILE_LINKS,
         "research_themes": research_themes,
         "metrics": [
@@ -3481,6 +3532,17 @@ def render_page(title: str, description: str, active: str, body: str, data: dict
     return clean_page_links(page)
 
 
+def award_card_text(name: str) -> tuple[str, str]:
+    """Split an award whose CV entry names a paper, such as
+    'Young Researcher Award, ..., for "Paper title: subtitle"', into the award itself and a
+    short note with the paper's main title, so one long entry does not stretch its card."""
+    match = re.match(r"^(.*?),\s+for\s+[“\"](.+?)[”\"]\.?$", name.strip())
+    if not match:
+        return name, ""
+    paper = match.group(2).split(":")[0].strip()
+    return match.group(1).strip(), f" · for “{paper}”"
+
+
 def render_home(data: dict[str, Any]) -> str:
     person = data["person"]
     research_practice_media = render_media_cards(HOME_RESEARCH_PRACTICE)
@@ -3533,8 +3595,8 @@ def render_home(data: dict[str, Any]) -> str:
     awards_html = "\n".join(
         f"""
         <article class="award-card fade">
-          <h3 class="award-name">{escape(item['name'])}</h3>
-          <p class="award-meta">{escape(item['date'] or 'Recognition')}</p>
+          <h3 class="award-name">{escape(award_card_text(item['name'])[0])}</h3>
+          <p class="award-meta">{escape(item['date'] or 'Recognition')}{escape(award_card_text(item['name'])[1])}</p>
         </article>
         """.rstrip()
         for item in data["awards"][:6]
