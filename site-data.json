@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-03",
+  "generated_on": "2026-12-19",
   "source_file": "David_CV.docx",
   "person": {
     "name": "Idowu David Awoyemi",
@@ -108,7 +108,7 @@
       "href": "research#core-roles"
     },
     {
-      "value": 19,
+      "value": 20,
       "label": "Awards and Scholarships",
       "href": "./#awards"
     },
@@ -572,6 +572,10 @@
       "date": "2026"
     },
     {
+      "name": "Dean and Sybil McClusky Research Award, AECT Foundation and Research and Theory Division, Association for Educational Communications and Technology (AECT), for an outstanding doctoral research proposal",
+      "date": "2026"
+    },
+    {
       "name": "College of Education Research Assistant Award, The University of Alabama ($4,500)",
       "date": "2026"
     },
@@ -819,7 +823,7 @@
     },
     {
       "eyebrow": "Conference Service",
-      "title": "5 conference roles",
+      "title": "6 conference roles",
       "body": "Chair and Discussant, AI-Enhanced Student Learning Outcomes; Chair, CLT07; and more."
     },
     {
@@ -892,6 +896,10 @@
     {
       "name": "Association for Educational Communications and Technology (AECT)",
       "date": "2023–present"
+    },
+    {
+      "name": "International Society of the Learning Sciences (ISLS) Annual Meeting 2027, Computer-Supported Collaborative Learning (CSCL) track; program committee reviewer",
+      "date": "2026"
     }
   ],
   "research_case_studies": [

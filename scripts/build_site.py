@@ -2865,8 +2865,16 @@ def parse_citation(citation: str, kind_label: str) -> dict[str, str]:
     }
 
 
-def citation_status(text: str) -> tuple[str, str]:
+def citation_status(text: str, presentation: bool = False) -> tuple[str, str]:
+    """The status badge for a citation: (label, CSS class suffix).
+
+    A conference presentation is delivered, not published, so it reads "Presented"
+    (or "Accepted" while the entry itself still says it is accepted)."""
     lowered = text.lower()
+    if presentation:
+        if re.search(r"\(accepted|accepted for presentation", lowered):
+            return "Accepted", "accepted"
+        return "Presented", "presented"
     if any(token in lowered for token in ("accepted", "in press")):
         return "Accepted", "accepted"
     if any(token in lowered for token in ("under review", "submitted", "revision")):
@@ -3533,14 +3541,35 @@ def render_page(title: str, description: str, active: str, body: str, data: dict
 
 
 def award_card_text(name: str) -> tuple[str, str]:
-    """Split an award whose CV entry names a paper, such as
-    'Young Researcher Award, ..., for "Paper title: subtitle"', into the award itself and a
-    short note with the paper's main title, so one long entry does not stretch its card."""
-    match = re.match(r"^(.*?),\s+for\s+[“\"](.+?)[”\"]\.?$", name.strip())
-    if not match:
-        return name, ""
-    paper = match.group(2).split(":")[0].strip()
-    return match.group(1).strip(), f" · for “{paper}”"
+    """Split an award whose CV entry says what it was for into the award itself and a short
+    note, so one long entry does not stretch its card. Two forms are handled:
+
+    'Young Researcher Award, ..., for "Paper title: subtitle"'  ->  note: for "Paper title"
+    'McClusky Research Award, ..., for an outstanding doctoral research proposal'
+    """
+    text = name.strip()
+    quoted = re.match(r"^(.*?),\s+for\s+[“\"](.+?)[”\"]\.?$", text)
+    if quoted:
+        paper = quoted.group(2).split(":")[0].strip()
+        return use_acronyms(quoted.group(1).strip()), f" · for “{paper}”"
+    plain = re.match(r"^(.*?),\s+for\s+(.+?)\.?$", text)
+    if plain:
+        return use_acronyms(plain.group(1).strip()), f" · for {plain.group(2).strip()}"
+    return name, ""
+
+
+def use_acronyms(text: str) -> str:
+    """Shorten 'Association for Educational Communications and Technology (AECT)' to 'AECT'.
+
+    Only when the capitalised words really spell the acronym in brackets, so nothing else
+    in brackets (an amount, a year, a note) is touched. Used where space is tight."""
+
+    def shorten(match: re.Match) -> str:
+        words, acronym = match.group(1), match.group(2)
+        initials = "".join(word[0] for word in words.split() if word[0].isupper())
+        return acronym if initials == acronym else match.group(0)
+
+    return re.sub(r"([A-Z][A-Za-z&\- ]+?)\s+\(([A-Z]{2,8})\)", shorten, text)
 
 
 def render_home(data: dict[str, Any]) -> str:
@@ -3808,8 +3837,9 @@ def render_publication_sections(sections: list[dict[str, Any]]) -> str:
     section_html: list[str] = []
     for section in sections:
         entries = []
+        is_presentations = slugify(section["title"]) == "conference-presentations"
         for index, item in enumerate(section["items"], start=1):
-            status_label, status_class = citation_status(item)
+            status_label, status_class = citation_status(item, presentation=is_presentations)
             year = extract_year(item)
             entries.append(
                 f"""
