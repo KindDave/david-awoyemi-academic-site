@@ -3004,11 +3004,21 @@ def is_showcase_role(entry: dict[str, Any]) -> bool:
     return True
 
 
-def years_of_experience(sections: dict[str, list[str]]) -> int:
-    years = [int(match) for line in sections.values() for text in line for match in re.findall(r"\b(20\d{2}|19\d{2})\b", text)]
-    if not years:
+def years_of_experience(roles: list[dict[str, Any]]) -> int:
+    """Years since the first professional role started.
+
+    Only the dates of actual positions count (the entries of the Research, Teaching, and
+    Instructional Design Experience sections). Scanning the whole CV for its earliest year
+    picked up an undergraduate student-leadership line and overstated the figure."""
+    starts = [
+        int(match.group(0))
+        for role in roles
+        for match in [re.search(r"\b(19|20)\d{2}\b", str(role.get("date", "")))]
+        if match
+    ]
+    if not starts:
         return 1
-    return max(1, date.today().year - min(years) + 1)
+    return max(1, date.today().year - min(starts))
 
 
 def build_affiliation_cards(raw_affiliations: list[dict[str, str]]) -> list[dict[str, str]]:
@@ -3188,7 +3198,7 @@ def build_site_data() -> dict[str, Any]:
         "metrics": [
             {"value": len(journal_articles), "label": "Journal Articles", "href": "academic#peer-reviewed-journal-articles"},
             {"value": len(conference_presentations), "label": "Conference Presentations", "href": "academic#conference-presentations"},
-            {"value": years_of_experience(sections), "label": "Years Experience", "href": "research#core-roles"},
+            {"value": years_of_experience(research_entries + teaching_entries + design_entries), "label": "Years Experience", "href": "research#core-roles"},
             {"value": len(awards), "label": "Awards and Scholarships", "href": "./#awards"},
             {"value": len(funded_grants), "label": "Awarded Projects", "href": "academic#grants"},
         ],
