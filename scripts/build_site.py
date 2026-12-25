@@ -493,14 +493,17 @@ RESEARCH_CASE_STUDIES = [
             {
                 "src": "assets/images/research-case1-1.jpeg",
                 "alt": "VR hazard identification scenario with construction site",
+                "caption": "The virtual construction site",
             },
             {
                 "src": "assets/images/research-case1-2.jpeg",
                 "alt": "Night scaffold hazard markers in VR environment",
+                "caption": "Hazard markers on an unstable scaffold",
             },
             {
                 "src": "assets/images/research-case1-3.jpeg",
                 "alt": "AI avatar in immersive safety training environment",
+                "caption": "Feedback from the AI avatar",
             },
         ],
     },
@@ -539,7 +542,14 @@ RESEARCH_CASE_STUDIES = [
             "Supported conference dissemination around practical and equitable AI education design.",
         ],
         "reflection": "The strongest lesson here is that AI literacy is not only about tools. It is about helping learners interpret, question, and apply AI systems responsibly in disciplinary and civic contexts.",
-        "images": [],
+        "images": [
+            {
+                "src": "assets/images/case-aiwise-industry-panel.jpg",
+                "alt": "Two people on stage in front of a slide reading AI Fluency for the Workforce: An Expert Industry Panel, The University of Alabama College of Education",
+                "caption": "AI Fluency for the Workforce: an expert industry panel",
+                "focus": "center 4%",
+            },
+        ],
     },
     {
         "number": "03",
@@ -576,7 +586,24 @@ RESEARCH_CASE_STUDIES = [
             "Extended evaluation practice beyond self-report toward more responsive evidence models.",
         ],
         "reflection": "The project reinforced an important design belief: evaluation should not be an afterthought. It should be built into how we understand learning as it unfolds, especially in novel technology environments.",
-        "images": [],
+        "images": [
+            {
+                "src": "assets/images/case-itest-project-team.jpg",
+                "alt": "Eleven members of the Code-N-Sensor project team in matching red lab shirts, standing in a university hallway",
+                "caption": "The Code-N-Sensor project team",
+            },
+            {
+                "src": "assets/images/case-itest-beebot-math.jpg",
+                "alt": "A child points at number cards on a poster grid around a BeeBot floor robot, under handwritten definitions of code, algorithm, bug, and debugging",
+                "caption": "A math activity with BeeBot (2nd grade)",
+                "focus": "center 62%",
+            },
+            {
+                "src": "assets/images/case-itest-planning-wheel.jpg",
+                "alt": "A teacher's handwritten planning wheel linking standards, equipment, and instructional possibilities for a BeeBot lesson",
+                "caption": "A teacher's planning document for CS integration",
+            },
+        ],
     },
     {
         "number": "04",
@@ -614,7 +641,24 @@ RESEARCH_CASE_STUDIES = [
             "Ran a participant cohort April 22 — June 20, 2025 with completion incentives and a multi-instrument data set ready for thematic and statistical analysis.",
         ],
         "reflection": "Arts integration turns GenAI literacy into something pre-service teachers DO rather than something they read about — and that change of stance is what makes the competencies transferable to their own future classrooms.",
-        "images": [],
+        "gallery_aspect": "16 / 9",
+        "images": [
+            {
+                "src": "assets/images/case-genai-theatre-overview.jpg",
+                "alt": "Lesson video title slide: AI Literacy Through Theatre, Module Overview",
+                "caption": "Theatre module overview",
+            },
+            {
+                "src": "assets/images/case-genai-music-sound-mixing.jpg",
+                "alt": "Lesson video title slide: Music Lesson Four, Digital Sound Mixing",
+                "caption": "Music lesson four: digital sound mixing",
+            },
+            {
+                "src": "assets/images/case-genai-theatre-digital-drama.jpg",
+                "alt": "Lesson video title slide: Theatre Lesson Two, Harnessing Technology for Digital Drama",
+                "caption": "Theatre lesson two: digital drama",
+            },
+        ],
     },
 ]
 
@@ -4107,6 +4151,36 @@ def render_academic(data: dict[str, Any]) -> str:
     )
 
 
+def render_case_gallery(case: dict[str, Any]) -> str:
+    """The captioned photo strip under a case study header.
+
+    One image becomes a wide banner; two or three share a row. The cards crop every image
+    to a common shape, so each one links to its full-size file. An image may set "focus"
+    (a CSS object-position) to choose what the crop keeps, and a case may set
+    "gallery_aspect" (for example "16 / 9" for video stills, which must not lose their sides)."""
+    images = case.get("images", [])
+    if not images:
+        return ""
+    figures = []
+    for item in images:
+        focus = f' style="--focus: {escape(item["focus"])}"' if item.get("focus") else ""
+        caption = f"<figcaption>{escape(item['caption'])}</figcaption>" if item.get("caption") else ""
+        figures.append(
+            f"""
+                <figure class="media-card gallery-card">
+                  <a href="{escape(item['src'])}" target="_blank" rel="noopener" aria-label="Open the full image: {escape(item['alt'])}">
+                    <img src="{escape(item['src'])}" alt="{escape(item['alt'])}" loading="lazy" decoding="async"{focus}>
+                  </a>
+                  {caption}
+                </figure>"""
+        )
+    aspect = f' style="--case-aspect: {escape(case["gallery_aspect"])}"' if case.get("gallery_aspect") else ""
+    return f"""
+              <div class="case-gallery case-gallery--{min(len(images), 3)}"{aspect}>{''.join(figures)}
+              </div>
+"""
+
+
 def render_case_studies(cases: list[dict[str, Any]]) -> str:
     html_blocks: list[str] = []
     for case in cases:
@@ -4115,15 +4189,7 @@ def render_case_studies(cases: list[dict[str, Any]]) -> str:
         methods = "".join(f"<li>{escape(item)}</li>" for item in case["methods"])
         outcomes = "".join(f"<li>{escape(item)}</li>" for item in case["outcomes"])
         tags = "".join(f"<span>{escape(item)}</span>" for item in case["tags"])
-        gallery = render_media_cards(
-            [{"src": item["src"], "alt": item["alt"], "caption": ""} for item in case.get("images", [])],
-            extra_class="gallery-card",
-        )
-        gallery_section = f"""
-              <div class="case-gallery">
-                {gallery}
-              </div>
-""" if gallery else ""
+        gallery_section = render_case_gallery(case)
         html_blocks.append(
             f"""
             <article class="case-card fade">

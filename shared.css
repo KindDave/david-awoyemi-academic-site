@@ -1917,15 +1917,45 @@ main section[id],
   overflow: hidden;
 }
 
+/* Case study galleries. The layout follows the number of images: one image becomes a
+   wide banner, two sit side by side, three share a row. Cards crop to a common shape,
+   so each image links to its full-size file. */
 .case-gallery {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 1rem 1rem 0;
 }
 
-.case-gallery .media-card img {
-  aspect-ratio: 4 / 3;
-  min-height: 0;
+.case-gallery--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case-gallery--1 { grid-template-columns: 1fr; }
+
+.case-gallery .media-card { margin: 0; }
+
+.case-gallery .media-card a {
+  display: block;
+  height: 100%;
 }
+
+.case-gallery .media-card img {
+  aspect-ratio: var(--case-aspect, 4 / 3);
+  min-height: 0;
+  object-position: var(--focus, center);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-gallery--1 .media-card img { aspect-ratio: 21 / 9; }
+
+.case-gallery .media-card:hover img,
+.case-gallery .media-card a:focus-visible img {
+  transform: scale(1.04);
+}
+
+.case-gallery .media-card a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+
+/* The caption sits over the image: let clicks reach the link underneath. */
+.case-gallery .media-card figcaption { pointer-events: none; }
 
 .case-header {
   background: linear-gradient(135deg, #0f2d6b, #1c4ba3);
@@ -4003,3 +4033,8 @@ main section[id],
 /* Storyline 360 projects: two-column module grid */
 .elearning-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 900px) { .elearning-grid { grid-template-columns: 1fr; } }
+
+/* On narrow screens a single case study image shows in full instead of as a banner. */
+@media (max-width: 760px) {
+  .case-gallery--1 .media-card img { aspect-ratio: 3 / 2; }
+}
