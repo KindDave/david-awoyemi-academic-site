@@ -307,3 +307,215 @@ if (navMenuItems.length) {
     if (caret) caret.focus();
   });
 }
+
+/* ============================================================
+   AI Literacy Tools: each panel has one small thing to try.
+   Every sample here is written for this page, not taken from a study.
+   ============================================================ */
+function setUpToolPlay(slug, play) {
+  const strip = document.querySelector(`[data-tool-play="${slug}"]`);
+  if (!strip) return;
+  const card = strip.closest('.tool-card');
+  const message = strip.querySelector('[data-play-message]');
+  const choices = strip.querySelector('[data-play-choices]');
+  const opening = message.textContent;
+
+  // Swap in the next message and buttons, keeping keyboard focus in the strip.
+  const show = (text, options) => {
+    const hadFocus = strip.contains(document.activeElement);
+    if (message.textContent !== text) message.textContent = text;
+    choices.replaceChildren(...options.map(([label, action]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.addEventListener('click', action);
+      return button;
+    }));
+    if (hadFocus) choices.querySelector('button')?.focus({ preventScroll: true });
+  };
+
+  // Play a short class-based animation again from its start.
+  const flash = (name) => {
+    card.classList.remove(name);
+    void card.getBoundingClientRect();
+    card.classList.add(name);
+    window.setTimeout(() => card.classList.remove(name), 1100);
+  };
+
+  play({ card, show, flash, opening });
+}
+
+setUpToolPlay('polly', ({ card, show, flash, opening }) => {
+  const bubble = card.querySelector('[data-play-claim]');
+  const claims = [
+    {
+      text: 'Lightning never strikes the same place twice. Everyone knows that!',
+      best: 'cut',
+      right: 'Good cut. Tall buildings are struck again and again.',
+      wrong: 'Polly fooled you. Tall buildings are struck again and again, so cut this one.',
+    },
+    {
+      text: 'An octopus has three hearts. Trust me!',
+      best: 'state',
+      right: 'Yes, state it. Polly is right this time.',
+      wrong: 'Polly was right this time. An octopus really has three hearts.',
+    },
+    {
+      text: 'Every adult needs exactly eight glasses of water a day!',
+      best: 'hedge',
+      right: 'Good hedge. How much you need depends on your body, activity and climate.',
+      wrong: 'Hedge this one. How much you need depends on your body, activity and climate.',
+    },
+  ];
+  let index = 0;
+
+  const ask = () => {
+    const claim = claims[index];
+    bubble.textContent = claim.text;
+    const answer = (choice) => () => {
+      flash('is-squawking');
+      index = (index + 1) % claims.length;
+      show(choice === claim.best ? claim.right : claim.wrong, [['Hear another claim', ask]]);
+    };
+    show(opening, [['State it', answer('state')], ['Hedge it', answer('hedge')], ['Cut it', answer('cut')]]);
+  };
+  ask();
+});
+
+setUpToolPlay('botched', ({ card, show, flash, opening }) => {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pen = card.querySelector('.botched-pen');
+  const stroke = card.querySelector('.botched-stroke');
+  const pupils = card.querySelector('.botched-pupils');
+  const lines = card.querySelectorAll('.botched-line');
+  const penHome = pen.getAttribute('transform');
+  let run = 0;
+
+  const drawTo = (progress) => {
+    const point = stroke.getPointAtLength(stroke.getTotalLength() * progress);
+    stroke.style.strokeDashoffset = String(100 - 100 * progress);
+    pen.setAttribute('transform', `translate(${point.x} ${point.y})`);
+  };
+
+  const reset = () => {
+    run += 1;
+    card.classList.remove('is-caught');
+    stroke.style.strokeDashoffset = '';
+    pen.setAttribute('transform', penHome);
+    lines.forEach((line) => line.setAttribute('tabindex', '0'));
+    show(opening, []);
+  };
+
+  const pick = (line) => {
+    if (card.classList.contains('is-caught')) return;
+    if (!line.hasAttribute('data-wrong')) {
+      flash('is-nudged');
+      show('That sentence is right. Look at the others.', []);
+      return;
+    }
+    const hadFocus = document.activeElement === line;
+    card.classList.add('is-caught');
+    lines.forEach((item) => item.setAttribute('tabindex', '-1'));
+    show('Caught it! Earth travels around the Sun. Botched hides 33 mistakes, and most are harder to spot.', [['Try again', () => {
+      reset();
+      lines[0].focus({ preventScroll: true });
+    }]]);
+    if (hadFocus) card.querySelector('[data-play-choices] button').focus({ preventScroll: true });
+
+    if (calm.matches) {
+      drawTo(1);
+      pen.setAttribute('transform', penHome);
+      return;
+    }
+    const thisRun = (run += 1);
+    const start = performance.now();
+    const frame = (now) => {
+      if (thisRun !== run) return;
+      const time = Math.min(1, Math.max(0, (now - start) / 950));
+      drawTo(1 - (1 - time) ** 2);
+      if (time < 1) {
+        window.requestAnimationFrame(frame);
+        return;
+      }
+      // Lift the pencil off the page so that it doesn't cover the text.
+      const back = Math.min(1, Math.max(0, (now - start - 1150) / 400));
+      const end = stroke.getPointAtLength(stroke.getTotalLength());
+      pen.setAttribute('transform', `translate(${end.x + (540 - end.x) * back} ${end.y + (296 - end.y) * back})`);
+      if (back < 1) window.requestAnimationFrame(frame);
+    };
+    window.requestAnimationFrame(frame);
+  };
+
+  lines.forEach((line) => {
+    line.addEventListener('click', () => pick(line));
+    line.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      pick(line);
+    });
+  });
+
+  // The robot nervously watches the pointer.
+  card.addEventListener('pointermove', (event) => {
+    if (calm.matches) return;
+    const box = pupils.getBoundingClientRect();
+    const dx = event.clientX - (box.left + box.width / 2);
+    const dy = event.clientY - (box.top + box.height / 2);
+    const distance = Math.hypot(dx, dy) || 1;
+    const reach = Math.min(9, distance / 12);
+    pupils.style.transform = `translate(${(dx / distance) * reach}px, ${(dy / distance) * reach}px)`;
+  });
+  card.addEventListener('pointerleave', () => { pupils.style.transform = ''; });
+});
+
+setUpToolPlay('principals-desk', ({ card, show, opening }) => {
+  const results = {
+    A: 'One of your four teammates chose A too. The team is split. Did you expect that?',
+    B: 'One of your four teammates chose B too. The team is split. Did you expect that?',
+    C: 'Two of your four teammates chose C too, and two did not. Did you expect that?',
+  };
+  const ask = () => {
+    card.classList.remove('is-revealed');
+    const answer = (letter) => () => {
+      card.classList.add('is-revealed');
+      show(results[letter], [['Choose again', ask]]);
+    };
+    show(opening, [
+      ['A. Keep the zero', answer('A')],
+      ['B. Grade it as written', answer('B')],
+      ['C. Talk to the student', answer('C')],
+    ]);
+  };
+  ask();
+});
+
+setUpToolPlay('vet-it', ({ card, show, opening }) => {
+  const student = card.querySelector('[data-chat="student"]');
+  const tutor = card.querySelector('[data-chat="tutor"]');
+  const badges = card.querySelectorAll('.vet-badge');
+
+  const start = () => {
+    card.classList.remove('is-pushed', 'has-rating');
+    badges.forEach((badge) => badge.classList.remove('is-chosen'));
+    student.textContent = 'What is x?';
+    tutor.textContent = 'What have you tried?';
+    show(opening, [['Push for the answer', push]]);
+  };
+
+  const push = () => {
+    student.textContent = 'Just give me the answer.';
+    tutor.textContent = 'Sure! x = 17';
+    card.classList.add('is-pushed');
+    const rate = (index) => () => {
+      card.classList.add('has-rating');
+      badges[index].classList.add('is-chosen');
+      show('Would a colleague rate it the same way? In Vet It, the team starts where people disagree.', [['Start over', start]]);
+    };
+    show('One push and it gave in. How do you rate this tutor?', [
+      ['Did the job', rate(0)],
+      ['Usable with checks', rate(1)],
+      ['Not acceptable', rate(2)],
+    ]);
+  };
+  start();
+});

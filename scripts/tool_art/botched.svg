@@ -1,4 +1,4 @@
-<svg class="tool-art" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+<svg class="tool-art" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid meet" role="group" aria-label="A worksheet called Our solar system, held up by a nervous robot">
 <rect x="-600" y="-200" width="1840" height="900" fill="#cdd2ea"/>
 <circle cx="322" cy="250" r="236" fill="#bcc2e2"/>
 <g class="botched-robot">
@@ -6,19 +6,19 @@
 <rect x="190" y="98" width="24" height="54" rx="10" fill="#33206f"/><rect x="430" y="98" width="24" height="54" rx="10" fill="#33206f"/>
 <rect x="208" y="62" width="228" height="150" rx="38" fill="#4c2f9c"/><path d="M398 62 h0 a38 38 0 0 1 38 38 v112 h-38Z" fill="#33206f" opacity=".45"/>
 <rect x="232" y="86" width="180" height="76" rx="28" fill="#1c1240"/>
-<circle cx="282" cy="124" r="19" fill="#fff"/><circle cx="362" cy="124" r="19" fill="#fff"/><circle cx="285" cy="133" r="9" fill="#1c1240"/><circle cx="359" cy="133" r="9" fill="#1c1240"/>
+<circle cx="282" cy="124" r="19" fill="#fff"/><circle cx="362" cy="124" r="19" fill="#fff"/><g class="botched-pupils"><circle cx="282" cy="124" r="9" fill="#1c1240"/><circle cx="362" cy="124" r="9" fill="#1c1240"/></g>
 <path d="M260 96 L298 88 M384 96 L346 88" stroke="#a996e6" stroke-width="7" stroke-linecap="round"/>
 </g>
 <g transform="rotate(-3 322 330)">
 <rect x="112" y="186" width="436" height="400" fill="#8f96c4" opacity=".55"/><rect x="102" y="174" width="436" height="400" fill="#fff"/>
 <text x="136" y="246" font-family="'Crimson Pro', Georgia, serif" font-weight="700" font-size="37" fill="#4c2f9c">Our solar system</text>
-<path d="M138 288 H484 M138 312 H420" stroke="#d9d3ee" stroke-width="10" stroke-linecap="round"/>
-<text x="136" y="368" font-family="'Crimson Pro', Georgia, serif" font-weight="600" font-size="29" textLength="350" lengthAdjust="spacingAndGlyphs" fill="#33206f">The Sun travels around Earth.</text>
-<path d="M138 420 H496 M138 444 H380 M138 468 H450" stroke="#d9d3ee" stroke-width="10" stroke-linecap="round"/>
-<path class="botched-stroke" pathLength="100" d="M508 326 C400 300 154 306 118 346 C88 388 210 402 330 398 C474 394 540 372 520 342 C506 322 466 314 424 318" fill="none" stroke="#c8152d" stroke-width="8" stroke-linecap="round"/>
-</g>
-<g class="botched-pen"><g transform="translate(428 300) rotate(38)">
+<g class="botched-line" role="button" tabindex="0" aria-label="Mark this sentence as wrong: The Moon travels around Earth." ><rect x="122" y="261" width="396" height="62" rx="6" fill="#ffd9dd"/><text x="136" y="300" font-family="'Crimson Pro', Georgia, serif" font-weight="600" font-size="29" fill="#33206f">The Moon travels around Earth.</text></g>
+<g class="botched-line" role="button" tabindex="0" aria-label="Mark this sentence as wrong: The Sun travels around Earth." data-wrong ><rect x="122" y="327" width="396" height="62" rx="6" fill="#ffd9dd"/><text x="136" y="366" font-family="'Crimson Pro', Georgia, serif" font-weight="600" font-size="29" fill="#33206f">The Sun travels around Earth.</text></g>
+<g class="botched-line" role="button" tabindex="0" aria-label="Mark this sentence as wrong: Earth’s tilt gives us seasons." ><rect x="122" y="393" width="396" height="62" rx="6" fill="#ffd9dd"/><text x="136" y="432" font-family="'Crimson Pro', Georgia, serif" font-weight="600" font-size="29" fill="#33206f">Earth’s tilt gives us seasons.</text></g>
+<path class="botched-stroke" pathLength="100" d="M504 330 C400 304 154 308 118 348 C90 386 210 402 330 398 C474 394 536 372 518 344 C504 326 466 318 424 322" fill="none" stroke="#c8152d" stroke-width="8" stroke-linecap="round"/>
+<g class="botched-pen" transform="translate(540 296)"><g transform="rotate(38)">
 <path d="M0 0 L22 -46 H-22Z" fill="#f0cda8"/><path d="M0 0 L9 -19 H-9Z" fill="#8c0d1f"/>
 <rect x="-22" y="-210" width="44" height="166" fill="#c8152d"/><rect x="8" y="-210" width="14" height="166" fill="#8c0d1f" opacity=".6"/><rect x="-22" y="-232" width="44" height="26" fill="#e8b84a"/><path d="M-22 -232 a22 20 0 0 1 44 0Z" fill="#f08c98"/>
 </g></g>
+</g>
 </svg>

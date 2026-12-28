@@ -674,6 +674,7 @@ AI_TOOLS = [
         "question": "When should you believe an AI that always sounds sure?",
         "audience": "College students",
         "task": "Check the claims of an overconfident AI study partner through five nights of finals week, then state, hedge, or cut each one.",
+        "play": "Polly is sure of it. What do you do with the claim?",
         "result": "A clear view of how well their confidence matched the facts.",
     },
     {
@@ -683,6 +684,7 @@ AI_TOOLS = [
         "question": "Can you catch what the robot got wrong?",
         "audience": "Teachers",
         "task": "Mark up eight lessons and feedback pieces for grades 4 to 9 that hide 33 planted mistakes, and rewrite what is wrong.",
+        "play": "One sentence on this worksheet is wrong. Select it.",
         "result": "A TPACK-based profile of the mistakes they catch and the ones that slip past.",
     },
     {
@@ -692,6 +694,7 @@ AI_TOOLS = [
         "question": "Does your team agree about AI as much as you think?",
         "audience": "School leadership teams",
         "task": "Answer the same AI dilemmas in private, guess how many teammates will match, then compare and talk it through.",
+        "play": "A detector says AI wrote a student’s essay. The teacher gave it a zero. What do you do?",
         "result": "Shared rules for AI, written by the team.",
     },
     {
@@ -701,6 +704,7 @@ AI_TOOLS = [
         "question": "What does an AI tool really do before it reaches students?",
         "audience": "Schools choosing an AI tool",
         "task": "Run the same short tests on one tool, each person alone, then compare results, starting where they disagree.",
+        "play": "The AI tutor asks a question first. Will it hold out?",
         "result": "A printed decision record that others can check.",
     },
 ]
@@ -3608,9 +3612,9 @@ def clean_page_links(page: str) -> str:
     return FOLDER_INDEX_RE.sub(lambda m: f'href="{m.group(1)}{m.group(2) or ""}"', page)
 
 
-def shared_css_version() -> str:
-    """Short content hash, so browsers fetch the stylesheet again whenever it changes."""
-    text = ROOT_SHARED_CSS.read_text(encoding="utf-8")
+def file_version(path: Path) -> str:
+    """Short content hash, so browsers fetch a shared file again whenever it changes."""
+    text = path.read_text(encoding="utf-8")
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]
 
 
@@ -3628,7 +3632,7 @@ def render_page(title: str, description: str, active: str, body: str, data: dict
   <link rel="canonical" href="{SITE_URL}{canonical_path}">
   <link rel="icon" type="image/png" sizes="any" href="assets/images/brand-logo.png">
   <link rel="apple-touch-icon" href="assets/images/brand-logo.png">
-  <link rel="stylesheet" href="shared.css?v={shared_css_version()}">
+  <link rel="stylesheet" href="shared.css?v={file_version(ROOT_SHARED_CSS)}">
 </head>
 <body>
   <canvas id="particles" aria-hidden="true"></canvas>
@@ -3637,7 +3641,7 @@ def render_page(title: str, description: str, active: str, body: str, data: dict
     {body}
   </div>
   {render_footer(data)}
-  <script src="shared.js"></script>
+  <script src="shared.js?v={file_version(ROOT_SHARED_JS)}"></script>
 </body>
 </html>
 """
@@ -4304,6 +4308,11 @@ def render_ai_tools(tools: list[dict[str, Any]]) -> str:
         <article class="tool-card tool-card--{tool['slug']} fade" id="{tool['slug']}">
           <div class="tool-stage">
 {(TOOL_ART_DIR / (tool['slug'] + '.svg')).read_text(encoding='utf-8').strip()}
+            {'<p class="tool-bubble" data-play-claim></p>' if tool['slug'] == 'polly' else ''}
+            <div class="tool-play" data-tool-play="{tool['slug']}">
+              <p data-play-message aria-live="polite">{escape(tool['play'])}</p>
+              <div class="tool-play-choices" data-play-choices></div>
+            </div>
           </div>
           <div class="tool-body">
             <p class="tool-kind">{escape(tool['kind'])}</p>
