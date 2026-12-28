@@ -1,4 +1,4 @@
-<svg class="tool-art" viewBox="-60 20 860 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+<svg class="tool-art" viewBox="-60 20 860 520" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
 <defs><linearGradient id="polly-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132945"></stop><stop offset="1" stop-color="#33476c"></stop></linearGradient>
 <linearGradient id="polly-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e4646"></stop><stop offset="1" stop-color="#185e58"></stop></linearGradient>
 <clipPath id="polly-pane"><rect x="66" y="26" width="298" height="294" rx="6"></rect></clipPath></defs>

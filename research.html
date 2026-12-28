@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://www.davidawoyemi.net/research">
   <link rel="icon" type="image/png" sizes="any" href="assets/images/brand-logo.png">
   <link rel="apple-touch-icon" href="assets/images/brand-logo.png">
-  <link rel="stylesheet" href="shared.css?v=76f8e197">
+  <link rel="stylesheet" href="shared.css?v=b11c6e90">
 </head>
 <body>
   <canvas id="particles" aria-hidden="true"></canvas>
@@ -511,11 +511,12 @@
         <h2>Tools for thinking clearly about AI.</h2>
         <p>Four original web tools that let students, teachers, and school leaders practice judging AI for themselves.</p>
       </div>
-      <div class="tool-grid">
+      <ul class="tool-index" aria-label="Jump to a tool"><li><a class="tool-link tool-link--polly" href="#polly"><strong>Polly Wants an A</strong><span>Game</span></a></li><li><a class="tool-link tool-link--botched" href="#botched"><strong>Botched</strong><span>Red-pen challenge</span></a></li><li><a class="tool-link tool-link--principals-desk" href="#principals-desk"><strong>Principal&#x27;s Desk</strong><span>Team exercise</span></a></li><li><a class="tool-link tool-link--vet-it" href="#vet-it"><strong>Vet It</strong><span>Evaluation kit</span></a></li></ul>
+      <div class="tool-list">
         
-        <article class="tool-card tool-card--polly fade">
+        <article class="tool-card tool-card--polly fade" id="polly">
           <div class="tool-stage">
-<svg class="tool-art" viewBox="-60 20 860 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+<svg class="tool-art" viewBox="-60 20 860 520" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
 <defs><linearGradient id="polly-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132945"></stop><stop offset="1" stop-color="#33476c"></stop></linearGradient>
 <linearGradient id="polly-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e4646"></stop><stop offset="1" stop-color="#185e58"></stop></linearGradient>
 <clipPath id="polly-pane"><rect x="66" y="26" width="298" height="294" rx="6"></rect></clipPath></defs>
@@ -561,16 +562,20 @@
 </svg>
           </div>
           <div class="tool-body">
-            <p class="tool-audience">Game for college students</p>
+            <p class="tool-kind">Game</p>
             <h3>Polly Wants an A</h3>
             <p class="tool-question">When should you believe an AI that always sounds sure?</p>
-            <p>It is finals week, and your AI study partner is a parrot who is often wrong. Players spend limited minutes checking Polly&#x27;s claims, then state, hedge, or cut each one, and see how well their confidence matched the facts.</p>
+            <dl class="tool-facts">
+              <div><dt>Who it is for</dt><dd>College students</dd></div>
+              <div><dt>What they do</dt><dd>Check the claims of an overconfident AI study partner through five nights of finals week, then state, hedge, or cut each one.</dd></div>
+              <div><dt>What they get</dt><dd>A clear view of how well their confidence matched the facts.</dd></div>
+            </dl>
           </div>
         </article>
 
-        <article class="tool-card tool-card--botched fade">
+        <article class="tool-card tool-card--botched fade" id="botched">
           <div class="tool-stage">
-<svg class="tool-art" viewBox="0 0 640 480" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+<svg class="tool-art" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
 <rect x="-600" y="-200" width="1840" height="900" fill="#cdd2ea"/>
 <circle cx="322" cy="250" r="236" fill="#bcc2e2"/>
 <g class="botched-robot">
@@ -583,8 +588,7 @@
 </g>
 <g transform="rotate(-3 322 330)">
 <rect x="112" y="186" width="436" height="400" fill="#8f96c4" opacity=".55"/><rect x="102" y="174" width="436" height="400" fill="#fff"/>
-<text x="136" y="218" font-family="'Atkinson Hyperlegible', sans-serif" font-weight="700" font-size="17" fill="#6b5aa8">Made by AI</text>
-<text x="136" y="258" font-family="'Crimson Pro', Georgia, serif" font-weight="700" font-size="37" fill="#4c2f9c">Our solar system</text>
+<text x="136" y="246" font-family="'Crimson Pro', Georgia, serif" font-weight="700" font-size="37" fill="#4c2f9c">Our solar system</text>
 <path d="M138 288 H484 M138 312 H420" stroke="#d9d3ee" stroke-width="10" stroke-linecap="round"/>
 <text x="136" y="368" font-family="'Crimson Pro', Georgia, serif" font-weight="600" font-size="29" textLength="350" lengthAdjust="spacingAndGlyphs" fill="#33206f">The Sun travels around Earth.</text>
 <path d="M138 420 H496 M138 444 H380 M138 468 H450" stroke="#d9d3ee" stroke-width="10" stroke-linecap="round"/>
@@ -597,16 +601,20 @@
 </svg>
           </div>
           <div class="tool-body">
-            <p class="tool-audience">Red-pen challenge for teachers</p>
+            <p class="tool-kind">Red-pen challenge</p>
             <h3>Botched</h3>
             <p class="tool-question">Can you catch what the robot got wrong?</p>
-            <p>Eight lessons and feedback pieces for grades 4 to 9 hide 33 planted mistakes. Teachers mark them, rewrite them, and finish with a TPACK-based profile of what they catch and what slips past.</p>
+            <dl class="tool-facts">
+              <div><dt>Who it is for</dt><dd>Teachers</dd></div>
+              <div><dt>What they do</dt><dd>Mark up eight lessons and feedback pieces for grades 4 to 9 that hide 33 planted mistakes, and rewrite what is wrong.</dd></div>
+              <div><dt>What they get</dt><dd>A TPACK-based profile of the mistakes they catch and the ones that slip past.</dd></div>
+            </dl>
           </div>
         </article>
 
-        <article class="tool-card tool-card--principals-desk fade">
+        <article class="tool-card tool-card--principals-desk fade" id="principals-desk">
           <div class="tool-stage">
-<svg class="tool-art" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<svg class="tool-art" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
 <rect x="-600" y="-200" width="1840" height="900" fill="#f0bd52"/>
 <rect x="-600" y="-200" width="1840" height="300" fill="#f5cb6d"/>
 <g><circle cx="320" cy="82" r="46" fill="#1a4f47"/><circle cx="320" cy="82" r="37" fill="#fff8e6"/><path d="M320 82 V56 M320 82 L338 92" stroke="#1a4f47" stroke-width="6" stroke-linecap="round"/></g>
@@ -636,16 +644,20 @@
 </svg>
           </div>
           <div class="tool-body">
-            <p class="tool-audience">Team exercise for school leaders</p>
+            <p class="tool-kind">Team exercise</p>
             <h3>Principal&#x27;s Desk</h3>
             <p class="tool-question">Does your team agree about AI as much as you think?</p>
-            <p>Each leader answers the same AI dilemmas in private and guesses how many teammates will match. The team then compares, talks it through, and writes shared rules.</p>
+            <dl class="tool-facts">
+              <div><dt>Who it is for</dt><dd>School leadership teams</dd></div>
+              <div><dt>What they do</dt><dd>Answer the same AI dilemmas in private, guess how many teammates will match, then compare and talk it through.</dd></div>
+              <div><dt>What they get</dt><dd>Shared rules for AI, written by the team.</dd></div>
+            </dl>
           </div>
         </article>
 
-        <article class="tool-card tool-card--vet-it fade">
+        <article class="tool-card tool-card--vet-it fade" id="vet-it">
           <div class="tool-stage">
-<svg class="tool-art" viewBox="0 0 860 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<svg class="tool-art" viewBox="0 0 860 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
 <rect x="-600" y="-200" width="2060" height="900" fill="#3446a8"/>
 <circle cx="430" cy="236" r="300" fill="#3f53bd"/>
 <rect x="-600" y="410" width="2060" height="300" fill="#222f7d"/><rect x="-600" y="410" width="2060" height="10" fill="#5468d0"/>
@@ -666,10 +678,14 @@
 </svg>
           </div>
           <div class="tool-body">
-            <p class="tool-audience">Evaluation kit for schools</p>
+            <p class="tool-kind">Evaluation kit</p>
             <h3>Vet It</h3>
             <p class="tool-question">What does an AI tool really do before it reaches students?</p>
-            <p>A small team picks one AI tool and one job for it, and everyone runs the same short tests alone. They compare results, starting where they disagree, and print a decision record that others can check.</p>
+            <dl class="tool-facts">
+              <div><dt>Who it is for</dt><dd>Schools choosing an AI tool</dd></div>
+              <div><dt>What they do</dt><dd>Run the same short tests on one tool, each person alone, then compare results, starting where they disagree.</dd></div>
+              <div><dt>What they get</dt><dd>A printed decision record that others can check.</dd></div>
+            </dl>
           </div>
         </article>
       </div>

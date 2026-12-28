@@ -670,30 +670,38 @@ AI_TOOLS = [
     {
         "slug": "polly",
         "name": "Polly Wants an A",
-        "audience": "Game for college students",
+        "kind": "Game",
         "question": "When should you believe an AI that always sounds sure?",
-        "body": "It is finals week, and your AI study partner is a parrot who is often wrong. Players spend limited minutes checking Polly's claims, then state, hedge, or cut each one, and see how well their confidence matched the facts.",
+        "audience": "College students",
+        "task": "Check the claims of an overconfident AI study partner through five nights of finals week, then state, hedge, or cut each one.",
+        "result": "A clear view of how well their confidence matched the facts.",
     },
     {
         "slug": "botched",
         "name": "Botched",
-        "audience": "Red-pen challenge for teachers",
+        "kind": "Red-pen challenge",
         "question": "Can you catch what the robot got wrong?",
-        "body": "Eight lessons and feedback pieces for grades 4 to 9 hide 33 planted mistakes. Teachers mark them, rewrite them, and finish with a TPACK-based profile of what they catch and what slips past.",
+        "audience": "Teachers",
+        "task": "Mark up eight lessons and feedback pieces for grades 4 to 9 that hide 33 planted mistakes, and rewrite what is wrong.",
+        "result": "A TPACK-based profile of the mistakes they catch and the ones that slip past.",
     },
     {
         "slug": "principals-desk",
         "name": "Principal's Desk",
-        "audience": "Team exercise for school leaders",
+        "kind": "Team exercise",
         "question": "Does your team agree about AI as much as you think?",
-        "body": "Each leader answers the same AI dilemmas in private and guesses how many teammates will match. The team then compares, talks it through, and writes shared rules.",
+        "audience": "School leadership teams",
+        "task": "Answer the same AI dilemmas in private, guess how many teammates will match, then compare and talk it through.",
+        "result": "Shared rules for AI, written by the team.",
     },
     {
         "slug": "vet-it",
         "name": "Vet It",
-        "audience": "Evaluation kit for schools",
+        "kind": "Evaluation kit",
         "question": "What does an AI tool really do before it reaches students?",
-        "body": "A small team picks one AI tool and one job for it, and everyone runs the same short tests alone. They compare results, starting where they disagree, and print a decision record that others can check.",
+        "audience": "Schools choosing an AI tool",
+        "task": "Run the same short tests on one tool, each person alone, then compare results, starting where they disagree.",
+        "result": "A printed decision record that others can check.",
     },
 ]
 
@@ -4281,18 +4289,31 @@ def render_case_studies(cases: list[dict[str, Any]]) -> str:
     return "\n".join(html_blocks)
 
 
+def render_ai_tools_index(tools: list[dict[str, Any]]) -> str:
+    links = "".join(
+        f'<li><a class="tool-link tool-link--{tool["slug"]}" href="#{tool["slug"]}">'
+        f'<strong>{escape(tool["name"])}</strong><span>{escape(tool["kind"])}</span></a></li>'
+        for tool in tools
+    )
+    return f'<ul class="tool-index" aria-label="Jump to a tool">{links}</ul>'
+
+
 def render_ai_tools(tools: list[dict[str, Any]]) -> str:
     return "\n".join(
         f"""
-        <article class="tool-card tool-card--{tool['slug']} fade">
+        <article class="tool-card tool-card--{tool['slug']} fade" id="{tool['slug']}">
           <div class="tool-stage">
 {(TOOL_ART_DIR / (tool['slug'] + '.svg')).read_text(encoding='utf-8').strip()}
           </div>
           <div class="tool-body">
-            <p class="tool-audience">{escape(tool['audience'])}</p>
+            <p class="tool-kind">{escape(tool['kind'])}</p>
             <h3>{escape(tool['name'])}</h3>
             <p class="tool-question">{escape(tool['question'])}</p>
-            <p>{escape(tool['body'])}</p>
+            <dl class="tool-facts">
+              <div><dt>Who it is for</dt><dd>{escape(tool['audience'])}</dd></div>
+              <div><dt>What they do</dt><dd>{escape(tool['task'])}</dd></div>
+              <div><dt>What they get</dt><dd>{escape(tool['result'])}</dd></div>
+            </dl>
           </div>
         </article>
         """.rstrip()
@@ -4400,7 +4421,8 @@ def render_research(data: dict[str, Any]) -> str:
         <h2>Tools for thinking clearly about AI.</h2>
         <p>Four original web tools that let students, teachers, and school leaders practice judging AI for themselves.</p>
       </div>
-      <div class="tool-grid">
+      {render_ai_tools_index(AI_TOOLS)}
+      <div class="tool-list">
         {render_ai_tools(AI_TOOLS)}
       </div>
       <div class="tool-cta">
