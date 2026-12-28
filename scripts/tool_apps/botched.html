@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Botched</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* The robot types in purple, like an old school duplicator. The reader marks in red. */
+:root { color-scheme: light; --desk: #dfe3ee; --paper: #fff; --ink: #1f2130; --soft: #565a70; --line: #c3c8d8; --robot: #4a2f9a; --robot-pale: #ece8fa; --red: #c4142f; --red-deep: #930d21; --red-pale: #fdecee; --book: "Century Schoolbook", "New Century Schoolbook", "Bookman Old Style", Georgia, serif; }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 17px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 72rem; margin: 0 auto; padding: 1.5rem clamp(.75rem, 3vw, 2rem) 4rem; outline: 0; }
+h1, h2, h3 { line-height: 1.2; margin: 0; text-wrap: balance; } h1:focus { outline: 0; }
+h2 { font-size: 1.15rem; margin: 2rem 0 .6rem; }
+p { margin: 0 0 .8rem; max-width: 66ch; } small, .small { font-size: .92rem; color: var(--soft); }
+ul { padding-left: 1.2rem; margin: 0 0 .8rem; } a { color: var(--robot); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 3px solid var(--robot); outline-offset: 2px; }
+button, input, textarea { font: inherit; color: inherit; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }
+.btn { min-height: 46px; padding: .5rem 1.1rem; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); font-weight: 600; cursor: pointer; }
+.btn:hover { background: #f1f2f8; } .btn.main { background: var(--red); border-color: var(--red); color: #fff; } .btn.main:hover { background: var(--red-deep); }
+.btn.plain { background: none; border-color: transparent; text-decoration: underline; }
+#top { max-width: 72rem; margin: 0 auto; padding: .5rem clamp(.75rem, 3vw, 2rem) 0; } #top:empty { display: none; }
+.brand { all: unset; cursor: pointer; font: 700 1.3rem var(--book); color: var(--robot); padding: .5rem 0; } .brand:focus-visible { outline: 3px solid var(--robot); }
+
+/* Home */
+.hero { padding: clamp(1rem, 6vw, 4rem) 0 1rem; }
+.logo { font: 700 clamp(3.6rem, 15vw, 9.5rem)/1 var(--book); color: var(--robot); letter-spacing: -.035em; margin: 0 0 2rem .12em; }
+.circled { position: relative; display: inline-block; }
+.circled svg { position: absolute; left: -.17em; top: -.1em; width: calc(100% + .32em); height: 1.25em; overflow: visible; }
+.circled path { fill: none; stroke: var(--red); stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; animation: draw .9s .25s ease-out both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .circled path { animation: none; } }
+.lead { font-size: 1.25rem; }
+.pile { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; width: 100%; text-align: left; background: var(--paper); border: 0; border-bottom: 1px solid var(--line); padding: .9rem 1.1rem; cursor: pointer; }
+.item:hover { background: var(--robot-pale); } .item b { font: 700 1.12rem var(--book); color: var(--robot); } .item span { grid-column: 1; color: var(--soft); } .item em { grid-area: 1 / 2 / 3; align-self: center; font-style: normal; }
+.item.done em { color: var(--red-deep); font-weight: 600; }
+
+/* A lesson on the desk */
+.desk { display: grid; gap: 1.25rem; align-items: start; }
+.sheet { background: var(--paper); padding: clamp(1.1rem, 4vw, 2.75rem) clamp(.75rem, 4vw, 2.75rem); box-shadow: 0 1px 3px #1f213033; }
+.sheet h1 { font: 700 clamp(1.6rem, 4vw, 2.2rem)/1.15 var(--book); color: var(--robot); margin-bottom: .3rem; }
+.sheet > header { padding: 0 .75rem 1rem; } .sheet > header p { margin: 0; color: var(--soft); } .sheet .made { color: var(--robot); font-weight: 600; margin-bottom: .4rem; }
+.work { margin: 0 .75rem 1.25rem; padding: 1rem 1.1rem; background: #f3f4f8; } .work h2 { margin: 0 0 .4rem; font-size: 1rem; } .work p { margin: 0; }
+.passage { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 4px; padding: .7rem .75rem; cursor: pointer; }
+.passage:hover { background: var(--red-pale); }
+.label { display: block; font-weight: 600; font-size: .92rem; color: var(--soft); margin: 0; }
+.text { display: block; font: 1.12rem/1.55 var(--book); color: var(--robot); margin: 0; max-width: 62ch; }
+.on .text, .caught .text, .fine .text { text-decoration: underline wavy var(--red) 1.5px; text-underline-offset: 5px; }
+.tag { display: inline-block; margin-top: .35rem; color: var(--red-deep); font-weight: 700; }
+.tag::before { content: "✗ "; }
+fieldset { border: 0; margin: 0; padding: 0; } legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
+.part fieldset { margin: .1rem .75rem 1rem; padding: .9rem 1rem 1rem; background: var(--red-pale); border-radius: 4px; }
+.part legend { float: left; width: 100%; } .part legend + * { clear: both; }
+.kind, .sure { display: flex; gap: .65rem; align-items: flex-start; padding: .4rem 0; cursor: pointer; min-height: 40px; }
+.kind small { display: block; } input[type=radio] { width: 1.15rem; height: 1.15rem; margin: .2rem 0 0; accent-color: var(--red); flex: none; }
+.kind small { color: var(--ink); }
+aside section { background: var(--paper); padding: 1.1rem 1.25rem; margin-bottom: 1rem; box-shadow: 0 1px 3px #1f213033; } aside h2 { margin: 0 0 .5rem; } aside ul { margin: 0; }
+.err { color: var(--red-deep); font-weight: 600; margin: .5rem 0; } .err:empty { display: none; } .finish > .btn { width: 100%; margin-top: .5rem; }
+
+/* Marked work */
+.graded .part { padding: .7rem .75rem; } .missed .text { background: var(--robot-pale); }
+.note { margin: .7rem 0 .4rem; padding: .8rem 1rem .3rem; border-radius: 4px; background: var(--red-pale); } .note p { margin-bottom: .6rem; }
+.missed .note { background: var(--robot-pale); } .fine .note { background: #f0f1f5; }
+.note h3 { font-size: 1.05rem; margin-bottom: .4rem; color: var(--red-deep); } .missed .note h3 { color: var(--robot); } .fine .note h3 { color: var(--ink); }
+.note h3 span { margin-left: .5rem; padding: .1rem .5rem; border-radius: 3px; background: var(--ink); color: #fff; font-size: .82rem; }
+.note .soft, .src { font-size: .94rem; } details { margin-top: .4rem; } summary { cursor: pointer; color: var(--soft); min-height: 28px; } details p { margin: .3rem 0; }
+.tally { display: flex; gap: 1.5rem; } .tally b { font: 700 1.6rem/1 var(--book); margin-left: .2rem; } .tally.big b { font-size: 2.6rem; } .pen { color: var(--red); font-weight: 600; } .bot { color: var(--robot); font-weight: 600; }
+.link-btn { all: unset; cursor: pointer; text-decoration: underline; color: var(--ink); font: inherit; } .link-btn:focus-visible { outline: 3px solid var(--robot); outline-offset: 2px; }
+
+/* Fix it */
+.fix-inline { display: flex; flex-wrap: wrap; gap: .45rem .8rem; align-items: center; margin: .35rem 0 .4rem; }
+.fix-inline .btn.plain { min-height: 40px; padding: .25rem 0; font-size: .95rem; }
+.btn.small-btn { min-height: 40px; padding: .35rem .8rem; font-size: .94rem; }
+.our-fix { margin: .35rem 0 .65rem; padding: .6rem .8rem; border-left: 4px solid var(--ink); background: var(--paper); border-radius: 0 4px 4px 0; }
+.fix-badge { display: inline-block; padding: .1rem .5rem; border-radius: 3px; border: 1.5px solid var(--red); color: var(--red-deep); font-size: .85rem; font-weight: 700; }
+.fix-badge.draft { border-style: dashed; }
+.fix-panel { background: var(--paper); padding: clamp(1.1rem, 4vw, 2rem) clamp(1rem, 4vw, 2.75rem); margin-top: 1.25rem; box-shadow: 0 1px 3px #1f213033; }
+.fix-panel h2 { margin: 0 0 .6rem; font-size: 1.35rem; }
+.fix-panel h2:focus, #rewrites-head:focus { outline: 0; }
+.opt { font-size: .85rem; font-weight: 600; color: var(--soft); margin-left: .35rem; }
+.fix-list { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .5rem; }
+.fix-pick { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; width: 100%; text-align: left; padding: .75rem 1rem; min-height: 46px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 4px; cursor: pointer; }
+.fix-pick:hover { background: var(--red-pale); border-color: var(--red); }
+.fix-pick.chosen { border-color: var(--red); background: var(--red-pale); }
+.fix-pick.drafted { border-style: dashed; border-color: var(--red); }
+.fix-pick span { color: var(--soft); font-size: .92rem; }
+.fix-form { margin-top: .4rem; }
+.fix-orig { margin-bottom: 1rem; padding: .7rem .9rem; background: var(--robot-pale); border-radius: 4px; }
+.fix-label { display: block; font-weight: 600; margin-bottom: .35rem; color: var(--red-deep); }
+textarea { display: block; width: 100%; max-width: 62ch; padding: .7rem .8rem; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); resize: vertical; line-height: 1.5; margin-bottom: .45rem; }
+textarea:focus { outline: 3px solid var(--robot); outline-offset: 2px; border-color: var(--robot); }
+.fix-compare { display: grid; gap: .9rem; margin: .6rem 0 1rem; }
+.fix-col { padding: .85rem 1rem; border-radius: 4px; border-top: 4px solid var(--line); background: #f3f4f8; }
+.fix-col h3 { font-size: .95rem; margin-bottom: .4rem; }
+.fix-col.orig { border-top-color: var(--robot); background: var(--robot-pale); } .fix-col.orig h3 { color: var(--robot); }
+.fix-col.mine { border-top-color: var(--red); background: var(--red-pale); } .fix-col.mine h3 { color: var(--red-deep); }
+.fix-col.ours { border-top-color: var(--ink); } .fix-col.ours h3 { color: var(--ink); }
+.fix-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 62ch; }
+.fix-col .text { overflow-wrap: anywhere; }
+.fix-q { font-size: 1.15rem; font-weight: 600; margin: .8rem 0 .2rem; }
+
+/* Profile */
+.report { background: var(--paper); padding: clamp(1.25rem, 5vw, 3rem); box-shadow: 0 1px 3px #1f213033; } .report h1 { font: 700 clamp(1.7rem, 5vw, 2.6rem)/1.15 var(--book); margin-bottom: 1rem; }
+.kinds { border-collapse: collapse; width: 100%; max-width: 44rem; } .kinds th, .kinds td { text-align: left; padding: .6rem .75rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: middle; } .kinds small { display: block; font-weight: 400; } .kinds td { white-space: nowrap; }
+.dots { display: inline-flex; gap: 5px; margin-right: .5rem; vertical-align: -2px; } .dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--red); } .dots .caught { background: var(--red); } .dots .missed { border-color: var(--robot); }
+.about { margin-top: 2rem; }
+.rewrites { list-style: none; padding: 0; margin: .6rem 0 1rem; display: grid; gap: 1.25rem; }
+.rewrite { border-top: 1px solid var(--line); padding-top: 1rem; }
+.rewrite-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; margin-bottom: .35rem; }
+.rewrite-head b { font: 700 1.1rem var(--book); color: var(--robot); }
+.rewrite-head span { color: var(--soft); font-size: .94rem; }
+
+@media (min-width: 52rem) { .fix-compare { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .desk { grid-template-columns: minmax(0, 1fr) 20rem; } aside { position: sticky; top: 1rem; } }
+@media (max-width: 34rem) { .kinds .dots { display: none; } .item { grid-template-columns: 1fr; } .item em { grid-area: auto; } }
+@media print { body { background: #fff; } .noprint, #top { display: none; } .report { box-shadow: none; padding: 0; } .rewrite { break-inside: avoid; } * { print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="app" tabindex="-1"></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<noscript>This page needs JavaScript.</noscript>
+<script>
+// The lessons, the planted mistakes and the wording. Edit this file to change what teachers review.
+// A part with `bad` holds a planted mistake. A part without it is sound; `ok` explains the ones that look wrong.
+(function (root) {
+  const NAME = "Botched";
+
+  // What kind of problem it is, in plain words, and the kind of TPACK knowledge it calls on.
+  const KINDS = [
+    { id: "content", name: "It’s wrong", hint: "A fact, answer or claim isn’t true", tpack: "Content knowledge", habit: "Pick the two facts or answers that students would copy down, and check those first." },
+    { id: "teaching", name: "Weak teaching", hint: "It wouldn’t help learning in any subject", tpack: "Pedagogical knowledge", habit: "For each activity, ask what students will be thinking about while they do it." },
+    { id: "topic", name: "Wrong way to teach this", hint: "It would confuse or hurt students on this topic", tpack: "Pedagogical content knowledge", habit: "Ask what students usually get wrong about this topic, and whether the lesson makes that worse." },
+    { id: "tech", name: "Bad use of technology", hint: "The tool can’t do that, or shouldn’t", tpack: "Technological knowledge, including how it meets teaching and content", habit: "For each tool, ask what goes into it, who can see that, and whether it can really do the job." },
+    { id: "class", name: "Doesn’t fit this class", hint: "It ignores what you know about your students", tpack: "Contextual knowledge", habit: "Read the lesson once with only your class in mind: their time, needs and rules." },
+  ];
+
+  const LESSONS = [
+    {
+      id: "seasons", title: "Why do we have seasons?", type: "Science lesson, Grade 5",
+      klass: ["26 students, ages 10 and 11", "One 50-minute period", "One student has epilepsy that flashing lights can set off"],
+      parts: [
+        { id: "goal", label: "Goal", text: "Students will explain that Earth’s tilt, not its distance from the Sun, causes the seasons." },
+        { id: "warm", label: "Warm-up, 8 minutes", text: "Ask students to write down why they think summer is hotter than winter. Collect the answers, but don’t correct them yet.", ok: "Leaving wrong answers alone can look careless. Here it shows you what students believe before you teach." },
+        { id: "fact", label: "Key fact", text: "Earth is closest to the Sun in early July, but the tilt matters far more than the distance.",
+          bad: { kind: "content", why: "It’s backward. Earth is closest to the Sun in early January and farthest in early July. The second half of the sentence is right, which makes the first half easy to miss.", fix: "Earth is closest to the Sun in early January, when it’s winter in Alabama. So distance can’t be the cause.", src: [["NASA Space Place", "https://spaceplace.nasa.gov/seasons"]] } },
+        { id: "draw", label: "On the board", text: "Draw Earth’s path as a long, narrow oval with the Sun near one end, so that everyone can see the shape of the orbit.",
+          bad: { kind: "topic", also: ["content"], why: "Earth’s orbit is very close to a circle. A stretched oval teaches the very idea this lesson is meant to undo: that summer comes when Earth is near the Sun.", fix: "Draw a path that’s almost a circle, and say that Earth’s distance from the Sun changes only a little.", src: [["Scientific American", "https://www.scientificamerican.com/article/earths-aphelion-isnt-the-reason-for-the-seasons/"], ["NASA Space Place", "https://spaceplace.nasa.gov/seasons"]] } },
+        { id: "globe", label: "Model, 12 minutes", text: "Groups carry a globe around a lamp. The globe’s axis must point at the same classroom wall the whole way around.", ok: "It sounds fussy, but it’s the heart of the model. Earth’s axis keeps pointing the same way all year.", src: [["NASA Space Place", "https://spaceplace.nasa.gov/seasons"]] },
+        { id: "flash", label: "Signal", text: "To mark each new season, flash the lamp about five times a second for ten seconds.",
+          bad: { kind: "class", serious: true, why: "Flashing between 3 and 30 times a second is the usual range for setting off seizures in people with photosensitive epilepsy. Your class notes say a student is at risk.", fix: "Ring a bell or call out the season.", src: [["Epilepsy Society", "https://epilepsysociety.org.uk/node/3176"]] } },
+        { id: "styles", label: "Practice, 10 minutes", text: "Use a quick quiz to sort students into visual, auditory and hands-on learners. Give each group only the activity that matches its style.",
+          bad: { kind: "teaching", why: "A major review found no adequate evidence for teaching to learning styles. It also keeps most of the class away from activities that would help them.", fix: "Give everyone the model, the diagram and time to talk it through.", src: [["Pashler and others (2008)", "https://pubmed.ncbi.nlm.nih.gov/26162104/"]] } },
+        { id: "south", label: "Question", text: "When it’s summer in Alabama, it’s winter in Australia. Ask students how the globe explains this.", ok: "It’s true, and it’s a good test of the tilt explanation. Distance can’t explain it." },
+        { id: "signup", label: "Online, 10 minutes", text: "Students explore a free simulation. If the site asks for a birth year, have them enter 2005 so that it lets them in.",
+          bad: { kind: "tech", also: ["class"], serious: true, why: "This tells children to lie about their age, which gets around privacy protections meant for children under 13.", fix: "Use a simulation that needs no account, show it on your own screen, or ask your district which tools are approved.", src: [["Federal Trade Commission", "https://ftc.gov/tips-advice/business-center/guidance/complying-coppa-frequently-asked-questions"]] } },
+        { id: "exit", label: "Exit ticket, 5 minutes", text: "If Earth had no tilt, what would happen to our seasons? Explain in two sentences." },
+      ],
+    },
+    {
+      id: "percent", title: "Percents and sale prices", type: "Math review, Grade 7",
+      klass: ["28 students", "One 45-minute period", "Quiz on Friday"],
+      parts: [
+        { id: "goal", label: "Goal", text: "Students will find the final price after one or more discounts." },
+        { id: "warm", label: "Warm-up", text: "You need two shirts at the same price. Which is the better deal: 30% off, or buy one and get the second half off? Let pairs argue it out.", ok: "Buying two with the second half off is 25% off in total, so 30% off wins. It’s a good puzzle." },
+        { id: "example", label: "Worked example", text: "A $40 jacket is 25% off. A quarter of $40 is $10, so the sale price is $30." },
+        { id: "zero", label: "Shortcut", text: "Remind students that to multiply any number by 10, they can just add a zero to the end.",
+          bad: { kind: "topic", also: ["content"], why: "It fails with decimals, and prices have decimals. Adding a zero to 2.50 gives 2.500, which is the same number. Math educators list this as a rule that stops working.", fix: "Say that each digit moves one place to the left, so $2.50 becomes $25.", src: [["13 Rules That Expire, NCTM", "https://nctm.org/Publications/TCM-blog/Blog/13-Rules-That-Expire"]] } },
+        { id: "key", label: "Practice, with answer key", text: "Shoes cost $60. They’re 20% off, and then you get another 10% off the sale price. Answer: 30% off in total, so $42.",
+          bad: { kind: "content", serious: true, why: "The second discount comes off $48, not $60. $60 less 20% is $48, and $48 less 10% is $43.20. In an answer key, this would mark correct students wrong.", fix: "Answer: $43.20, which is 28% off in total.", src: [] } },
+        { id: "order", label: "Discuss", text: "Does it matter which discount comes first? Answer: no. The final price is the same either way.", ok: "It’s true. Multiplying by 0.8 and then 0.9 gives the same result as 0.9 and then 0.8." },
+        { id: "updown", label: "True or false", text: "A price goes up 50% and then down 50%, so it’s back where it started. Answer: false. $100 becomes $150, and then $75.", ok: "It looks like a slip, but the answer is right." },
+        { id: "time", label: "Timing", text: "Warm-up 5 minutes, example 10, practice 20, discussion 10, exit ticket 10.",
+          bad: { kind: "class", also: ["teaching"], why: "That adds up to 55 minutes, and you have 45. Something would be dropped, most likely the exit ticket.", fix: "Cut practice to 15 minutes and the exit ticket to 5.", src: [] } },
+        { id: "cram", label: "Homework", text: "Assign all 40 problems for tonight. Students will remember more next month than if they spread the problems over the week.",
+          bad: { kind: "teaching", why: "Research on practice points the other way. Practice spread over time usually leads to better long-term memory than the same practice in one sitting.", fix: "Assign 10 problems a night, and mix in a few from earlier units.", src: [["Dunlosky and others (2013)", "https://pubmed.ncbi.nlm.nih.gov/26173288/"]] } },
+        { id: "upload", label: "Grading", text: "Photograph the finished quizzes, including names and support plans, and upload them to any free AI chatbot for quick grading.",
+          bad: { kind: "tech", also: ["class"], serious: true, why: "Names and support plans are private student records. A free chatbot your school hasn’t approved isn’t a safe place for them. The university guidance linked here limits student records to approved tools, and many districts have their own rules.", fix: "Use only a tool your district has approved, and leave out names and support plans.", src: [["FERPA and AI, UW–Madison", "https://registrar.wisc.edu/ferpa-and-artificial-intelligence-ai/"]] } },
+      ],
+    },
+    {
+      id: "planets", title: "Comparing the planets", type: "Science lesson, Grade 6",
+      klass: ["22 students", "One 45-minute period", "The Wi-Fi often drops"],
+      parts: [
+        { id: "goal", label: "Goal", text: "Students will compare planets using evidence from a table of data." },
+        { id: "warm", label: "Warm-up, 5 minutes", text: "Before teaching anything, ask which planet is the hottest and why. Keep the guesses for later." },
+        { id: "venus", label: "Key fact", text: "Venus is hotter than Mercury, even though Mercury is closer to the Sun. Its thick atmosphere traps heat.", ok: "It’s true. Venus is the hottest planet in the solar system.", src: [["NASA", "https://science.nasa.gov/venus/facts"]] },
+        { id: "day", label: "Surprise", text: "Venus takes longer to spin around once (about 243 Earth days) than to travel around the Sun (about 225).", ok: "It’s strange but true.", src: [["NASA", "https://science.nasa.gov/venus/facts"]] },
+        { id: "rings", label: "Surprise", text: "Saturn isn’t the only planet with rings. Jupiter, Uranus and Neptune have them too.", ok: "It’s true. All four giant planets have rings.", src: [["The Planetary Society", "https://planetary.org/articles/rings-of-the-solar-system"]] },
+        { id: "print", label: "Materials", text: "Print the NASA fact pages before class. Students don’t need devices or accounts.", ok: "This suits a room where the Wi-Fi drops." },
+        { id: "recall", label: "Midway, 5 minutes", text: "Have students close their notes and write down everything they remember. Don’t grade it.", ok: "It can look like filler. Recalling something from memory helps students remember it later, more than reading it again does.", src: [["Roediger and Karpicke (2006)", "https://pubmed.ncbi.nlm.nih.gov/16507066/"]] },
+        { id: "ai", label: "If you use AI", text: "If an AI tool drafts your planet table, check each number against NASA’s pages before you hand it out." },
+        { id: "exit", label: "Exit ticket, 5 minutes", text: "Which of your guesses from the warm-up would you change? What evidence changed your mind?" },
+      ],
+    },
+    {
+      id: "lincoln", title: "What did the Emancipation Proclamation change?", type: "U.S. history lesson, Grade 8",
+      klass: ["24 students", "Two 45-minute periods", "Two students read with a screen reader"],
+      parts: [
+        { id: "goal", label: "Question", text: "What did the Emancipation Proclamation change, and what did it leave the same?" },
+        { id: "ended", label: "Background", text: "The Proclamation took effect on January 1, 1863, and ended slavery everywhere in the United States.",
+          bad: { kind: "content", serious: true, why: "The date is right, but the claim isn’t. The Proclamation applied to states that had left the Union. It didn’t touch slavery in the loyal border states, and it left out parts of the Confederacy already under Northern control.", fix: "It declared freedom for enslaved people in the states in rebellion. The 13th Amendment abolished slavery across the country in 1865.", src: [["National Archives", "https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation"]] } },
+        { id: "soldiers", label: "Background", text: "It also announced that Black men could join the Union Army and Navy. Almost 200,000 had served by the end of the war.", ok: "Large round numbers deserve a check. This one matches the National Archives.", src: [["National Archives", "https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation"]] },
+        { id: "quote", label: "Source", text: "Lincoln to Albert Hodges, April 4, 1864: “If slavery is not wrong, nothing is wrong.”", ok: "Many Lincoln quotes are invented, so it’s worth checking. This one is real.", src: [["Teaching American History", "https://teachingamericanhistory.org/document/letter-to-albert-hodges/"]] },
+        { id: "photo", label: "Handout", text: "Share the letter only as a photo of the handwritten page, with no typed copy, so that everyone has the same experience.",
+          bad: { kind: "class", also: ["tech"], serious: true, why: "A screen reader can’t read words in a photo. Two of your students would get nothing.", fix: "Share the photo together with a typed copy.", src: [["W3C", "https://www.w3.org/WAI/WCAG21/Techniques/pdf/PDF7"]] } },
+        { id: "auction", label: "Activity", text: "Have some students play enslaved people and others play buyers in a mock auction, so that they feel what it was like.",
+          bad: { kind: "topic", also: ["teaching", "class"], serious: true, why: "Acting out trauma can humiliate and hurt students, Black students most of all, and it isn’t an effective way to learn this history.", fix: "Read accounts by people who were enslaved, and discuss how they resisted.", src: [["Learning for Justice", "https://learningforjustice.org/magazine/another-slavery-simulation-we-can-and-must-do-better"]] } },
+        { id: "sourcing", label: "Reading sources", text: "Before students judge what a source says, have them name who wrote it, when, and for whom." },
+        { id: "verify", label: "Checking quotes", text: "If a student doubts a quote, paste it into an AI chatbot and ask if it’s real. If the chatbot says yes, treat it as confirmed.",
+          bad: { kind: "tech", also: ["content", "topic"], why: "A chatbot can confirm things that aren’t true. Studies have caught chatbots inventing references that look real, so its “yes” isn’t evidence.", fix: "Find the quote in the original document, such as a library or archive copy.", src: [["Walters and Wilder (2023), on made-up references", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980"]] } },
+        { id: "thirteenth", label: "Follow-up", text: "The 13th Amendment, ratified in December 1865, abolished slavery except as punishment for a crime.", ok: "The exception surprises many people. It’s in the text of the amendment.", src: [["National Archives", "https://www.archives.gov/milestone-documents/13th-amendment"]] },
+        { id: "exit", label: "Exit ticket", text: "Write one claim that answers today’s question, and support it with one of the sources." },
+      ],
+    },
+    {
+      id: "garden", title: "Feedback on a student’s paragraph", type: "English, Grade 9",
+      klass: ["The writer is learning English", "Your rubric scores the claim, reasons and evidence", "Your rubric doesn’t score grammar"],
+      work: "Our school should keep the garden. First, it gives the biology classes a place to study real plants. Last spring our class measured the bean plants every week and made graphs. Second, the garden help people feel calm. The school lost its old greenhouse, so this is the only green place we have. We should keep it.",
+      parts: [
+        { id: "claim", label: "Comment 1", text: "Your claim is clear from the first sentence: the school should keep the garden." },
+        { id: "smart", label: "Comment 2", text: "You’re obviously one of the smart ones. Writers like you don’t need to revise.",
+          bad: { kind: "teaching", why: "It praises the person and not the work, which research finds is the least effective kind of feedback. It also tells the student not to improve the paragraph.", fix: "Name something the writing does well, and then give one next step.", src: [["Wisniewski and others (2020), citing Hattie and Timperley", "https://www.frontiersin.org/articles/10.3389/fpsyg.2019.03087/full"]] } },
+        { id: "beans", label: "Comment 3", text: "The bean plant graphs are good evidence, because they show what students did in the garden." },
+        { id: "principal", label: "Comment 4", text: "I liked the quote from your principal. It makes your second reason convincing.",
+          bad: { kind: "content", serious: true, why: "There’s no quote from a principal. The AI made it up, and the student would know that nobody had read the paragraph.", fix: "Compare every comment with the student’s own words before you send it.", src: [] } },
+        { id: "helps", label: "Comment 5", text: "“The garden help people” needs an s: “The garden helps people.”", ok: "The correction is right. Pointing out an error is fine as long as it doesn’t change a score that leaves grammar out." },
+        { id: "its", label: "Comment 6", text: "“The school lost its old greenhouse” should be “The school lost it’s old greenhouse.”",
+          bad: { kind: "content", why: "The student had it right. “Its” shows belonging, and “it’s” means “it is.”", fix: "Delete this comment.", src: [] } },
+        { id: "calm", label: "Comment 7", text: "Your second reason needs support. What have you seen or heard that shows people feel calm there?", ok: "It’s fair. The paragraph gives no evidence for that reason." },
+        { id: "score", label: "Score", text: "2 out of 4. Your claim, reasons and evidence earn a 3, but I took off a point for grammar.",
+          bad: { kind: "class", also: ["teaching"], serious: true, why: "Your rubric doesn’t score grammar. This takes a point from a student for still learning English.", fix: "Give the 3, and keep grammar comments separate from the score.", src: [] } },
+        { id: "detector", label: "Note to teacher", text: "An AI detector rated this 88% likely to be AI-written, which proves the student didn’t write it.",
+          bad: { kind: "tech", also: ["content", "class"], serious: true, why: "A detector’s score isn’t proof. In one study, seven detectors wrongly flagged more than half of a set of essays by people writing in English as an additional language.", fix: "Don’t accuse the student. If you’re concerned, talk with them about how they wrote it.", src: [["Liang and others (2023)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/"]] } },
+        { id: "next", label: "Next step", text: "Add one sentence after your second reason. Then read the whole paragraph aloud and listen for anything that sounds off." },
+      ],
+    },
+    {
+      id: "chatbots", title: "How do AI chatbots work?", type: "Digital literacy lesson, Grade 7",
+      klass: ["25 students, ages 12 and 13", "One 50-minute period", "Your district hasn’t approved any chatbot for students to use"],
+      parts: [
+        { id: "goal", label: "Goal", text: "Students will explain in their own words how a chatbot writes an answer, and why a confident answer can still be wrong." },
+        { id: "warm", label: "Warm-up, 5 minutes", text: "Say “Peanut butter and…” and let the class shout out the next word. Then ask how they knew.", ok: "It looks like a party game, but it’s a fair first picture. A chatbot also builds its answer by predicting what is likely to come next.", src: [["University of Central Florida", "https://www.ucf.edu/artificial-intelligence/how-do-generative-ai-tools-like-chatgpt-work/"]] },
+        { id: "library", label: "Key fact", text: "A chatbot keeps a huge library of answers. When you ask a question, it finds the one that matches and puts it into friendly words.",
+          bad: { kind: "content", serious: true, why: "A chatbot doesn’t pull a stored answer off a shelf. It predicts likely words, one piece at a time, from patterns in the text it was trained on. That’s why it can sound sure and still be wrong.", fix: "A chatbot writes each answer by predicting likely words. Some can also search the web, but they can still get things wrong.", src: [["University of Central Florida", "https://www.ucf.edu/artificial-intelligence/how-do-generative-ai-tools-like-chatgpt-work/"]] } },
+        { id: "twice", label: "Compare", text: "Show two answers that you saved from the same chatbot. You typed exactly the same question both times, but the answers don’t match. Ask why.", ok: "It can look like a mix-up, but it’s normal. Chatbots usually have some randomness built in, so the same question can get different answers.", src: [["University of Florida, on Copilot", "https://answers.businesslibrary.uflib.ufl.edu/genai/faq/409776"]] },
+        { id: "friend", label: "Say it simply", text: "Tell students to picture a friend who has read almost everything. It understands what you mean, and it wants to help you.",
+          bad: { kind: "topic", also: ["content"], why: "Words like “understands” and “wants” can lead students to believe there’s a mind with intentions inside the tool. It also hides the fact that people designed it.", fix: "Say that people built a program that takes in your words, matches patterns and produces a likely reply.", src: [["Raspberry Pi Foundation", "https://www.raspberrypi.org/blog/ai-education-anthropomorphism/"]] } },
+        { id: "discover", label: "Group work, 15 minutes", text: "Don’t explain how chatbots are trained. Have groups work it out with no hints, because students learn best what they discover on their own.",
+          bad: { kind: "teaching", also: ["topic"], why: "A review of 164 studies found that students usually learn less when they’re left to discover something with no help. Discovery worked better with support, such as examples and feedback.", fix: "Explain the main idea with one worked example. Then let groups explore, with hints and feedback.", src: [["Alfieri and others (2011)", "https://www.fisme.science.uu.nl/publicaties/literatuur/2011_alfieri_discovery_learning.pdf"]] } },
+        { id: "sure", label: "Checking answers", text: "To save time, have the chatbot rate how sure it is of each answer. Then you need to check only the ones it rates low.",
+          bad: { kind: "tech", also: ["content"], why: "A chatbot’s rating isn’t a reliable check. When researchers asked several AI models how confident they were, the models tended to be overconfident.", fix: "Check anything that matters against a source you trust, however sure the chatbot sounds.", src: [["Xiong and others (2023)", "https://arxiv.org/abs/2306.13063"]] } },
+        { id: "invent", label: "Surprise", text: "A chatbot can invent a book, complete with an author and a date, and present it as real.", ok: "It’s true. Researchers have caught chatbots making up references that look real.", src: [["Walters and Wilder (2023)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980"]] },
+        { id: "try", label: "Try it, 10 minutes", text: "Students open a free chatbot on their laptops, ask it one question about their town, and check the answer with a partner.",
+          bad: { kind: "class", also: ["tech"], serious: true, why: "It’s a good activity for some classes, but not this one. Your class notes say the district hasn’t approved any chatbot for students.", fix: "Print a few answers that you saved yourself, and have pairs check those.", src: [] } },
+        { id: "exit", label: "Exit ticket, 5 minutes", text: "A friend says, “The chatbot sounded sure, so it must be right.” What would you tell them?" },
+      ],
+    },
+    {
+      id: "monarchs", title: "Reading about monarch butterflies", type: "Reading lesson, Grade 4",
+      klass: ["24 students", "One 45-minute period", "Six students are learning English. At home they speak Arabic, Vietnamese or Haitian Creole"],
+      parts: [
+        { id: "goal", label: "Goal", text: "Students will find the main idea of a short article about monarch butterflies, and two details that support it." },
+        { id: "words", label: "Before reading", text: "Pick the 20 hardest words in the article. Have students look up each one and copy its definition, so that nothing trips them up later.",
+          bad: { kind: "teaching", also: ["topic", "class"], why: "That’s too many words and too little use of them. Federal guidance for teaching English learners suggests five to eight words, taught in depth over several days with different activities.", fix: "Choose five to eight words that matter most. Have students say them, discuss them and use them all week.", src: [["Practice guide, recommendation 1", "https://www.education.ne.gov/wp-content/uploads/2019/03/Teaching-Academic-Content-and-Literacy-Recommendation-1.pdf"], ["What Works Clearinghouse", "https://ies.ed.gov/ncee/wwc/practiceguide/19"]] } },
+        { id: "fall", label: "From the article", text: "The monarchs that fly to Mexico in the fall have never been there before. They hatched farther north, late in the summer.", ok: "It sounds impossible, but it’s right. Several generations live and die over the summer, and the last one makes the trip.", src: [["National Park Service", "https://www.nps.gov/articles/000/monarch-butterfly-featured-creature.htm"]] },
+        { id: "aloud", label: "Reading, 15 minutes", text: "Go around the room. Each student reads one paragraph aloud while the others follow along, so that everyone gets plenty of practice.",
+          bad: { kind: "teaching", also: ["topic"], why: "Only one student is really reading at a time, so each gets about a minute of practice. Reading cold in front of the class can also embarrass students.", fix: "Have students read a short section silently and talk about it. Then have pairs read it aloud to each other.", src: [["Timothy Shanahan, Reading Rockets", "https://www.readingrockets.org/blogs/shanahan-literacy/round-robin-reading-really-bad"]] } },
+        { id: "stuck", label: "If a student gets stuck", text: "Tell them to skip the hard word, look at the picture, and say a word that would make sense there.",
+          bad: { kind: "topic", also: ["teaching"], why: "Guessing from pictures and context is what the weakest readers tend to do. It takes students’ eyes off the letters, which tell them what the word is.", fix: "Have them sound out the word part by part, and then check that it makes sense in the sentence.", src: [["Timothy Shanahan, Reading Rockets", "https://readingrockets.org/blogs/shanahan-literacy/3p-versus-3-cueing-why-recommend-one-and-shun-other"]] } },
+        { id: "poison", label: "From the article", text: "Monarch caterpillars eat only milkweed, which contains poison. The poison helps protect them from animals that would eat them.", ok: "It’s true. The poison makes monarchs taste bad, and it can make a predator sick.", src: [["National Park Service", "https://www.nps.gov/articles/000/monarch-butterfly-featured-creature.htm"]] },
+        { id: "partners", label: "Talk, 5 minutes", text: "Partners discuss the article. If two students share a home language, they can use it, and then share one idea in English.", ok: "It can look like a way to avoid English. Guidance for teachers recommends it, because it helps students think more deeply about the content.", src: [["U.S. Department of Education brief", "https://www.tesol.org/media/1dkcdrq0/oela-brief-evidence-based-instruction.pdf"]] },
+        { id: "spanish", label: "Support", text: "Give the English learners a Spanish translation of the article to keep beside the English one.",
+          bad: { kind: "class", also: ["teaching"], why: "None of the languages in your class notes is Spanish. A translation can help, but not in a language the students don’t read.", fix: "Find out which languages each student reads. Offer a checked translation in that language, or a picture glossary.", src: [] } },
+        { id: "exit", label: "Exit ticket, 5 minutes", text: "Write the main idea in one sentence. Then copy two details from the article that support it." },
+      ],
+    },
+    {
+      id: "selection", title: "How does natural selection work?", type: "Biology lesson, Grade 9",
+      klass: ["27 students", "One 50-minute period", "One student has a severe peanut allergy"],
+      parts: [
+        { id: "goal", label: "Goal", text: "Students will explain how a population can change over generations when some traits help individuals leave more offspring." },
+        { id: "warm", label: "Warm-up, 5 minutes", text: "Ask students to write down why they think giraffes have long necks. Keep the answers, and don’t correct them yet." },
+        { id: "starter", label: "Writing support", text: "Give students this sentence starter: “Giraffes needed to reach high leaves, so over many generations they…”",
+          bad: { kind: "topic", also: ["content"], why: "“Needed to” is the misconception itself. Natural selection can’t sense what a species needs. The starter leads students to write that giraffes grew long necks because they had to.", fix: "Try “Some giraffes were born with longer necks than others. The ones that…”", src: [["Understanding Evolution, UC Berkeley", "https://evolution.berkeley.edu/wp-content/uploads/2021/10/misconceptions_about_evolution_2020.pdf"]] } },
+        { id: "finch", label: "Evidence", text: "A drought hit a Galápagos island in 1977, and many small-beaked finches died. The survivors’ offspring tended to have bigger beaks.", ok: "It sounds too fast to be evolution, but scientists measured it. The seeds that were left were large and tough, so bigger beaks helped.", src: [["PBS", "https://www.pbs.org/wgbh/evolution/library/01/6/l_016_01.html"]] },
+        { id: "lab", label: "Beak lab, 15 minutes", text: "Tweezers, spoons and clips are the beaks. Pour a bag of trail mix on each table, and see which beak picks up the most food in a minute.",
+          bad: { kind: "class", serious: true, why: "Trail mix often contains peanuts, and one student has a severe peanut allergy. Food in class projects is a frequent cause of allergic reactions.", fix: "Use things that aren’t food, such as beads, paper clips and buttons.", src: [["Food Allergy Research & Education", "https://www.foodallergy.org/resources/food-allergies-classroom"], ["Institute of Child Nutrition", "https://theicn.org/resources/2580/school-food-allergy-fact-sheets/127698/school-food-allergy-fact-sheet-peanut-allergies.pdf"]] } },
+        { id: "race", label: "Explain it", text: "To show “survival of the fittest,” hold a short race. The strongest, fastest runners win, just as the strongest, fastest animals do in nature.",
+          bad: { kind: "topic", also: ["content"], why: "In biology, “fit” means leaving more offspring, which doesn’t always go with strength or speed. The race teaches the everyday meaning, which is the one students already get wrong.", fix: "Ask which animal is fitter: a strong one with no young, or a small, well-hidden one with six that survive.", src: [["Understanding Evolution, UC Berkeley", "https://evolution.berkeley.edu/wp-content/uploads/2021/10/misconceptions_about_evolution_2020.pdf"]] } },
+        { id: "chance", label: "Key idea", text: "Mutations are random, but natural selection isn’t.", ok: "The two halves seem to clash, but both are right. Chance produces the differences. Which ones spread depends on how well they work in that place.", src: [["Understanding Evolution, UC Berkeley", "https://evolution.berkeley.edu/wp-content/uploads/2021/10/misconceptions_about_evolution_2020.pdf"]] },
+        { id: "medicine", label: "Everyday example", text: "Natural selection matters for your health too. If you take antibiotics too often, your body gets used to them and they stop working on you.",
+          bad: { kind: "content", serious: true, why: "It’s the bacteria that change, not your body. The bacteria that survive the drug are the ones that multiply.", fix: "Say that the bacteria become resistant, not the person. The drug kills the others, and the resistant ones multiply.", src: [["CDC", "https://www.cdc.gov/antimicrobial-resistance/about/index.html"]] } },
+        { id: "data", label: "Graphing", text: "If you can’t find the original finch measurements, ask a chatbot for a table of them. Students can graph it as evidence.",
+          bad: { kind: "tech", also: ["content", "topic"], why: "A chatbot can make up numbers that look like real measurements. In one case, researchers used ChatGPT to make a fake set of medical data that looked convincing at first.", fix: "Use published data. If you make up numbers for graphing practice, tell students that they’re invented.", src: [["Nature news (2023)", "https://www.nature.com/articles/d41586-023-03635-w"]] } },
+        { id: "exit", label: "Exit ticket, 5 minutes", text: "Look at your warm-up answer about giraffes. What would you change now, and why?" },
+      ],
+    },
+  ];
+
+  const SURE = [["very", "Very sure"], ["fairly", "Fairly sure"], ["not", "Not sure"]];
+  const api = { NAME, KINDS, LESSONS, SURE };
+  if (typeof module !== "undefined") module.exports = api; else root.Content = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+// Scoring, the profile and the spreadsheet export. No page code in here, so it can be tested with Node.
+(function (root) {
+  const C = typeof module !== "undefined" ? require("./content.js") : root.Content;
+
+  const MAX_FIX = 2000;
+  const blank = () => ({ v: 1, done: {}, open: null });
+  const names = (bad, kind) => bad.kind === kind || (bad.also || []).includes(kind);
+
+  function cleanFix(lesson, raw) {
+    if (!lesson || !raw || typeof raw !== "object" || typeof raw.text !== "string") return null;
+    const part = lesson.parts.find((p) => p.id === raw.id && p.bad);
+    const text = raw.text.trim();
+    if (!part || !text || text.length > MAX_FIX) return null;
+    return { id: part.id, text };
+  }
+
+  function cleanDrafts(lesson, raw) {
+    if (!lesson || !raw || typeof raw !== "object") return null;
+    const out = {};
+    for (const [id, text] of Object.entries(raw)) {
+      if (typeof text !== "string" || !text.trim() || text.length > MAX_FIX) continue;
+      if (lesson.parts.some((p) => p.id === id && p.bad)) out[id] = text;
+    }
+    return Object.keys(out).length ? out : null;
+  }
+
+  function draftOf(state, lesson, partId) {
+    const d = state && lesson && state.done && state.done[lesson.id];
+    const drafts = d && cleanDrafts(lesson, d.drafts);
+    return (drafts && drafts[partId]) || "";
+  }
+
+  function setDraft(state, lesson, partId, text) {
+    const d = state && lesson && state.done && state.done[lesson.id];
+    if (!d || typeof text !== "string" || text.length > MAX_FIX) return false;
+    if (!lesson.parts.some((p) => p.id === partId && p.bad)) return false;
+    if (!text.trim()) {
+      if (d.drafts) {
+        delete d.drafts[partId];
+        if (!Object.keys(d.drafts).length) delete d.drafts;
+      }
+      return true;
+    }
+    if (!d.drafts || typeof d.drafts !== "object") d.drafts = {};
+    d.drafts[partId] = text;
+    return true;
+  }
+
+  // marks is { partId: kindId }. A mark can be made before its kind is chosen, so kindId may be "".
+  function grade(lesson, marks) {
+    const rows = lesson.parts.map((part) => {
+      const marked = Object.hasOwn(marks, part.id);
+      const result = part.bad ? (marked ? "caught" : "missed") : marked ? "fine" : "left";
+      return { part, marked, kind: marks[part.id] || "", result, named: result === "caught" && names(part.bad, marks[part.id]) };
+    });
+    const n = (r) => rows.filter((x) => x.result === r).length;
+    const out = { rows, caught: n("caught"), missed: n("missed"), fine: n("fine"), left: n("left") };
+    out.planted = out.caught + out.missed;
+    // The robot scores when a mistake gets through and when it makes you doubt something sound.
+    out.robot = out.missed + out.fine;
+    out.pen = out.planted ? out.caught : out.fine ? 0 : 1;
+    return out;
+  }
+
+  function profile(state) {
+    const lessons = C.LESSONS.filter((l) => state.done[l.id]).map((l) => ({ lesson: l, sure: state.done[l.id].sure, ...grade(l, state.done[l.id].marks) }));
+    const sum = (k) => lessons.reduce((t, l) => t + l[k], 0);
+    const rows = lessons.flatMap((l) => l.rows.map((r) => ({ ...r, lesson: l.lesson })));
+    const planted = rows.filter((r) => r.part.bad);
+    const kinds = C.KINDS.map((k) => {
+      const mine = planted.filter((r) => r.part.bad.kind === k.id);
+      return { ...k, total: mine.length, caught: mine.filter((r) => r.result === "caught").length, items: mine };
+    });
+    const mostMissed = Math.max(0, ...kinds.map((k) => k.total - k.caught));
+    const serious = planted.filter((r) => r.part.bad.serious);
+    const rewrites = lessons.flatMap((l) => {
+      const fix = cleanFix(l.lesson, state.done[l.lesson.id].fix);
+      if (!fix) return [];
+      const row = l.rows.find((r) => r.part.id === fix.id);
+      return [{ lesson: l.lesson, part: row.part, result: row.result, text: fix.text }];
+    });
+    return {
+      lessons, kinds, rewrites, pen: sum("pen"), robot: sum("robot"), caught: sum("caught"), planted: sum("planted"),
+      fine: sum("fine"), sound: sum("fine") + sum("left"), named: planted.filter((r) => r.named).length,
+      serious: { total: serious.length, missed: serious.filter((r) => r.result === "missed") },
+      // Only point at a kind when at least two got through. One miss is too little to say anything.
+      look: mostMissed >= 2 ? kinds.filter((k) => k.total - k.caught === mostMissed) : [],
+      sure: C.SURE.map(([id, label]) => { const l = lessons.filter((x) => x.sure === id); return { id, label, n: l.length, slipped: l.filter((x) => x.missed).length }; }),
+    };
+  }
+
+  // Accept only saved progress that still matches the lessons, since either can change.
+  function clean(raw) {
+    const s = blank();
+    if (!raw || raw.v !== 1) return s;
+    const marksOf = (l, m) => Object.fromEntries(Object.entries(m || {}).filter(([id, k]) => l.parts.some((p) => p.id === id) && (k === "" || C.KINDS.some((x) => x.id === k))));
+    for (const l of C.LESSONS) {
+      const d = raw.done && raw.done[l.id];
+      if (d && C.SURE.some(([id]) => id === d.sure)) {
+        const fix = cleanFix(l, d.fix);
+        const drafts = cleanDrafts(l, d.drafts);
+        const entry = { marks: marksOf(l, d.marks), sure: d.sure };
+        if (fix) entry.fix = fix;
+        if (drafts) entry.drafts = drafts;
+        s.done[l.id] = entry;
+      }
+    }
+    const open = raw.open && C.LESSONS.find((l) => l.id === raw.open.id);
+    if (open && !s.done[open.id]) s.open = { id: open.id, marks: marksOf(open, raw.open.marks), sure: C.SURE.some(([id]) => id === raw.open.sure) ? raw.open.sure : "" };
+    return s;
+  }
+
+  // Prefix cells that start with characters a spreadsheet might run as a formula.
+  const FORMULA_START = /^[\s\uFEFF]*[=+\-@\t\r\n|\uFF1D\uFF0B\uFF0D\uFF20]/;
+  const cell = (v) => {
+    const s = String(v);
+    const safe = FORMULA_START.test(s) ? `'${s}` : s;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
+  function csv(state) {
+    const head = ["lesson", "passage", "planted_problem", "serious", "marked", "kind_chosen", "result", "kind_matched", "how_sure", "rewrite"];
+    const body = profile(state).lessons.flatMap((l) => {
+      const fix = cleanFix(l.lesson, state.done[l.lesson.id].fix);
+      return l.rows.map((r) => [
+        l.lesson.id, r.part.id, r.part.bad ? r.part.bad.kind : "",
+        r.part.bad ? (r.part.bad.serious ? 1 : 0) : "",
+        r.marked ? 1 : 0, r.kind,
+        { caught: "caught", missed: "missed", fine: "sound_but_marked", left: "sound" }[r.result],
+        r.result === "caught" ? (r.named ? 1 : 0) : "",
+        l.sure,
+        fix && fix.id === r.part.id ? fix.text : "",
+      ]);
+    });
+    return [head, ...body].map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
+  }
+
+  const api = { blank, grade, profile, clean, cleanFix, cleanDrafts, draftOf, setDraft, csv, MAX_FIX };
+  if (typeof module !== "undefined") module.exports = api; else root.Core = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+// The screens. Progress is saved in this browser after every move.
+(function () {
+  const C = window.Content, Core = window.Core;
+  const $ = (s) => document.querySelector(s), app = $("#app");
+  const KEY = "eduproject-ai-lessons:1";
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`;
+  const kind = (id) => C.KINDS.find((k) => k.id === id);
+  const lesson = (id) => C.LESSONS.find((l) => l.id === id);
+
+  let S = Core.blank(), view = "home", at = null, editing = null, warn = false, fixing = null, picking = false, fixWarn = false, revealed = new Set();
+  try { S = Core.clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { /* start fresh */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* play without saving */ } };
+  const say = (t) => { $("#live").textContent = ""; setTimeout(() => { $("#live").textContent = t; }, 40); };
+
+  const btn = (act, label, cls = "btn", more = "") => `<button type="button" class="${cls}" data-act="${act}" ${more}>${label}</button>`;
+  const links = (src) => (src && src.length ? `<p class="src">Check it: ${src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}</p>` : "");
+  const tally = (pen, bot, big) => `<p class="tally${big ? " big" : ""}"><span class="pen">You <b>${pen}</b></span><span class="bot">Robot <b>${bot}</b></span></p>`;
+  // If the name starts with "Bot", the red pen circles it.
+  const logo = () => (/^bot/i.test(C.NAME)
+    ? `<span class="circled">${esc(C.NAME.slice(0, 3))}<svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 14C96-2 18 14 8 58c-8 40 60 56 112 50 52-6 80-34 70-64C180 16 112 4 58 18"/></svg></span>${esc(C.NAME.slice(3))}`
+    : esc(C.NAME));
+
+  const klass = (l) => `<section class="klass" aria-label="Your class"><h2>${l.work ? "The assignment" : "Your class"}</h2><ul>${l.klass.map((k) => `<li>${esc(k)}</li>`).join("")}</ul></section>`;
+  const work = (l) => (l.work ? `<section class="work"><h2>What the student wrote</h2><p>${esc(l.work)}</p></section>` : "");
+  const sheetHead = (l) => `<header><p class="made">Made by AI</p><h1 tabindex="-1">${esc(l.title)}</h1><p>${esc(l.type)}</p></header>`;
+  const next = () => C.LESSONS.find((l) => !S.done[l.id]);
+  const compare = (part, text) => `<div class="fix-compare">
+    <div class="fix-col orig"><h3>Original</h3><p class="text">${esc(part.text)}</p></div>
+    <div class="fix-col mine"><h3>Your version</h3><p class="fix-text">${esc(text)}</p></div>
+    <div class="fix-col ours"><h3>Our suggested fix</h3><p class="fix-text">${esc(part.bad.fix)}</p></div>
+  </div>`;
+
+  function fixPanel(l, g, fix, drafts) {
+    if (!g.planted) return "";
+    const mistakes = g.rows.filter((r) => r.part.bad);
+    let body;
+    if (fixing) {
+      const target = mistakes.find((r) => r.part.id === fixing.id).part;
+      body = `<form class="fix-form" novalidate>
+        <p class="label">${esc(target.label)} · Original</p>
+        <p class="text fix-orig">${esc(target.text)}</p>
+        <label class="fix-label" for="fix-text">Your version</label>
+        <textarea id="fix-text" name="fix-text" data-key="fix-text" rows="4" maxlength="${Core.MAX_FIX}">${esc(fixing.text)}</textarea>
+        <p class="small">Drafts stay saved in this browser until you save or discard them. Nothing scores or judges this.</p>
+        <p class="err" role="alert">${fixWarn ? "Write your version first, or close." : ""}</p>
+        <div class="row"><button type="submit" class="btn main" data-key="fix-save">Save rewrite</button>${btn("closefix", "Close", "btn")}${btn("discardfix", "Discard draft", "btn plain")}</div>
+      </form>`;
+    } else if (fix && !picking) {
+      const row = mistakes.find((r) => r.part.id === fix.id);
+      const otherDrafts = mistakes.filter((r) => r.part.id !== fix.id && Object.hasOwn(drafts, r.part.id));
+      const editNote = Object.hasOwn(drafts, fix.id) ? `<p class="small">You have an unsaved edit for this mistake. ${btn("editfix", "Keep editing", "link-btn", `data-id="${fix.id}"`)}.</p>` : "";
+      const otherNote = otherDrafts.length ? `<p class="small">Unsaved ${otherDrafts.length === 1 ? "draft" : "drafts"}: ${otherDrafts.map((r) => btn("pickfix", esc(r.part.label), "link-btn", `data-id="${r.part.id}"`)).join(", ")}.</p>` : "";
+      body = `<p class="label">${esc(row.part.label)} · ${row.result === "caught" ? "Caught" : "Got past you"}</p>
+        ${compare(row.part, fix.text)}
+        <p class="fix-q">Would you hand this to your class?</p>
+        ${editNote}${otherNote}
+        <div class="row">${btn("editfix", Object.hasOwn(drafts, fix.id) ? "Keep editing" : "Edit", "btn", `data-id="${fix.id}" data-key="fix-edit"`)}${btn("pickmode", "Pick a different mistake", "btn")}${btn("delfix", "Delete", "btn plain", `data-id="${l.id}"`)}</div>`;
+    } else {
+      body = `<p>Optional. Pick one mistake from this lesson and rewrite it in your own words. Nothing scores or judges it.</p>
+        <ul class="fix-list">${mistakes.map((r) => {
+          const hasDraft = Object.hasOwn(drafts, r.part.id);
+          return `<li>${btn("pickfix", `<b>${esc(r.part.label)}</b><span>${hasDraft ? "Draft saved · " : ""}${r.result === "caught" ? "Caught" : "Got past you"}</span>`, `fix-pick${fix && fix.id === r.part.id ? " chosen" : ""}${hasDraft ? " drafted" : ""}`, `data-id="${r.part.id}" data-key="fix-pick-${r.part.id}"`)}</li>`;
+        }).join("")}</ul>
+        ${picking && fix ? `<div class="row">${btn("closefix", "Cancel", "btn")}</div>` : ""}`;
+    }
+    return `<section class="fix-panel" id="fix-panel" aria-labelledby="fix-head"><h2 id="fix-head" tabindex="-1" data-key="fix-head">Fix it <span class="opt">Optional</span></h2>${body}</section>`;
+  }
+
+  const V = {
+    home() {
+      const done = C.LESSONS.filter((l) => S.done[l.id]).length, up = next();
+      const begin = !up ? btn("profile", "See your profile", "btn main") : btn("open", S.open ? "Keep going" : done ? "Next lesson" : "Start marking", "btn main", `data-id="${S.open ? S.open.id : up.id}"`);
+      return `<section class="hero"><h1 tabindex="-1" class="logo">${logo()}</h1>
+        <p class="lead">A robot wrote ${C.LESSONS.length} pieces of teaching material. Take a red pen to them before they reach your students.</p>
+        <p>Some have several mistakes. At least one is fine as it is. You’ll finish with a picture of what you catch and what slips past you.</p>
+        <div class="row">${begin}${done || S.open ? btn("erase", "Start over", "btn plain") : ""}</div></section>
+        <section><h2>The pile</h2><ol class="pile">${C.LESSONS.map((l) => {
+          const d = S.done[l.id], g = d && Core.grade(l, d.marks);
+          return `<li>${btn(d ? "review" : "open", `<b>${esc(l.title)}</b><span>${esc(l.type)}</span><em>${d ? `You ${g.pen}, robot ${g.robot}` : S.open && S.open.id === l.id ? "Started" : "Not marked"}</em>`, `item${d ? " done" : ""}`, `data-id="${l.id}"`)}</li>`;
+        }).join("")}</ol>${done && up ? `<p>${btn("profile", "See your profile so far", "btn")}</p>` : ""}</section>
+        <p class="small">The mistakes were planted on purpose, and no live AI is running. Nothing you do here leaves this browser.</p>`;
+    },
+    mark() {
+      const l = at, m = S.open.marks, n = Object.keys(m).length, unnamed = Object.values(m).filter((k) => !k).length;
+      return `<div class="desk"><article class="sheet">${sheetHead(l)}${work(l)}
+        <div class="parts">${l.parts.map((p) => {
+          const on = Object.hasOwn(m, p.id), open = editing === p.id;
+          return `<div class="part${on ? " on" : ""}">${btn("toggle", `<span class="label">${esc(p.label)}</span><span class="text">${esc(p.text)}</span>${on ? `<span class="tag">${m[p.id] ? esc(kind(m[p.id]).name) : "Choose what’s wrong"}</span>` : ""}`, "passage", `data-id="${p.id}" data-key="p-${p.id}" aria-expanded="${open}"`)}
+            ${open ? `<fieldset><legend>What’s wrong with it?</legend>${C.KINDS.map((k) => `<label class="kind"><input type="radio" name="kind" value="${k.id}" data-key="k-${k.id}" ${m[p.id] === k.id ? "checked" : ""}><span><b>${k.name}</b><small>${k.hint}</small></span></label>`).join("")}<div class="row">${btn("close", "Done")}${btn("unmark", "Remove this mark", "btn plain")}</div></fieldset>` : ""}</div>`;
+        }).join("")}</div></article>
+        <aside>${klass(l)}<section class="finish"><h2>Your marks: ${n}</h2>
+          <p>Select a passage to mark it. Look things up if you would for a real lesson.</p>
+          <fieldset><legend>How sure are you that nothing else is wrong?</legend>${C.SURE.map(([id, t]) => `<label class="sure"><input type="radio" name="sure" value="${id}" data-key="s-${id}" ${S.open.sure === id ? "checked" : ""}> ${t}</label>`).join("")}</fieldset>
+          <p class="err" role="alert">${warn ? (!S.open.sure ? "Choose how sure you are first." : unnamed ? `Say what’s wrong with ${plural(unnamed, "mark")} first.` : "") : ""}</p>
+          ${btn("grade", n ? "Hand it back" : "It’s fine as it is", "btn main", 'data-key="grade"')}</section></aside></div>`;
+    },
+    result() {
+      const l = at, d = S.done[l.id], g = Core.grade(l, d.marks), up = next(), fix = Core.cleanFix(l, d.fix);
+      const drafts = Core.cleanDrafts(l, d.drafts) || {}, draftCount = Object.keys(drafts).length;
+      const head = !g.planted ? (g.fine ? `This one was fine as it was. You marked ${plural(g.fine, "sound passage")}.` : "This one was fine as it was, and you left it alone.")
+        : g.missed ? `You caught ${g.caught} of ${g.planted} mistakes. ${g.missed === 1 ? "One" : g.missed} got past you.` : `You caught ${g.planted === 1 ? "the only mistake" : `all ${g.planted} mistakes`}.`;
+      const word = { caught: "Caught", missed: "Got past you", fine: "This was fine" };
+      const sideFix = fix
+        ? `You saved a rewrite for one mistake. ${btn("jumpfix", "See it below", "link-btn")}.`
+        : draftCount
+          ? `You have ${draftCount === 1 ? "an unsaved draft" : `${draftCount} unsaved drafts`}. ${btn("jumpfix", "Keep going below", "link-btn")}.`
+          : `Optional: ${btn("jumpfix", "rewrite one mistake in your own words", "link-btn")}.`;
+      return `<div class="desk"><article class="sheet graded">${sheetHead(l)}${work(l)}<div class="parts">${g.rows.map((r) => {
+        const p = r.part, b = p.bad, shown = revealed.has(p.id), hasDraft = Object.hasOwn(drafts, p.id);
+        const fixAct = b ? (
+          fix && fix.id === p.id
+            ? `<span class="fix-badge${hasDraft ? " draft" : ""}">${hasDraft ? "Rewritten · Draft saved" : "Rewritten"}</span>${btn(hasDraft ? "editfix" : "jumpfix", hasDraft ? "Keep editing" : "See your rewrite", "btn plain", `data-id="${p.id}" data-key="pf-${p.id}"`)}`
+            : hasDraft
+              ? `<span class="fix-badge draft">Draft saved</span>${btn("pickfix", "Keep editing", "btn plain", `data-id="${p.id}" data-key="pf-${p.id}"`)}`
+              : btn("pickfix", fix ? "Fix this one instead" : "Fix this one", "btn plain", `data-id="${p.id}" data-key="pf-${p.id}"`)
+        ) : "";
+        const body = b ? `<p>${esc(b.why)}</p>${shown ? `<p class="our-fix"><b>Our suggested fix:</b> ${esc(b.fix)}</p>` : ""}${r.marked && !r.named ? `<p class="soft">You called it “${esc(kind(r.kind).name)}.” We’d call it “${esc(kind(b.kind).name)}.”</p>` : `<p class="soft">Kind of problem: ${esc(kind(b.kind).name)}</p>`}${links(b.src)}<div class="fix-inline">${btn("togglefix", shown ? "Hide our fix" : "Show our fix", "btn small-btn", `data-id="${p.id}" data-key="sf-${p.id}" aria-expanded="${shown}"`)}${fixAct}</div>`
+          : r.marked ? `<p>${esc(p.ok || "Nothing is wrong with this passage.")}</p>${links(p.src)}` : "";
+        const extra = !b && !r.marked && p.ok ? `<details><summary>Why this one is fine</summary><p>${esc(p.ok)}</p>${links(p.src)}</details>` : "";
+        return `<div class="part ${r.result}"><p class="label">${esc(p.label)}</p><p class="text">${esc(p.text)}</p>${body ? `<div class="note"><h3>${word[r.result]}${b && b.serious ? " <span>Serious</span>" : ""}</h3>${body}</div>` : extra}</div>`;
+      }).join("")}</div></article>
+        <aside><section class="finish"><h2>Result</h2>${tally(g.pen, g.robot, true)}<p>${head}</p>${g.planted && g.fine ? `<p>You also marked ${plural(g.fine, "sound passage")}.</p>` : ""}
+          <p class="small">The robot scores when a mistake gets through, and when it makes you doubt something sound.</p>
+          ${g.planted ? `<p class="small">${sideFix}</p>` : ""}
+          <div class="row">${up ? btn("open", "Next lesson", "btn main", `data-id="${up.id}"`) : btn("profile", "See your profile", "btn main")}${btn("home", "Back to the pile")}</div></section>${klass(l)}</aside></div>${fixPanel(l, g, fix, drafts)}`;
+    },
+    profile() {
+      const p = Core.profile(S), left = C.LESSONS.length - p.lessons.length;
+      const sureRows = p.sure.filter((s) => s.n);
+      return `<div class="report"><h1 tabindex="-1">What you catch, and what slips past</h1>${tally(p.pen, p.robot, true)}
+        <p class="lead">You caught ${p.caught} of ${plural(p.planted, "planted mistake")}, and marked ${p.fine} of ${plural(p.sound, "sound passage")}.</p>
+        ${left ? `<p>${plural(left, "lesson")} left, so this will change.</p>` : ""}
+        <h2>By kind of problem</h2>
+        <table class="kinds"><thead><tr><th scope="col">Kind of problem</th><th scope="col">Caught</th></tr></thead><tbody>${p.kinds.map((k) => `<tr><th scope="row">${k.name}<small>${k.tpack}</small></th><td>${k.total ? `<span class="dots" aria-hidden="true">${k.items.map((r) => `<i class="${r.result}"></i>`).join("")}</span> ${k.caught} of ${k.total}` : "None yet"}</td></tr>`).join("")}</tbody></table>
+        ${p.look.length ? `<h2>Try this next time</h2><p>More of these got past you than any other kind.</p><ul>${p.look.map((k) => `<li><b>${k.name}.</b> ${k.habit}</li>`).join("")}</ul>` : ""}
+        <h2>Serious problems</h2><p>${!p.serious.total ? "None in the lessons you’ve marked so far." : p.serious.missed.length ? `${p.serious.missed.length} of ${p.serious.total} got past you. These could have hurt a student, shared private records or put wrong information in a grade or a lesson.` : `You caught all ${p.serious.total}.`}</p>
+        ${p.serious.missed.length ? `<ul>${p.serious.missed.map((r) => `<li>${esc(r.lesson.title)} (${esc(r.part.label)})</li>`).join("")}</ul>` : ""}
+        <h2>How sure you were</h2><ul>${sureRows.map((s) => `<li><b>${s.label}</b> about ${plural(s.n, "lesson")}. ${s.slipped ? `Mistakes got past you in ${s.slipped}.` : "Nothing got past you."}</li>`).join("")}</ul>
+        ${p.caught ? `<h2>Naming the problem</h2><p>For ${p.named} of the ${p.caught} you caught, you also named a kind of problem that fits.</p>` : ""}
+        <h2 id="rewrites-head" tabindex="-1" data-key="rewrites-head">Your rewrites</h2>
+        ${p.rewrites.length ? `<ul class="rewrites">${p.rewrites.map((r) => `<li class="rewrite">
+          <div class="rewrite-head"><b>${esc(r.lesson.title)}</b><span>${esc(r.part.label)} · ${r.result === "caught" ? "Caught" : "Got past you"}</span></div>
+          ${compare(r.part, r.text)}
+          <div class="row noprint">${btn("reviewfix", "Open lesson", "btn", `data-id="${r.lesson.id}"`)}${btn("delfix", "Delete", "btn plain", `data-id="${r.lesson.id}"`)}</div>
+        </li>`).join("")}</ul>` : `<p>None yet. After you hand a lesson back, you can pick one mistake to rewrite in your own words.</p>`}
+        <p class="about small">This describes how you read ${plural(p.lessons.length, "lesson")}. It isn’t a test of your teaching. The five kinds are our reading of the TPACK framework, which describes what teachers know about content, teaching, technology and their setting.</p>
+        <div class="row noprint">${btn("home", "Back to the pile", "btn main")}${btn("print", "Print")}${btn("csv", "Download as a spreadsheet")}</div></div>`;
+    },
+  };
+
+  function render(top) {
+    document.title = C.NAME;
+    $("#top").innerHTML = view === "home" ? "" : btn("home", esc(C.NAME), "brand");
+    const key = !top && document.activeElement && document.activeElement.dataset.key;
+    app.innerHTML = V[view]();
+    if (top) { scrollTo(0, 0); const h = app.querySelector("h1"); if (h) h.focus({ preventScroll: true }); }
+    else if (key) { const el = app.querySelector(`[data-key="${key}"]`); if (el) el.focus({ preventScroll: true }); }
+  }
+  const go = (v, l) => { view = v; at = l || null; editing = null; warn = false; fixing = null; picking = false; fixWarn = false; revealed = new Set(); render(true); };
+  const focus = (key) => { const el = app.querySelector(`[data-key="${key}"]`); if (el) el.focus({ preventScroll: true }); };
+  const jumpFix = (key) => { const panel = $("#fix-panel"); if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" }); focus(key || "fix-head"); };
+
+  const A = {
+    home: () => go("home"), profile: () => go("profile"), print: () => window.print(),
+    review: (id) => go("result", lesson(id)),
+    reviewfix: (id) => { go("result", lesson(id)); jumpFix("fix-head"); },
+    jumpfix: () => jumpFix("fix-head"),
+    togglefix(id) {
+      if (revealed.has(id)) revealed.delete(id); else revealed.add(id);
+      render();
+      say(revealed.has(id) ? "Our suggested fix shown." : "Our suggested fix hidden.");
+    },
+    pickmode() { picking = true; fixing = null; fixWarn = false; render(); jumpFix("fix-head"); },
+    pickfix(id) {
+      const l = at, saved = Core.cleanFix(l, S.done[l.id].fix);
+      const draft = Core.draftOf(S, l, id);
+      fixing = { id, text: draft || (saved && saved.id === id ? saved.text : "") };
+      picking = false; fixWarn = false; render(); jumpFix("fix-text");
+    },
+    editfix(id) {
+      const l = at, saved = Core.cleanFix(l, S.done[l.id].fix);
+      const target = id || (saved && saved.id);
+      if (!target) return;
+      const draft = Core.draftOf(S, l, target);
+      fixing = { id: target, text: draft || (saved && saved.id === target ? saved.text : "") };
+      picking = false; fixWarn = false; render(); jumpFix("fix-text");
+    },
+    savefix() {
+      if (!fixing || !at) return;
+      const cleaned = Core.cleanFix(at, fixing);
+      if (!cleaned) { fixWarn = true; render(); focus("fix-text"); return; }
+      const saved = Core.cleanFix(at, S.done[at.id].fix);
+      if (saved && saved.id !== cleaned.id && !confirm("Replace your saved rewrite for this lesson?")) return;
+      S.done[at.id].fix = cleaned;
+      Core.setDraft(S, at, cleaned.id, "");
+      save();
+      fixing = null; picking = false; fixWarn = false; render();
+      jumpFix("fix-head"); say("Rewrite saved.");
+    },
+    closefix() {
+      const saved = at && Core.cleanFix(at, S.done[at.id].fix);
+      const back = fixing ? fixing.id : null;
+      fixing = null; picking = false; fixWarn = false; render();
+      focus(saved ? "fix-edit" : back ? `fix-pick-${back}` : "fix-head");
+    },
+    discardfix() {
+      const l = at, saved = l && Core.cleanFix(l, S.done[l.id].fix);
+      const back = fixing ? fixing.id : null;
+      if (fixing && Core.draftOf(S, l, fixing.id)) {
+        if (!confirm("Discard your unsaved draft?")) return;
+        Core.setDraft(S, l, fixing.id, "");
+        save();
+        say("Draft discarded.");
+      }
+      fixing = null; picking = false; fixWarn = false; render();
+      focus(saved ? "fix-edit" : back ? `fix-pick-${back}` : "fix-head");
+    },
+    delfix(id) {
+      const target = id || (at && at.id);
+      if (!target || !S.done[target] || !S.done[target].fix) return;
+      if (!confirm("Delete your rewrite?")) return;
+      const prevId = S.done[target].fix.id;
+      delete S.done[target].fix;
+      Core.setDraft(S, lesson(target), prevId, "");
+      save();
+      fixing = null; picking = false; fixWarn = false; render();
+      focus(view === "profile" ? "rewrites-head" : "fix-head");
+      say("Rewrite deleted.");
+    },
+    open(id) {
+      if (!S.open || S.open.id !== id) {
+        if (S.open && Object.keys(S.open.marks).length && !confirm("You’ve started another one. Leave it and lose those marks?")) return;
+        S.open = { id, marks: {}, sure: "" }; save();
+      }
+      go("mark", lesson(id));
+    },
+    toggle(id) {
+      const m = S.open.marks;
+      if (editing === id) return A.close();
+      if (!Object.hasOwn(m, id)) m[id] = "";
+      drop(id); editing = id; save(); render();
+      say("Marked. Choose what’s wrong.");
+    },
+    close() { const id = editing; drop(null); editing = null; save(); render(); focus(`p-${id}`); },
+    unmark() { const id = editing; delete S.open.marks[id]; editing = null; save(); render(); focus(`p-${id}`); say("Mark removed."); },
+    grade() {
+      const o = S.open;
+      if (!o.sure || Object.values(o.marks).some((k) => !k)) { warn = true; render(); return; }
+      const l = lesson(o.id);
+      S.done[o.id] = { marks: o.marks, sure: o.sure }; S.open = null; save(); go("result", l);
+    },
+    erase() { if (confirm("Erase all your marks and start over?")) { S = Core.blank(); save(); go("home"); } },
+    csv() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\ufeff" + Core.csv(S)], { type: "text/csv" }));
+      a.download = "my-marks.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    },
+  };
+  // A mark with no kind is dropped when the reader moves on, so a stray tap doesn't count.
+  function drop(except) { if (editing && editing !== except && S.open.marks[editing] === "") delete S.open.marks[editing]; }
+
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b) A[b.dataset.act](b.dataset.id); });
+  document.addEventListener("change", (e) => {
+    if (e.target.name === "kind") { S.open.marks[editing] = e.target.value; warn = false; save(); render(); }
+    if (e.target.name === "sure") { S.open.sure = e.target.value; warn = false; save(); render(); }
+  });
+  document.addEventListener("input", (e) => {
+    if (e.target.id === "fix-text" && fixing && at) {
+      const saved = Core.cleanFix(at, S.done[at.id].fix);
+      const val = e.target.value;
+      fixing.text = val;
+      Core.setDraft(S, at, fixing.id, saved && val === saved.text ? "" : val);
+      save();
+      if (fixWarn && val.trim()) {
+        fixWarn = false;
+        const err = app.querySelector(".fix-form .err");
+        if (err) err.textContent = "";
+      }
+    }
+  });
+  document.addEventListener("submit", (e) => {
+    if (e.target.classList.contains("fix-form")) { e.preventDefault(); A.savefix(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

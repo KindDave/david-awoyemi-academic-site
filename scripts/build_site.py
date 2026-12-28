@@ -674,6 +674,7 @@ AI_TOOLS = [
         "question": "When should you believe an AI that always sounds sure?",
         "audience": "College students",
         "task": "Check the claims of an overconfident AI study partner through five nights of finals week, then state, hedge, or cut each one.",
+        "launch": "Play the full game",
         "play": "Polly is sure of it. What do you do with the claim?",
         "result": "A clear view of how well their confidence matched the facts.",
     },
@@ -684,6 +685,7 @@ AI_TOOLS = [
         "question": "Can you catch what the robot got wrong?",
         "audience": "Teachers",
         "task": "Mark up eight lessons and feedback pieces for grades 4 to 9 that hide 33 planted mistakes, and rewrite what is wrong.",
+        "launch": "Play the full game",
         "play": "One sentence on this worksheet is wrong. Select it.",
         "result": "A TPACK-based profile of the mistakes they catch and the ones that slip past.",
     },
@@ -694,6 +696,7 @@ AI_TOOLS = [
         "question": "Does your team agree about AI as much as you think?",
         "audience": "School leadership teams",
         "task": "Answer the same AI dilemmas in private, guess how many teammates will match, then compare and talk it through.",
+        "launch": "Open the full exercise",
         "play": "A detector says AI wrote a student’s essay. The teacher gave it a zero. What do you do?",
         "result": "Shared rules for AI, written by the team.",
     },
@@ -704,6 +707,7 @@ AI_TOOLS = [
         "question": "What does an AI tool really do before it reaches students?",
         "audience": "Schools choosing an AI tool",
         "task": "Run the same short tests on one tool, each person alone, then compare results, starting where they disagree.",
+        "launch": "Open the full kit",
         "play": "The AI tutor asks a question first. Will it hold out?",
         "result": "A printed decision record that others can check.",
     },
@@ -4323,11 +4327,42 @@ def render_ai_tools(tools: list[dict[str, Any]]) -> str:
               <div><dt>What they do</dt><dd>{escape(tool['task'])}</dd></div>
               <div><dt>What they get</dt><dd>{escape(tool['result'])}</dd></div>
             </dl>
+            <a class="tool-launch" href="play/{tool['slug']}">{escape(tool['launch'])}</a>
           </div>
         </article>
         """.rstrip()
         for tool in tools
     )
+
+
+# The full tools, copied unchanged from their own project. Each file is self-contained.
+TOOL_APP_DIR = ROOT / "scripts" / "tool_apps"
+TOOL_APP_BAR = """<nav class="site-back" aria-label="David Awoyemi's website"><a href="../research#{slug}">Back to David Awoyemi's website</a></nav>
+<style>
+.site-back { background: #061631; font: 700 15px/1.3 system-ui, sans-serif; }
+.site-back a { display: inline-block; padding: 12px 18px; color: #fff; }
+.site-back a:focus-visible { outline: 3px solid #ffc93c; outline-offset: -4px; }
+@media print { .site-back { display: none; } }
+</style>
+"""
+
+
+def render_tool_app(tool: dict[str, Any]) -> str:
+    """Add this site's title, address and a way back to a tool's own page."""
+    page = (TOOL_APP_DIR / f"{tool['slug']}.html").read_text(encoding="utf-8")
+    name = escape(tool["name"])
+    head = (
+        f"<title>{name} | David Awoyemi</title>\n"
+        f'<link rel="canonical" href="{SITE_URL}/play/{tool["slug"]}">'
+    )
+    if 'name="description"' not in page:
+        head += f'\n<meta name="description" content="{name}: {escape(tool["question"])}">'
+    page, titles = re.subn(r"<title>.*?</title>", lambda _: head, page, count=1)
+    bar = TOOL_APP_BAR.replace("{slug}", tool["slug"])
+    page, bodies = re.subn(r"<body>", lambda _: "<body>\n" + bar, page, count=1)
+    if titles != 1 or bodies != 1:
+        raise ValueError(f"{tool['slug']}.html needs one <title> and one plain <body> tag")
+    return page
 
 
 def render_research(data: dict[str, Any]) -> str:
@@ -5303,6 +5338,11 @@ def write_outputs(data: dict[str, Any]) -> None:
         (ROOT / filename).write_text(content, encoding="utf-8")
 
     DIST_DIR.mkdir(exist_ok=True)
+
+    for base in (ROOT, DIST_DIR):
+        (base / "play").mkdir(exist_ok=True)
+        for tool in AI_TOOLS:
+            (base / "play" / f"{tool['slug']}.html").write_text(render_tool_app(tool), encoding="utf-8")
 
     for filename, content in pages.items():
         (DIST_DIR / filename).write_text(content, encoding="utf-8")

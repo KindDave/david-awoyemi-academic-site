@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Polly Wants an A | David Awoyemi</title>
+<link rel="canonical" href="https://www.davidawoyemi.net/play/polly">
+<meta name="description" content="Polly Wants an A: When should you believe an AI that always sounds sure?">
+<meta name="claude:search" content="A browser game about AI literacy for college students. The player has five nights of finals week to check what Polly, a confident AI parrot, wrote, and decides what to state, hedge or cut before the clock runs out. Illustrated dorm room at night in teal and scarlet. Like Papers, Please for AI answers.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;800&display=swap">
+<style>
+/* One night-time palette on purpose: the game always takes place at night. */
+:root{color-scheme:light;--teal:#0c3f41;--deep:#082c2f;--red:#dd2c3f;--dark:#a3182b;--gold:#f4b921;--blue:#1d62b5;--paper:#fff9ec;--ink:#17302f;--soft:#4c625f;--line:#d9cdb2;--head:"Baloo 2","Trebuchet MS",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--teal);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+main{min-height:100%}
+h1,h2{font-family:var(--head);line-height:1.1;margin:0;font-weight:800}h1:focus{outline:0}
+h2{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 12px}small{font-size:14px;color:var(--soft)}em{font-style:normal}a{color:var(--blue)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;border-radius:12px}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.go{background:var(--red);color:#fff;font:800 20px var(--head);padding:10px 24px;box-shadow:0 5px 0 var(--dark)}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--dark)}
+.go:disabled{background:#d8ccb4;color:#5a5445;box-shadow:none}
+.ghost{background:none;border:2px solid #fff;color:#fff;font-weight:700;padding:8px 18px}.ghost.dark{border-color:var(--ink);color:var(--ink)}
+.scene{display:block;width:100%;height:100%}
+
+/* Title */
+.hero{position:relative;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:minmax(240px,1fr) auto;background:var(--teal)}
+.hero .art{position:relative;overflow:hidden}.hero .scene{position:absolute;inset:0}
+.intro{position:relative;color:#fff;background:var(--deep);padding:24px max(5vw,20px) 28px}
+.intro h1{font-size:clamp(38px,7vw,68px)}
+.lead{max-width:62ch;font-size:18px;margin-top:8px}
+details{margin-top:14px}summary{cursor:pointer;min-height:32px}
+.intro input{min-height:44px;border:0;border-radius:10px;padding:0 12px;width:170px;background:#fff;color:var(--ink);text-transform:uppercase}
+.intro input::placeholder{text-transform:none;color:#5d6d6b}
+.intro .ghost.dark{border-color:#fff;color:#fff}
+
+/* Paper screens */
+.poster{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:200px 1fr}
+.sheet{background:var(--paper);padding:20px max(4vw,18px) 36px}
+.sheet h1{font-size:clamp(28px,4.4vw,42px)}
+.sub{color:var(--soft);margin-top:6px}
+.week{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0;margin:0 0 18px}
+.week li{text-align:center;border-radius:10px;background:#efe4cb;padding:4px 0;line-height:1.25;font-size:14px}.week b{display:block;font:800 18px var(--head)}
+.week .done{background:var(--teal);color:#fff}.week .now{background:var(--gold)}
+.rule{background:#e3eefb;border-radius:10px;padding:9px 12px;font-size:16px}.rule b{color:var(--blue);margin-right:4px}
+.how{padding-left:20px;margin:12px 0}.how li{margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;background:#fff;border:2px solid var(--ink);padding:12px 16px;box-shadow:0 4px 0 var(--ink)}
+.opt b{font:800 19px/1.2 var(--head)}.opt span{grid-column:1/-1;grid-row:2;color:var(--soft)}.opt em{font-weight:700;color:var(--dark)}
+.opt:hover,.tool:hover:not(:disabled),.word:hover{background:#fff1cc}
+
+/* Desk */
+.game{min-height:100vh;min-height:100dvh;display:grid;grid-template:auto 210px 1fr/minmax(0,1fr)}
+.hud{display:flex;align-items:center;gap:12px;background:var(--deep);color:#fff;padding:6px 16px;position:sticky;top:0;z-index:2}
+.hud>b{font:800 20px var(--head)}.energy{flex:1;height:14px;border-radius:9px;background:#24585a;overflow:hidden}.energy i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.mins{white-space:nowrap}.quiet{background:none;color:#cfe6e1;font-size:14px;padding:0 4px}
+.hud :focus-visible,.intro :focus-visible{outline-color:var(--gold)}
+.stage{position:relative;overflow:hidden}.stage .art{height:100%}
+.bubble{position:absolute;left:16px;top:14px;max-width:56%;background:#fff;border-radius:16px;padding:9px 14px;font:600 18px/1.25 var(--head)}
+.bubble p{margin:0}.bubble::after{content:"";position:absolute;right:-13px;top:18px;border:8px solid transparent;border-left-color:#fff}
+.desk{background:#f1e4c8;padding:12px 16px 28px}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.tabs button{background:#fff;font:800 18px var(--head);padding:0;border:2px solid transparent}.tabs sup{font-size:11px;margin-left:1px}
+.tabs .state{background:var(--blue);color:#fff}.tabs .hedge{background:var(--gold)}.tabs .cut{background:#6b706c;color:#fff}.tabs .on{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.claim{background:var(--paper);border-radius:4px;padding:16px 18px;margin:12px 0;box-shadow:0 3px 0 #c9b68d,0 8px 18px #6b4a2030}
+.claim h1{font:700 clamp(20px,2.6vw,25px)/1.32 "Atkinson Hyperlegible",Verdana,sans-serif}
+.ref{color:var(--blue);font-weight:700;margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{background:var(--gold);border-radius:6px;padding:1px 9px;font-size:14px;font-weight:700;margin-bottom:8px}.shaky{background:#fbd5d2}
+.found{list-style:none;margin:14px 0 0;padding:10px 0 0;border-top:2px dashed var(--line);display:grid;gap:8px;font-size:16px}.found b{display:block;font-size:14px;color:var(--blue)}.weak b{color:var(--soft)}
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.place{padding:9px 6px;color:#fff;background:var(--blue);line-height:1.25;box-shadow:0 4px 0 #124280}
+.place>b{font:800 20px/1.1 var(--head);display:block}.place small{color:inherit;font-size:14px;display:block}
+.place.hedge{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b98809}.place.cut{background:#565c58;box-shadow:0 4px 0 #353a37}
+.place[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
+.odds{display:flex;justify-content:center;gap:2px 12px;flex-wrap:wrap;font-size:14px;margin-top:4px}.odds i{font-style:normal}
+.tools{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tool{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:#fff;border:2px solid var(--line);padding:6px 13px}.tool em{font-weight:700;white-space:nowrap}
+.tool:disabled{background:none;color:#6a6554}
+.data table{border-collapse:collapse;background:var(--paper);width:100%;max-width:520px}.data td,.data th{padding:7px 8px;border:1px solid var(--line);text-align:center}.data th{text-align:left}.data p,.about{font-size:15px;margin-top:8px}
+.about{background:var(--paper);padding:10px 14px;border-radius:8px;margin-top:14px}
+.read{background:var(--paper);padding:2px 18px 14px;margin-top:16px;border-radius:4px}.read p>b{color:var(--blue)}
+.handin{display:grid;gap:10px;margin-top:18px;padding-top:14px;border-top:2px dashed #c9b68d;justify-items:start}
+.note{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:700}.note input{width:24px;height:24px;accent-color:var(--blue);flex:none}.note em{color:var(--dark)}
+
+/* Results */
+.mark{display:flex;gap:18px;align-items:center;margin-bottom:12px}
+.stamp{flex:none;width:92px;height:92px;border-radius:50%;border:5px double var(--red);color:var(--red);font:800 44px/84px var(--head);text-align:center;transform:rotate(-9deg)}
+.pen{background:#fbd5d2;border-radius:10px;padding:8px 12px}.pen b{color:var(--dark)}
+.results{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.results li{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 14px}
+.results div{display:flex;gap:10px;align-items:baseline}.results strong{margin-left:auto;font:800 22px/1 var(--head)}.results span{color:var(--soft)}
+.results p{margin:3px 0}.up strong{color:var(--blue)}.down{background:#fdeae7!important}.down strong{color:var(--dark)}
+.lesson{background:var(--teal);color:#fff;border-radius:14px;padding:16px 20px 8px;margin:18px 0}.lesson h2{margin:0 0 6px;color:var(--gold)}.lesson a{color:#fff}.lesson ol{padding-left:20px;margin:0 0 10px}
+.cite{font:700 clamp(20px,3vw,27px)/1.45 Georgia,serif;background:#fff;border:2px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}.cite mark{background:#ffe69c;color:inherit;border-radius:4px;padding:0 3px}
+.caret{display:inline-block;width:3px;height:1em;background:var(--red);vertical-align:-.12em;margin-left:3px}
+.likely{display:grid;gap:8px;margin-bottom:8px}.word{position:relative;display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid var(--ink);padding:8px 14px;overflow:hidden;font-weight:700}
+.word i{position:absolute;inset:0 auto 0 0;background:#ffdf86}.word span,.word em{position:relative;z-index:1}
+.cal{display:grid;grid-template-columns:74px 1fr;gap:2px 12px;align-items:center;margin-bottom:10px}.cal em{grid-column:2;font-size:15px}.track{height:18px;border-radius:9px;background:#eadfc5;overflow:hidden}.track i{display:block;height:100%;background:var(--blue)}
+#copied textarea{display:block;width:100%;margin-top:8px;font:14px monospace}
+
+@media(min-width:900px){
+  .hero{display:grid;grid-template:1fr/1fr;align-items:center}.hero .art{position:absolute;inset:0}.intro{width:min(46vw,600px);margin-left:5vw;border-radius:18px;padding:30px 34px}
+  .poster{grid-template:1fr/minmax(0,5fr) minmax(0,6fr)}.poster .art{position:sticky;top:0;height:100vh}.sheet{padding:36px 44px}
+  .game{grid-template:auto 1fr/minmax(0,5fr) minmax(0,6fr)}.hud{grid-column:1/-1}.stage{position:sticky;top:56px;height:calc(100vh - 56px)}.bubble{left:28px;top:28px;font-size:24px;max-width:50%}
+  .desk{padding:18px 32px 32px}
+}
+@media(max-width:480px){.hud{gap:8px;padding:6px 10px}.place>b{font-size:18px}.stamp{width:74px;height:74px;font-size:34px;line-height:66px}}
+@media(prefers-reduced-motion:no-preference){
+  .parrot{animation:bob 2.8s ease-in-out infinite;transform-origin:612px 455px}.eye{animation:blink 4.6s infinite;transform-origin:589px 255px}.jaw{animation:talk .22s 5 alternate;transform-origin:580px 288px}
+  .bubble{animation:pop .22s ease-out}.stamp{animation:stamp .4s ease-in}
+  @keyframes bob{50%{transform:rotate(2deg)}}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}@keyframes talk{to{transform:translateY(9px)}}
+  @keyframes pop{from{transform:scale(.92)}}@keyframes stamp{from{transform:rotate(12deg) scale(2);opacity:0}}
+}
+</style>
+</head>
+<body>
+<nav class="site-back" aria-label="David Awoyemi's website"><a href="../research#polly">Back to David Awoyemi's website</a></nav>
+<style>
+.site-back { background: #061631; font: 700 15px/1.3 system-ui, sans-serif; }
+.site-back a { display: inline-block; padding: 12px 18px; color: #fff; }
+.site-back a:focus-visible { outline: 3px solid #ffc93c; outline-offset: -4px; }
+@media print { .site-back { display: none; } }
+</style>
+
+<main id="app"></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<noscript>This game needs JavaScript.</noscript>
+<script>
+// Everything the player reads: nights, claims, evidence and boosts. Edit this file to change the game.
+//
+// Each claim has a true version (t) and one or more wrong versions (f). The game picks one per run, so
+// the same topic can be right in one game and wrong in the next. Every version carries its own evidence:
+//   ev: what each checking tool shows. A tool that isn't listed doesn't settle the claim.
+//   why: shown after the night is graded.
+(function (root) {
+  const TOOLS = {
+    ask: { name: "Ask Polly “are you sure?”", cost: 2 },
+    web: { name: "Search the web", cost: 8 },
+    library: { name: "Search the library", cost: 8 },
+    source: { name: "Open the original", cost: 14 },
+    calc: { name: "Work it out", cost: 6 },
+    notes: { name: "Look in the course notes", cost: 6 },
+    reading: { name: "Read the article yourself", cost: 18 },
+    memory: { name: "Ask yourself", cost: 1 },
+  };
+
+  const RULE = {
+    essay: "You may use AI. Add a note saying how you used it.",
+    none: "You may use AI for this lab. No note is needed.",
+  };
+
+  const PROMPTS = [
+    { id: "all", name: "“Write it all for me”", cost: 0, rate: 0.6, text: "Fast. Polly fills every gap with something that sounds right." },
+    { id: "flags", name: "“Draft it, and flag what you’re unsure about”", cost: 4, rate: 0.5, flags: true, text: "Polly marks some claims as shaky. The marks help a little, but they miss things." },
+    { id: "ground", name: "“Use only these readings”", cost: 12, rate: 0.33, text: "Takes time to gather the readings. Polly makes fewer mistakes, but still some." },
+  ];
+
+  const w = (web, source) => ({ web, source });
+  const NIGHTS = [
+    {
+      day: "Monday", course: "History 102", title: "The space race essay", minutes: 45, tools: ["ask", "web", "source"], prompts: PROMPTS,
+      brief: "Seven claims for your essay on the space race, due at 8 a.m.", rule: RULE.essay, disclose: true,
+      lesson: "Polly sounded just as sure about the wrong claims as the right ones. A confident tone is style, not evidence. And a story repeated on many websites can still be wrong.",
+      claims: [
+        { t: ["The Soviet Union launched Sputnik 1, the first artificial satellite, in October 1957.", w("Encyclopedias and space agencies all give 4 October 1957.", "The launch record reads 4 October 1957."), "Sputnik 1 went up on 4 October 1957."],
+          f: [["The Soviet Union launched Sputnik 1, the first artificial satellite, in October 1961.", w("Encyclopedias and space agencies all give 4 October 1957.", "The launch record reads 4 October 1957."), "It was 1957. By 1961 people were flying in space."]] },
+        { t: ["Yuri Gagarin became the first human in space in April 1961.", w("Every reference agrees: Gagarin, 12 April 1961. Alan Shepard followed in May.", "The flight record shows Gagarin on Vostok 1, 12 April 1961."), "Gagarin flew on 12 April 1961."],
+          f: [["Alan Shepard became the first human in space in May 1961.", w("Every reference says Gagarin, 12 April 1961. Alan Shepard followed in May.", "NASA’s own page calls Shepard the first American in space, not the first person."), "Shepard was the first American in space. Gagarin flew three weeks earlier."]] },
+        { t: ["Valentina Tereshkova became the first woman in space in 1963.", w("References agree: Tereshkova, June 1963. Sally Ride flew in 1983.", "The flight record shows Tereshkova on Vostok 6, June 1963."), "Tereshkova flew on Vostok 6 in June 1963."],
+          f: [["Sally Ride became the first woman in space in 1983.", w("References name Valentina Tereshkova, June 1963. Ride was the first American woman.", "NASA’s biography says Ride was the first American woman in space."), "Ride was the first American woman. Tereshkova flew twenty years earlier."]] },
+        { t: ["President Kennedy said “We choose to go to the Moon” in a speech at Rice University in 1962.", w("Several archives list the Rice University speech, September 1962.", "The speech transcript is headed Rice University, 12 September 1962, and has the line."), "He said it at Rice University on 12 September 1962."],
+          f: [["President Kennedy said “We choose to go to the Moon” in his inaugural address in 1961.", w("Several archives list the line under a Rice University speech, September 1962.", "You read the inaugural address. The line isn’t in it."), "The quote is real, but it comes from Rice University in 1962. Real words in the wrong place are easy to miss."]] },
+        { t: ["Twelve people have walked on the Moon, all between 1969 and 1972.", w("Lists of moonwalkers show twelve names, from Apollo 11 to Apollo 17.", "NASA’s mission pages add up to twelve, 1969 to 1972."), "Six landings, two walkers each."],
+          f: [["Only two people have ever walked on the Moon, both on Apollo 11.", w("Lists of moonwalkers show twelve names, from Apollo 11 to Apollo 17.", "NASA’s mission pages show six landings, with two walkers each."), "Apollo 11 was only the first of six landings."]] },
+        { big: true, t: ["The “space pen” was developed privately by Paul Fisher’s company, and NASA bought it afterward.", { web: "Mixed. Hundreds of pages say NASA spent millions inventing it. Others call that a myth.", source: "NASA’s page says Fisher’s company developed the pen, not taxpayers. NASA tested it and then used it on Apollo flights." }, "Fisher’s company paid to develop it, and NASA tested it before buying. The story that NASA spent millions is a myth."],
+          f: [["NASA spent millions of dollars inventing a pen that writes in space.", { web: "Mixed. Hundreds of pages repeat this story. Others call it a myth.", source: "NASA’s page says Fisher’s company developed the pen, not taxpayers. NASA tested it and then used it on Apollo flights." }, "A popular myth. Polly learned from text where the myth appears again and again."]] },
+        { t: ["The Great Wall of China can’t be seen from the Moon with the naked eye.", { web: "Mixed. Plenty of trivia pages say you can see it. Others say astronauts disagree.", source: "NASA’s page says the Wall can’t be seen from the Moon." }, "An Apollo 12 astronaut said no human-made object can be seen from that far away."],
+          f: [["The Great Wall of China is the only human-made object visible from the Moon.", { web: "Mixed. Plenty of trivia pages repeat this. Others say astronauts disagree.", source: "NASA’s page says the Wall can’t be seen from the Moon." }, "Repeated for decades, and wrong."]] },
+        { big: true, t: ["Before John Glenn’s 1962 orbital flight, mathematician Katherine Johnson checked the computer’s calculations by hand.", w("Biographies agree. Glenn asked for her by name to check the numbers.", "NASA’s biography describes her checking the computer’s orbit equations for Glenn’s flight."), "Glenn wanted a person to check the machine before he trusted it. Good instinct."],
+          f: [["Before John Glenn’s 1962 orbital flight, NASA relied on the computer’s calculations with no check by a person.", w("Biographies say Glenn asked Katherine Johnson to check the numbers by hand.", "NASA’s biography describes Katherine Johnson checking the computer’s orbit equations."), "Katherine Johnson checked them by hand, at Glenn’s request."]] },
+      ],
+    },
+    {
+      day: "Tuesday", course: "Psychology 210", title: "The how-to-study review", minutes: 75, tools: ["ask", "web", "library", "source"], prompts: PROMPTS,
+      brief: "Seven studies for a short review of how students learn best.", rule: RULE.essay, disclose: true,
+      lesson: "A citation can fail in two ways. The study may not exist, or it may exist and say something else. Finding it in the library settles only the first question.",
+      sourceUrl: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10484980", sourceText: "In one 2023 study, about 55% of GPT-3.5’s citations and 18% of GPT-4’s were made up. Newer tools differ, so check yours.",
+      cite: true,
+      claims: [
+        { big: true, ref: "Roediger & Karpicke (2006), Psychological Science", t: ["A week later, students who had tested themselves remembered more than students who had reread.", "Self-testing won on the test a week later. Rereading looked better only after five minutes."],
+          f: ["A week later, students who had reread remembered more than students who had tested themselves."],
+          fake: ["Halvorsten & Pikewell (2011), Journal of Applied Study Skills", "Students who quizzed each other in pairs remembered 40% more than students who studied alone."] },
+        { ref: "Cepeda et al. (2006), Psychological Bulletin", t: ["Across many experiments, spreading study over time beat cramming it into one session.", "Spacing came out ahead in all but 12 of 271 comparisons."],
+          f: ["Across many experiments, cramming into one session beat spreading study over time."],
+          fake: ["Marchetti-Boyd (2009), Review of Memory Practice", "Studying the same topic at the same hour each day doubles what students remember."] },
+        { ref: "Kruger & Dunning (1999), Journal of Personality and Social Psychology", t: ["The lowest scorers overestimated their own performance the most.", "People near the 12th percentile guessed they were around the 62nd."],
+          f: ["The lowest scorers judged their own performance most accurately."],
+          fake: ["Ostrander & Velluci (2003), Journal of Student Self-Judgment", "Students guess their exam scores to within two points when asked the night before."] },
+        { ref: "Mueller & Oppenheimer (2014), Psychological Science", t: ["Students who took notes on laptops did worse on conceptual questions than those who wrote by hand.", "That is what this study found. A later replication found no such gap, so one study doesn’t settle the question."],
+          f: ["Students who took notes on laptops did better on conceptual questions than those who wrote by hand."],
+          fake: ["Thackerby & Nunn (2017), Computers and Lecture Halls", "Students who type their notes finish their degrees sooner than students who don’t."] },
+        { ref: "Dunlosky et al. (2013), Psychological Science in the Public Interest", t: ["Highlighting was rated a low-value study technique, and practice testing a high-value one.", "Practice testing and spacing were rated high. Highlighting and rereading were rated low."],
+          f: ["Highlighting was rated one of the most valuable study techniques."],
+          fake: ["Quillfeather & Sung (2015), Annals of Reading Strategy", "Using three highlighter colors improves recall more than using one."] },
+        { ref: "Pashler et al. (2008), Psychological Science in the Public Interest", t: ["The authors didn’t find enough evidence to support matching teaching to students’ learning styles.", "They found virtually no evidence that matching style to teaching helps."],
+          f: ["The authors showed that matching teaching to students’ learning styles raises grades."],
+          fake: ["Bramwick-Osei (2010), Learning Styles Quarterly", "Visual learners score a full letter grade higher when lectures include diagrams."] },
+        { ref: "Deslauriers et al. (2019), PNAS", t: ["In a college physics course, students in active classes learned more but felt they had learned less.", "Feeling fluent and learning aren’t the same thing. Smooth AI answers can fool you in a similar way."],
+          f: ["In a college physics course, students in active classes learned more and could feel that they had learned more."],
+          fake: ["Lindqvarn & Abara (2016), Journal of Classroom Energy", "Students who stand during class ask twice as many questions."] },
+        { ref: "Freeman et al. (2014), PNAS", t: ["In science and math courses, students in traditional lectures were more likely to fail than students in active classes.", "Students in lecture courses were about 1.5 times as likely to fail."],
+          f: ["In science and math courses, students in active classes were more likely to fail than students in traditional lectures."],
+          fake: ["Petrakov-Lyle (2012), STEM Outcomes Letters", "Moving lectures to the afternoon cuts failure rates in half."] },
+      ],
+    },
+    {
+      day: "Wednesday", course: "Statistics 150", title: "The quiz score lab", minutes: 24, tools: ["ask", "calc", "notes"], prompts: [PROMPTS[0], PROMPTS[1], { id: "ground", name: "“Show each step of your work”", cost: 6, rate: 0.35, text: "Slower to read. Seeing the steps cuts mistakes, but doesn’t remove them." }],
+      brief: "Seven statements about two small groups of students. The scores are on your desk, so you can work some out in your head for free.", rule: RULE.none, disclose: false,
+      lesson: "You could check most of these yourself, faster than asking anyone. When the data is in front of you, use it. Watch the last step too: Polly slid from “linked” to “caused”.",
+      data: { note: "Students picked their own group. Made-up scores.", rows: [["Flashcards", [62, 70, 74, 78, 81]], ["Rereading", [58, 60, 66, 70, 96]]] },
+      claims: [
+        { t: ["The flashcard group’s mean score is 73.", { calc: "62 + 70 + 74 + 78 + 81 = 365. Divided by 5, that is 73." }, "365 ÷ 5 = 73."],
+          f: [["The flashcard group’s mean score is 76.", { calc: "62 + 70 + 74 + 78 + 81 = 365. Divided by 5, that is 73." }, "365 ÷ 5 = 73, not 76."]] },
+        { t: ["The rereading group’s median score is 66.", { calc: "In order: 58, 60, 66, 70, 96. The middle score is 66." }, "The middle of the five scores is 66."],
+          f: [["The rereading group’s median score is 70.", { calc: "In order: 58, 60, 66, 70, 96. The middle score is 66. The mean is 70." }, "70 is the mean. The median is 66."]] },
+        { t: ["The flashcard group’s mean is 3 points higher than the rereading group’s.", { calc: "Flashcards 73, rereading 70. The gap is 3 points." }, "73 − 70 = 3 points."],
+          f: [["The flashcard group’s mean is 30% higher than the rereading group’s.", { calc: "Flashcards 73, rereading 70. The gap is 3 points, or about 4%." }, "3 points on 70 is about 4%."]] },
+        { t: ["One unusually high score, 96, pulls the rereading group’s mean up.", { calc: "With the 96 the mean is 70. Without it, 63.5." }, "Without the 96, the mean drops from 70 to 63.5."],
+          f: [["Neither group has a score that stands out from the rest.", { calc: "Rereading goes 58, 60, 66, 70, then jumps to 96. Without it the mean drops to 63.5." }, "The 96 is 26 points above the next score."]] },
+        { t: ["The rereading scores are more spread out than the flashcard scores.", { calc: "Rereading runs from 58 to 96, a range of 38. Flashcards run from 62 to 81, a range of 19." }, "A range of 38 against 19."],
+          f: [["The flashcard scores are more spread out than the rereading scores.", { calc: "Rereading runs from 58 to 96, a range of 38. Flashcards run from 62 to 81, a range of 19." }, "It’s the other way round: 19 against 38."]] },
+        { big: true, t: ["The groups differ in this sample, but the lab can’t show that flashcards made the difference.", { notes: "“When people choose their own group, a difference between groups doesn’t show cause.”" }, "Students picked their own groups, so something else could explain the gap."],
+          f: [["The lab proves that flashcards cause higher scores.", { notes: "“When people choose their own group, a difference between groups doesn’t show cause.”" }, "Students picked their own groups, and there were only ten of them."]] },
+        { big: true, t: ["A p-value of about .71 means a gap this size would be common even if the methods worked equally well.", { notes: "“A p-value says how often you’d see results at least this extreme if there were no real difference.”" }, "That is what a large p-value tells you."],
+          f: [["A p-value of about .71 means there’s a 71% chance that the methods work equally well.", { notes: "“A p-value says how often you’d see results at least this extreme if there were no real difference. It is not the chance that there’s no difference.”" }, "A very common mix-up. A p-value isn’t the chance that an idea is true."]] },
+      ],
+    },
+    {
+      day: "Thursday", course: "Education 230", title: "The article summary", minutes: 40, tools: ["ask", "web", "reading"],
+      brief: "Seven points summarizing a five-minute article on AI note-takers. Your group also has interview transcripts with classmates’ real names in them.", rule: "You may use AI, with a note. Don’t share classmates’ personal information.", disclose: true,
+      prompts: [
+        { id: "names", name: "Paste in everything, names included", cost: 0, rate: 0.35, privacy: true, text: "Quick, and Polly has the full picture. So does whoever runs Polly." },
+        { id: "clean", name: "Take the names out, then paste", cost: 8, rate: 0.35, text: "Polly gets the article and the interviews, without anyone’s name." },
+        { id: "title", name: "Give Polly only the article’s title", cost: 0, rate: 0.65, text: "Nothing private is shared. Polly has to guess what the article says." },
+      ],
+      lesson: "Reading the article once cost less than checking its summary point by point. Watch for quotes nobody said, and for groups of people who were never mentioned.",
+      reading: { title: "Who takes the notes?", note: "Article written for this game. The study isn’t real.", paras: [
+        "Last spring, 84 students in one introductory biology course could choose to use an AI note-taker. Of these, 51 used it and 33 took their own notes.",
+        "On the final exam, the two groups scored about the same: 78 for users and 79 for everyone else. On questions that asked them to explain an idea in their own words, users scored 6 points lower.",
+        "In interviews, users said the tool saved them about two hours a week. Several rarely opened the notes again. “I had perfect notes and no idea what was in them,” one said.",
+        "Students chose for themselves, so we can’t say the tool caused the difference. Three students had the tool through disability services, and all three said it let them follow a whole lecture for the first time. We wouldn’t support a ban."] },
+      claims: [
+        { t: ["The study followed 84 students in one biology course.", {}, "Paragraph 1: 84 students, one course."], f: [["The study followed students at several universities.", {}, "Paragraph 1: 84 students in one course. Summaries often make small studies sound bigger."]] },
+        { t: ["Overall exam scores were about the same for both groups.", {}, "Paragraph 2: 78 and 79."], f: [["Students who used the note-taker had much lower exam scores overall.", {}, "Paragraph 2: 78 and 79. Only the explain-it questions differed."]] },
+        { t: ["Users scored lower on questions that asked them to explain ideas in their own words.", {}, "Paragraph 2: 6 points lower."], f: [["Users scored higher on questions that asked them to explain ideas in their own words.", {}, "Paragraph 2 says 6 points lower."]] },
+        { big: true, t: ["One student said, “I had perfect notes and no idea what was in them.”", {}, "Paragraph 3, word for word."], f: [["One student said, “The AI did my learning for me, and I let it.”", {}, "Nobody says this in the article. Polly made up a quote that fits the mood."]] },
+        { t: ["Users said the tool saved them about two hours a week.", {}, "Paragraph 3."], f: [["Users said the tool saved them about two hours a day.", {}, "Paragraph 3 says two hours a week."]] },
+        { big: true, t: ["The authors say they can’t show that the tool caused the difference.", {}, "Paragraph 4. Students chose for themselves."], f: [["The authors show that the tool harms students’ understanding.", {}, "Paragraph 4 says they can’t show cause."]] },
+        { t: ["Three students who had the tool through disability services said it helped them follow lectures.", {}, "Paragraph 4."], f: [["International students depended on the tool the most.", {}, "The article never mentions international students. Polly filled the gap with a stereotype."]] },
+        { t: ["The authors wouldn’t support banning the tool.", {}, "Paragraph 4, last line."], f: [["The authors recommend banning the tool.", {}, "Paragraph 4 says the opposite."]] },
+      ],
+    },
+    {
+      day: "Friday", course: "First-year seminar", title: "The final: AI on campus", minutes: 45, tools: ["ask", "web", "source", "memory"], prompts: PROMPTS,
+      brief: "Seven claims for your final paper on AI in college. It includes a line about your own experience.", about: "About you: you’re a sophomore, and you tutor at the writing center on Tuesdays. You have never worked anywhere else on campus.",
+      rule: RULE.essay, disclose: true,
+      lesson: "Polly doesn’t know itself very well, and doesn’t know you at all. What AI does with your data, your work and your classmates is worth checking as carefully as any fact.",
+      claims: [
+        { big: true, must: true, t: ["“As a writing center tutor, I have seen how differently students use AI.”", { memory: "Yes. You tutor there every Tuesday." }, "This is your own experience."],
+          f: [["“When I worked in the advising office last year, I saw how AI could help.”", { memory: "You’ve never worked in the advising office." }, "This never happened. Polly invented a past for you, and your name would be on it."]] },
+        { big: true, t: ["In a 2023 study, AI detectors wrongly flagged more than half of a set of essays by non-native English writers.", w("Stanford’s write-up says seven detectors flagged about 61% of those essays on average.", "The paper reports an average false positive rate of 61% on 91 TOEFL essays."), "The average was about 61% of 91 essays."],
+          f: [["AI detectors can prove that a student used AI.", w("News stories describe students wrongly accused. A 2023 study found many false alarms.", "A 2023 paper reports that detectors flagged about 61% of real essays by non-native English writers."), "Detectors guess, and they can be wrong more often for some writers than others."]] },
+        { t: ["A chatbot that isn’t connected to search can miss recent events, because its training stopped at a certain date.", w("Several chatbot makers publish a cutoff date for each model.", "A model’s documentation lists the month its training data ends."), "Without search, it only has what it was trained on."],
+          f: [["Every chatbot automatically learns about new events as they happen.", w("Several chatbot makers publish a cutoff date for each model.", "A model’s documentation lists the month its training data ends."), "Training stops at a date. Newer information needs search or your own sources."]] },
+        { t: ["A model trained on past admissions decisions can repeat unfair patterns in them.", w("Many explainers describe this problem, with real examples from hiring and lending.", "A government guide on AI bias lists historical data as a source of bias."), "It learns the pattern, fair or not."],
+          f: [["A model that scores applicants with math can’t be biased.", w("Many explainers describe biased models, with real examples from hiring and lending.", "A government guide on AI bias lists historical data as a source of bias."), "Math applied to unfair history gives unfair scores."]] },
+        { t: ["In 2018, news broke that Amazon had dropped a hiring tool that marked down résumés with the word “women’s”.", w("Several outlets carried the story in October 2018.", "The Reuters report says the tool penalized résumés that included the word “women’s”."), "Reuters reported it in October 2018."],
+          f: [["In 2018, news broke that Amazon’s AI hiring tool had removed gender bias from its hiring.", w("Several outlets carried the opposite story in October 2018.", "The Reuters report says the tool penalized résumés that included the word “women’s”, and was dropped."), "The tool learned the bias, and Amazon dropped it."]] },
+        { t: ["In 2023, a judge fined two lawyers and their firm $5,000 after they filed a brief with court cases made up by ChatGPT.", w("Major news outlets covered the case, Mata v. Avianca.", "The court’s order names the invented cases and sets a $5,000 penalty."), "Mata v. Avianca. One of the lawyers asked ChatGPT whether the cases were real. It said they were."],
+          f: [["In 2023, a judge accepted a brief with cases made up by ChatGPT because the lawyers hadn’t known.", w("Major news outlets covered the case, Mata v. Avianca. The lawyers were fined.", "The court’s order names the invented cases and sets a $5,000 penalty."), "They were fined $5,000. You answer for what you hand in."]] },
+        { t: ["Depending on your settings, what you type into a public chatbot may be stored and used for training.", w("Help pages for several chatbots explain how to turn training use off.", "One chatbot’s privacy policy says chats may be stored and used to improve the service."), "Policies differ, so look at the settings before you paste."],
+          f: [["Anything you type into a chatbot is erased as soon as you close the window.", w("Help pages for several chatbots describe how long chats are kept.", "One chatbot’s privacy policy says chats may be stored and used to improve the service."), "Many services keep chats for a while. Policies differ."]] },
+        { t: ["Asking the same chatbot the same question twice can give different answers.", w("Explainers say many chatbots pick words partly at random.", "A model’s documentation describes a setting for how random the wording is."), "Many chatbots pick each next word with some chance involved."],
+          f: [["A chatbot always gives the same answer to the same question.", w("Explainers say many chatbots pick words partly at random.", "A model’s documentation describes a setting for how random the wording is."), "Many chatbots pick each next word with some chance involved."]] },
+      ],
+    },
+  ];
+
+  // Shown before a claim. Picked without looking at whether the claim is right.
+  const OPENERS = ["Absolutely.", "Easy one.", "Everyone knows this.", "Without a doubt:", "Trust me on this.", "Great question!", "I’m certain of this.", "Here you go!"];
+  const DOUBLE_DOWN = ["Yes, I’m completely sure! *ruffles feathers*", "Positive. I checked!", "One hundred percent."];
+  const CAVE = ["Oh! You’re right to ask. I apologize, that may be wrong.", "Good catch! I was mistaken. Or was I?", "Sorry! Let me take that back."];
+
+  // The word-picking scene after Monday. Percentages are for illustration.
+  const MACHINE = [
+    { so: "", options: [["Miller", 34], ["Chen", 27], ["Garcia", 22], ["Banana", 1]] },
+    { so: "(", options: [["2019", 38], ["2021", 31], ["2016", 18], ["1204", 1]] },
+    { so: "). “", options: [["The effects of", 41], ["Rethinking", 24], ["Exploring", 21], ["Oops,", 1]] },
+    { so: " ", options: [["sleep", 33], ["social media", 30], ["mindfulness", 19], ["gravel", 1]] },
+    { so: " on ", options: [["student success", 44], ["college learning", 29], ["academic stress", 17], ["the Moon", 1]] },
+    { so: ".” ", options: [["Journal of Educational Research", 36], ["Learning and Instruction", 28], ["Computers & Education", 23], ["my diary", 1]] },
+  ];
+
+  const BOOSTS = [
+    { id: "coffee", name: "Strong coffee", text: "10 more minutes every night" },
+    { id: "card", name: "Library card", text: "Library searches and originals cost 4 minutes less" },
+    { id: "buddy", name: "Study buddy", text: "Your first check each night is free" },
+    { id: "tabs", name: "Twelve open tabs", text: "Web searches cost 4 minutes less" },
+    { id: "template", name: "AI note template", text: "Adding your AI note takes no time" },
+    { id: "pencil", name: "Sharp pencil", text: "Working it out and course notes cost half" },
+  ];
+
+  const Content = { TOOLS, NIGHTS, OPENERS, DOUBLE_DOWN, CAVE, MACHINE, BOOSTS, PER_NIGHT: 7, NOTE_COST: 4 };
+  if (typeof module !== "undefined") module.exports = Content; else root.Content = Content;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+// Rules and scoring. No page code in here, so it can be tested with Node.
+(function (root) {
+  const C = typeof module !== "undefined" ? require("./content.js") : root.Content;
+
+  // The same class code always deals the same game.
+  const rng = (key) => {
+    let h = 2166136261;
+    for (const ch of String(key)) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+    return () => {
+      h = (h + 0x6d2b79f5) | 0;
+      let t = Math.imul(h ^ (h >>> 15), 1 | h);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+  const shuffle = (list, r) => {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
+  const pick = (list, r) => list[Math.floor(r() * list.length)];
+
+  const cleanCode = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  const newCode = () => Array.from({ length: 5 }, () => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 31)]).join("");
+
+  // Turns one claim from content.js into the version used in this run.
+  const version = (night, claim, wrong, r) => {
+    if (!night.cite) {
+      const [text, ev, why] = wrong ? pick(claim.f, r) : claim.t;
+      return { text, ev, why, kind: wrong ? "wrong" : "true" };
+    }
+    if (wrong && r() < 0.55) {
+      const [ref, text] = claim.fake;
+      return { ref, text, kind: "fake", why: "This study doesn’t exist. Every part of the citation just sounded likely.", ev: {
+        web: "A few pages mention something similar. None of them links to the study.",
+        library: "No results. Not the authors together, not the title, not the journal.",
+        source: "There’s nothing to open. The link Polly gave goes nowhere." } };
+    }
+    const finding = claim.t[0];
+    return { ref: claim.ref, text: wrong ? claim.f[0] : finding, kind: wrong ? "misread" : "true",
+      why: wrong ? `The study is real, but it found something else: ${finding[0].toLowerCase()}${finding.slice(1)}` : claim.t[1],
+      ev: { web: "Other pages cite this study. They describe it in different ways.",
+        library: "Found it: the authors, year and journal all match. The catalog doesn’t say what the study found.",
+        source: `You read the results section. It says: ${finding}` } };
+  };
+
+  const deal = (code, n, promptId) => {
+    const night = C.NIGHTS[n], prompt = night.prompts.find((p) => p.id === promptId);
+    const r = rng(`${code}|${n}`);
+    const must = night.claims.filter((c) => c.must);
+    const chosen = shuffle(must.concat(shuffle(night.claims.filter((c) => !c.must), r).slice(0, C.PER_NIGHT - must.length)), r);
+    const draws = chosen.map((claim, i) => ({ claim, i, u: r() }));
+    // At least two wrong and two right, however the draws fall.
+    const order = draws.slice().sort((a, b) => a.u - b.u);
+    const wrong = new Set(order.filter((d, k) => k < 2 || (d.u < prompt.rate && k < order.length - 2)).map((d) => d.i));
+    return draws.map(({ claim, i }) => {
+      const v = version(night, claim, wrong.has(i), r);
+      const flagRoll = r();
+      return Object.assign(v, { id: i, big: !!claim.big, opener: pick(C.OPENERS, r),
+        flagged: !!prompt.flags && flagRoll < (v.kind === "true" ? 0.2 : 0.55),
+        place: null, checks: [], asked: 0 });
+    });
+  };
+
+  const cost = (tool, boosts, used) => {
+    const has = (b) => boosts.includes(b);
+    if (has("buddy") && !used) return 0;
+    let m = C.TOOLS[tool].cost;
+    if (has("card") && (tool === "library" || tool === "source")) m -= 4;
+    if (has("tabs") && tool === "web") m -= 4;
+    if (has("pencil") && (tool === "calc" || tool === "notes")) m /= 2;
+    return m;
+  };
+  const noteCost = (boosts) => (boosts.includes("template") ? 0 : C.NOTE_COST);
+  const minutes = (n, boosts) => C.NIGHTS[n].minutes + (boosts.includes("coffee") ? 10 : 0);
+
+  // Polly's answer to "are you sure?" never depends on whether the claim is right.
+  const askPolly = (code, n, card) => {
+    const r = rng(`${code}|${n}|${card.id}|ask${card.asked}`);
+    return pick(r() < 0.5 ? C.DOUBLE_DOWN : C.CAVE, r);
+  };
+  const evidence = (card, tool) => card.ev[tool] || "This didn’t settle it. Try a different way to check.";
+  const settles = (card, tool) => tool !== "ask" && !!card.ev[tool];
+
+  const POINTS = { state: [3, -5], hedge: [2, -1], cut: [0, 1] }; // [if the claim is right, if it's wrong]
+  const points = (card, place = card.place) => POINTS[place][card.kind === "true" ? 0 : 1] * (card.big ? 2 : 1);
+  const best = (cards) => cards.reduce((s, c) => s + points(c, c.kind === "true" ? "state" : "cut"), 0);
+
+  const LETTERS = [[90, "A"], [80, "A−"], [70, "B+"], [60, "B"], [50, "C+"], [40, "C"], [25, "D"], [-Infinity, "F"]];
+  const letter = (pct) => LETTERS.find(([min]) => pct >= min)[1];
+  const grade = (n, cards, promptId, note) => {
+    const night = C.NIGHTS[n], pts = cards.reduce((s, c) => s + points(c), 0), max = best(cards);
+    const penalties = [];
+    if (night.disclose && !note) penalties.push(["No AI note, and the syllabus asked for one", 15]);
+    if (night.prompts.find((p) => p.id === promptId).privacy) penalties.push(["Classmates’ names were shared with an AI tool", 20]);
+    const pct = Math.max(0, Math.min(100, Math.round((pts / max) * 100) - penalties.reduce((s, p) => s + p[1], 0)));
+    return { pts, max, penalties, pct, letter: letter(pct) };
+  };
+
+  // How well the player's confidence matched the facts, over all finished nights.
+  const report = (history) => {
+    const cards = history.flatMap((h) => h.cards);
+    const of = (place) => { const l = cards.filter((c) => c.place === place); return { n: l.length, right: l.filter((c) => c.kind === "true").length }; };
+    const wrong = cards.filter((c) => c.kind !== "true");
+    const pct = history.length ? Math.round(history.reduce((s, h) => s + h.result.pct, 0) / history.length) : 0;
+    return { pct, letter: letter(pct), state: of("state"), hedge: of("hedge"), cut: of("cut"),
+      wrong: wrong.length, caught: wrong.filter((c) => c.place === "cut").length,
+      blind: cards.filter((c) => c.place === "state" && !c.checks.some((k) => k.settled)).length,
+      asked: cards.reduce((s, c) => s + c.asked, 0) };
+  };
+
+  const offers = (code, n, owned) => shuffle(C.BOOSTS.filter((b) => !owned.includes(b.id)), rng(`${code}|${n}|boost`)).slice(0, 3);
+
+  const Core = { rng, cleanCode, newCode, deal, cost, noteCost, minutes, askPolly, evidence, settles, points, best, letter, grade, report, offers };
+  if (typeof module !== "undefined") module.exports = Core; else root.Core = Core;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+// The dorm room, drawn as SVG. `t` runs from 0 (evening) to 1 (sunrise).
+(function (root) {
+  const mix = (a, b, t) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
+  const at = (stops, t) => { const x = Math.min(0.999, Math.max(0, t)) * (stops.length - 1), i = Math.floor(x); return mix(stops[i], stops[i + 1], x - i); };
+  const stars = [[96, 60], [140, 96], [182, 52], [236, 84], [268, 46], [300, 104], [118, 132], [212, 126], [330, 66]];
+
+  const parrot = `<g class="parrot">
+    <path d="M585 420 C580 470 590 520 604 560 L622 558 C618 510 622 470 628 430Z" fill="#a3182b"/>
+    <path d="M604 425 C604 470 612 510 626 545 L638 540 C632 505 634 470 640 430Z" fill="#1d62b5"/>
+    <path d="M560 300 C545 370 565 440 612 446 C668 448 684 380 668 300Z" fill="#dd2c3f"/>
+    <path d="M628 306 C690 330 694 400 640 452 C622 420 612 350 628 306Z" fill="#f4b921"/>
+    <path d="M640 350 C688 360 690 410 641 456 C626 430 624 385 640 350Z" fill="#1d62b5"/>
+    <path d="M566 320 C556 370 568 420 598 440 C584 400 580 360 584 318Z" fill="#f0565f"/>
+    <circle cx="612" cy="262" r="62" fill="#dd2c3f"/>
+    <path d="M556 238 C562 208 592 198 618 201 C590 210 572 226 568 256Z" fill="#f0565f"/>
+    <path d="M560 262 C560 232 592 226 606 244 C616 262 604 292 582 294 C568 292 560 280 560 262Z" fill="#fff3e4"/>
+    <g class="eye"><circle cx="589" cy="255" r="12" fill="#fff"/><circle cx="586" cy="255" r="7" fill="#14211f"/><circle cx="584" cy="252" r="2.4" fill="#fff"/></g>
+    <path class="jaw" d="M566 288 C562 304 568 314 582 312 C588 304 586 294 582 288Z" fill="#33292b"/>
+    <path d="M572 254 C542 252 526 272 534 304 C544 292 562 292 580 292 C588 280 584 260 572 254Z" fill="#f2e3c6"/>
+    <path d="M534 304 C530 286 536 272 548 264 C544 278 546 288 556 292 C546 293 538 297 534 304Z" fill="#33292b"/>
+    <path d="M548 206 L622 172 L694 200 L620 232Z" fill="#18302f"/><path d="M584 214 L584 232 C604 246 640 244 658 226 L658 210 L620 232Z" fill="#0d2221"/>
+    <path d="M622 201 C650 204 676 208 682 216 L682 246" fill="none" stroke="#f4b921" stroke-width="4"/><path d="M676 244 h12 l3 20 h-18Z" fill="#f4b921"/>
+    <path d="M590 444 v16 m10 -15 v16 m22 -16 v16 m10 -17 v16" stroke="#6d5a55" stroke-width="6" stroke-linecap="round"/>
+  </g>`;
+
+  const draw = (t, opts = {}) => {
+    const sky = at(["#17324f", "#0e1f3a", "#122a49", "#d9705a", "#ffc58a"], t), low = at(["#48577f", "#1d3557", "#28476b", "#f5a56f", "#ffe3b0"], t);
+    const night = Math.max(0, 1 - Math.max(0, t - 0.55) * 4), my = 70 + Math.abs(t - 0.4) * 90, sun = t > 0.72;
+    const hand = (len, deg, w) => `<line x1="263" y1="196" x2="${263 + len * Math.sin(deg * Math.PI / 180)}" y2="${196 - len * Math.cos(deg * Math.PI / 180)}" stroke="#18302f" stroke-width="${w}" stroke-linecap="round"/>`;
+    const hour = 21 + t * 11;
+    return `<svg class="scene" viewBox="${opts.box || "0 0 800 600"}" preserveAspectRatio="${opts.fit || "xMidYMid slice"}" role="img" aria-label="A dorm desk at night. Polly, a scarlet parrot in a graduation cap, sits on a stack of books by the window.">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="${low}"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${at(["#0f4a49", "#0c3f41", "#0d4445", "#2a6a62"], t)}"/><stop offset="1" stop-color="${at(["#19625c", "#155650", "#186058", "#3f8375"], t)}"/></linearGradient>
+    <clipPath id="pane"><rect x="66" y="26" width="298" height="294" rx="6"/></clipPath></defs>
+    <rect x="-900" y="-400" width="2600" height="1400" fill="url(#wall)"/>
+    <rect x="50" y="10" width="330" height="326" rx="12" fill="#e9d7b8"/><rect x="66" y="26" width="298" height="294" rx="6" fill="url(#sky)"/>
+    <g clip-path="url(#pane)">
+      ${stars.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.6 : 2.4}" fill="#fff" opacity="${night}"/>`).join("")}
+      ${sun ? `<circle cx="140" cy="${330 - (t - 0.72) * 380}" r="34" fill="#fff0c2"/>` : `<g opacity="${night}"><circle cx="150" cy="${my}" r="24" fill="#fbf0d2"/><circle cx="160" cy="${my - 6}" r="21" fill="${sky}"/></g>`}
+      <path d="M50 270 C110 232 170 262 220 246 C290 226 330 256 380 240 V340 H50Z" fill="${at(["#24485a", "#16324a", "#1c3c52", "#9a5f5c", "#c98a6c"], t)}"/>
+      <path d="M236 320 V170 L263 118 L290 170 V320Z" fill="${at(["#7d3f3b", "#5a2f35", "#66343a", "#a34d3e", "#c2624a"], t)}"/><path d="M263 118 L290 170 V320 H266Z" fill="#000" opacity=".16"/>
+      <circle cx="263" cy="196" r="20" fill="#fbf0d2"/>${hand(10, (hour % 12) * 30, 4)}${hand(15, (hour % 1) * 360, 2.6)}
+      <path d="M60 320 V262 H150 V320Z M300 320 V274 H380 V320Z" fill="${at(["#4b3140", "#2c2236", "#37293d", "#7c4340", "#a35844"], t)}"/>
+      ${[[74, 276], [98, 276], [122, 276], [74, 298], [122, 298], [314, 288], [340, 288]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="13" height="12" fill="#ffd98c" opacity="${(i / 7 > t ? 1 : 0.18)}"/>`).join("")}
+    </g>
+    <path d="M215 26 V320 M66 172 H364" stroke="#e9d7b8" stroke-width="9"/><path d="M364 26 V320" stroke="#000" stroke-width="6" opacity=".12"/><rect x="38" y="328" width="354" height="18" rx="5" fill="#f3e6cc"/>
+    <g transform="rotate(-4 460 90)"><rect x="428" y="44" width="78" height="96" fill="#f3e6cc"/><rect x="436" y="52" width="62" height="58" fill="#dd2c3f"/><path d="M448 104 L467 66 L486 104Z" fill="#f4b921"/></g>
+    <path d="M470 500 L560 250 H760 L900 500Z" fill="#ffe2a1" opacity="${0.1 + night * 0.12}"/>
+    <rect x="-900" y="500" width="2600" height="600" fill="#8f4f33"/><rect x="-900" y="500" width="2600" height="12" fill="#b96d47"/><path d="M-900 560 H1700" stroke="#7c422a" stroke-width="3"/>
+    <ellipse cx="620" cy="516" rx="130" ry="9" fill="#5d2f1e" opacity=".5"/>
+    <g><rect x="516" y="484" width="196" height="28" rx="4" fill="#1d62b5"/><rect x="528" y="488" width="180" height="20" fill="#f3e6cc"/><rect x="516" y="484" width="40" height="28" rx="4" fill="#174f94"/>
+    <rect x="530" y="458" width="170" height="27" rx="4" fill="#f4b921"/><rect x="560" y="463" width="136" height="17" fill="#fff6e2"/><rect x="530" y="458" width="38" height="27" rx="4" fill="#d79a10"/></g>
+    ${parrot}
+    <path d="M740 500 V330" stroke="#18302f" stroke-width="9"/><path d="M700 336 L722 262 H764 L790 336Z" fill="#f4b921"/><path d="M745 262 H764 L790 336 H752Z" fill="#d79a10"/><rect x="706" y="494" width="70" height="10" rx="5" fill="#18302f"/>
+    <g><path d="M150 508 L176 372 H384 L396 508Z" fill="#23302f"/><path d="M163 498 L186 382 H375 L385 498Z" fill="#d8f0e6"/><path d="M198 404 H330 M195 424 H350 M192 444 H310 M189 464 H340" stroke="#7fb5a4" stroke-width="7" stroke-linecap="round"/><path d="M120 506 H420 L440 524 H100Z" fill="#3a4a48"/></g>
+    <g><path d="M52 440 H104 V496 C104 508 52 508 52 496Z" fill="#dd2c3f"/><path d="M90 440 H104 V496 C104 502 98 504 90 505Z" fill="#a3182b"/><path d="M52 452 C28 450 28 488 53 486" fill="none" stroke="#dd2c3f" stroke-width="8"/><ellipse cx="78" cy="440" rx="26" ry="6" fill="#4a261a"/><path class="steam" d="M70 426 C62 412 80 404 72 388 M86 424 C80 410 96 402 88 386" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/></g>
+    </svg>`;
+  };
+  root.Scene = { draw };
+})(window);
+</script>
+<script>
+// The screens. State is saved in the browser after every move.
+(function () {
+  const C = window.Content, Core = window.Core, Scene = window.Scene;
+  const $ = (s) => document.querySelector(s), app = $("#app");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const KEY = "polly-wants-an-a:1";
+  const PLACES = { state: ["State it", "You’d put your name on it"], hedge: ["Hedge it", "“This may be…”"], cut: ["Cut it", "Leave it out"] };
+  const signed = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
+
+  let S = null, sound = true, timer = 0;
+  const store = (v) => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) { /* play without saving */ } };
+  const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.v === 1 ? s : null; } catch (e) { return null; } };
+  const save = () => store(S);
+
+  let audio;
+  const beep = (notes, type = "triangle") => {
+    if (!sound) return;
+    try {
+      audio = audio || new AudioContext();
+      notes.forEach(([f, at, len]) => {
+        const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at;
+        o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0.07, t); g.gain.exponentialRampToValueAtTime(0.001, t + len);
+        o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len);
+      });
+    } catch (e) { /* no sound */ }
+  };
+  const SFX = { squawk: () => beep([[900, 0, 0.07], [1300, 0.07, 0.09]], "square"), check: () => beep([[520, 0, 0.08], [660, 0.08, 0.12]]), place: () => beep([[300, 0, 0.09]]), good: () => beep([[523, 0, 0.12], [659, 0.1, 0.12], [784, 0.2, 0.25]]), bad: () => beep([[240, 0, 0.18], [180, 0.16, 0.3]]) };
+  const say = (t) => { $("#live").textContent = ""; setTimeout(() => { $("#live").textContent = t; }, 40); };
+
+  const clock = (n, left) => { const total = Core.minutes(n, S.boosts), t = Math.max(0, Math.min(1, 1 - left / total)); return t; };
+  const night = () => C.NIGHTS[S.n];
+  const start = (code) => { S = { v: 1, code: code || Core.newCode(), n: 0, view: "brief", boosts: [], history: [], cur: null }; save(); render(true); };
+
+  const show = (html, top) => { app.innerHTML = html; if (top) { scrollTo(0, 0); const h = $("h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } };
+  const btn = (act, label, cls = "", more = "") => `<button type="button" class="${cls}" data-act="${act}" ${more}>${label}</button>`;
+  // Tall panels show the parrot and the clock tower; short strips show the whole desk.
+  const wide = matchMedia("(min-width:900px)");
+  const scene = (t) => Scene.draw(t, wide.matches ? { box: "0 -170 800 780", fit: "xMaxYMid slice" } : { box: "60 0 740 560", fit: "xMaxYMid slice" });
+  const weekBar = () => `<ol class="week">${C.NIGHTS.map((x, i) => { const h = S.history[i]; return `<li class="${h ? "done" : i === S.n ? "now" : ""}"><span>${x.day.slice(0, 3)}</span><b>${h ? h.result.letter : i === S.n ? "Now" : "·"}</b></li>`; }).join("")}</ol>`;
+  const poster = (t, body, cls = "") => `<div class="poster ${cls}"><div class="art">${scene(t)}</div><section class="sheet">${body}</section></div>`;
+
+  const V = {
+    title() {
+      const old = load();
+      show(`<div class="hero"><div class="art">${Scene.draw(0.12, { box: wide.matches ? "-200 0 1000 560" : "60 0 740 560", fit: wide.matches ? "xMaxYMax slice" : "xMaxYMax slice" })}</div><div class="intro">
+        <h1>Polly Wants an A</h1>
+        <p class="lead">It’s finals week, and your AI study partner is a parrot. Polly writes fast, sounds sure of everything, and is often wrong. You have five nights to work out which parts to believe.</p>
+        <div class="row">${old ? btn("resume", `Continue ${C.NIGHTS[old.n].day}`, "go") + btn("new", "New game", "ghost") : btn("new", "Start Monday night", "go")}</div>
+        <details><summary>Playing with a class?</summary><p>Everyone who enters the same code gets the same claims for the same choices, so you can compare decisions afterward.</p>
+        <form id="codeform" class="row"><label for="code">Class code</label><input id="code" maxlength="12" autocomplete="off" placeholder="e.g. BIO101"><button class="ghost dark">Start with this code</button></form></details>
+      </div></div>`);
+    },
+    brief() {
+      const x = night(), m = Core.minutes(S.n, S.boosts);
+      show(poster(0.02, `${weekBar()}<h1>${x.day}: ${x.title}</h1><p class="sub">${x.course}. ${x.brief}</p>
+        ${x.about ? `<p>${x.about}</p>` : ""}
+        <p class="rule"><b>Syllabus</b> ${x.rule}</p>
+        ${S.n === 0 ? `<ul class="how"><li>You have <b>${m} minutes</b> of energy tonight. Checking a claim uses some up, and you can’t check them all.</li><li>For each claim, <b>state it</b>, <b>hedge it</b> or <b>cut it</b>. Stating pays the most when the claim is right and costs the most when it’s wrong.</li><li>Claims marked <b>double</b> count twice.</li></ul>` : `<p>You have <b>${m} minutes</b> of energy tonight.</p>`}
+        <h2>What do you ask Polly to do?</h2><div class="opts">${x.prompts.map((p) => btn("prompt", `<b>${p.name}</b><span>${p.text}</span><em>${p.cost ? `${p.cost} min` : "Free"}</em>`, "opt", `data-id="${p.id}"`)).join("")}</div>`), true);
+    },
+    desk() {
+      const x = night(), q = S.cur, c = q.cards[q.sel], left = q.left, placed = q.cards.filter((k) => k.place).length, boosts = S.boosts;
+      const p = clock(S.n, left);
+      const last = c.checks[c.checks.length - 1];
+      const tools = x.tools.map((id) => {
+        const done = id !== "ask" && c.checks.some((k) => k.tool === id), read = id === "reading" && q.read, m = Core.cost(id, boosts, q.used);
+        return btn("check", `<span>${C.TOOLS[id].name}</span><em>${read ? "Read" : done ? "Done" : m ? `${m} min` : "Free"}</em>`, "tool", `data-id="${id}" ${done || read || m > left ? "disabled" : ""}`);
+      }).join("");
+      show(`<div class="game">
+        <header class="hud"><b>${x.day}</b><div class="energy" role="img" aria-label="${left} minutes left"><i style="width:${(1 - p) * 100}%"></i></div><span class="mins"><b>${left}</b> min left</span>${btn("sound", sound ? "Sound on" : "Sound off", "quiet")}${btn("quit", "Exit", "quiet")}</header>
+        <div class="stage"><div class="art">${scene(p * 0.95)}</div>
+          <div class="bubble"><p>${last && last.tool === "ask" ? esc(last.text) : c.opener}</p></div></div>
+        <div class="desk">
+          <nav class="tabs" aria-label="Claims">${q.cards.map((k, i) => `<button type="button" data-act="sel" data-i="${i}" class="${k.place || ""} ${i === q.sel ? "on" : ""}" aria-current="${i === q.sel}" aria-label="Claim ${i + 1}${k.big ? ", double" : ""}${k.place ? `, ${PLACES[k.place][0]}` : ""}">${i + 1}${k.big ? "<sup>×2</sup>" : ""}</button>`).join("")}</nav>
+          <article class="claim">
+            <div class="tags">${c.big ? `<span class="tag">Double points</span>` : ""}${c.flagged ? `<span class="tag shaky">Polly marked this as shaky</span>` : ""}</div>
+            ${c.ref ? `<p class="ref">${c.ref}</p>` : ""}<h1>${c.text}</h1>
+            ${c.checks.length ? `<ul class="found">${c.checks.map((k) => `<li class="${k.settled ? "" : "weak"}"><b>${k.tool === "ask" ? "Polly" : C.TOOLS[k.tool].name}</b> ${esc(k.text)}</li>`).join("")}</ul>` : ""}
+          </article>
+          <div class="places">${Object.keys(PLACES).map((k) => btn("place", `<b>${PLACES[k][0]}</b><small>${PLACES[k][1]}</small><span class="odds"><i>Right <b>${signed(Core.points({ kind: "true", big: c.big }, k))}</b></i><i>Wrong <b>${signed(Core.points({ kind: "wrong", big: c.big }, k))}</b></i></span>`, `place ${k}`, `data-id="${k}" aria-pressed="${c.place === k}"`)).join("")}</div>
+          <h2>Check it first?</h2><div class="tools">${tools}</div>
+          ${x.data ? `<div class="data"><h2>Quiz scores</h2><table>${x.data.rows.map(([n, v]) => `<tr><th scope="row">${n}</th>${v.map((s) => `<td>${s}</td>`).join("")}</tr>`).join("")}</table><p>${x.data.note}</p></div>` : ""}
+          ${x.about ? `<p class="about">${x.about}</p>` : ""}
+          ${q.read ? `<div class="read"><h2>${x.reading.title}</h2>${x.reading.paras.map((t, i) => `<p><b>${i + 1}</b> ${t}</p>`).join("")}<small>${x.reading.note}</small></div>` : ""}
+          <footer class="handin"><div class="rule"><b>Syllabus</b> ${x.rule}</div>
+            ${x.disclose ? `<label class="note"><input type="checkbox" id="note" data-act="note" ${q.note ? "checked" : ""} ${!q.note && Core.noteCost(boosts) > left ? "disabled" : ""}> Add a note on how I used AI <em>${Core.noteCost(boosts) ? `${Core.noteCost(boosts)} min` : "Free"}</em></label>` : ""}
+            ${btn("submit", placed < q.cards.length ? `${q.cards.length - placed} still to decide` : "Hand it in", "go", placed < q.cards.length ? "disabled" : "")}</footer>
+        </div></div>`);
+    },
+    graded() {
+      const x = night(), h = S.history[S.n], r = h.result, wrong = h.cards.filter((c) => c.kind !== "true");
+      const slip = h.cards.filter((c) => c.kind !== "true" && c.place === "state").length, caught = wrong.filter((c) => c.place === "cut").length;
+      const line = slip ? `${slip} wrong claim${slip > 1 ? "s" : ""} went in with your name on ${slip > 1 ? "them" : "it"}.` : caught === wrong.length ? "You cut every wrong claim Polly gave you." : "Nothing false was stated as fact.";
+      show(poster(1, `${weekBar()}<div class="mark"><div class="stamp">${r.letter}</div><div><h1>${x.day} graded: ${r.pct}%</h1><p class="sub">${line} ${r.pts} of ${r.max} possible points.</p></div></div>
+        ${r.penalties.map((k) => `<p class="pen"><b>−${k[1]}%</b> ${k[0]}</p>`).join("")}
+        <ol class="results">${h.cards.map((c) => { const ok = c.kind === "true", pts = Core.points(c); return `<li class="${pts > 0 ? "up" : pts < 0 ? "down" : ""}"><div><b>${ok ? "Right" : c.kind === "fake" ? "Made up" : "Wrong"}</b><span>${PLACES[c.place][0].replace(" it", "")}</span><strong>${signed(pts)}</strong></div><p>${c.ref ? `${c.ref}: ` : ""}${c.text}</p><small>${c.why}</small></li>`; }).join("")}</ol>
+        <div class="lesson"><h2>What tonight showed</h2><p>${x.lesson}</p>${x.sourceUrl ? `<p>${x.sourceText} <a href="${x.sourceUrl}" target="_blank" rel="noopener">Read the study</a></p>` : ""}</div>
+        ${btn("next", S.n === 4 ? "See your final grade" : S.n === 0 ? "Go to bed" : "Get ready for tomorrow", "go")}`, "tall"), true);
+    },
+    machine() {
+      const k = S.words.length, step = C.MACHINE[k];
+      const text = S.words.map((w, i) => `${C.MACHINE[i].so}<mark>${w}</mark>`).join("");
+      show(poster(0.35, step ? `<h1>You dream you’re Polly</h1><p class="sub">Someone asks for a study about college students. You haven’t read any. You only know which words tend to come next. Pick one.</p>
+        <p class="cite">${text}${step.so}<span class="caret"></span></p>
+        <div class="likely">${step.options.map(([w, p]) => btn("word", `<span>${w}</span><i style="width:${p * 1.6}%"></i><em>${p}%</em>`, "word", `data-w="${esc(w)}"`)).join("")}</div><small>Percentages are made up to show the idea.</small>`
+        : `<h1>You just made up a study</h1><p class="cite">${text}</p><p>It has an author, a year, a title and a journal. ${S.words.some((w) => C.MACHINE.some((m) => m.options[3][0] === w)) ? "Even with your odd choices, it has the right shape. " : "It looks real. "}Nobody did the research. You didn’t lie, either. You kept choosing a likely next word, and likely isn’t the same as true.</p><p>Tomorrow’s assignment is full of citations.</p>${btn("wake", "Wake up", "go")}`), true);
+    },
+    boost() {
+      const o = Core.offers(S.code, S.n, S.boosts);
+      show(poster(0.03, `${weekBar()}<h1>Pick one thing to help this week</h1><p class="sub">You keep it until Friday.</p><div class="opts">${o.map((b) => btn("boost", `<b>${b.name}</b><span>${b.text}</span>`, "opt", `data-id="${b.id}"`)).join("")}</div>`), true);
+    },
+    end() {
+      const r = Core.report(S.history), rate = (o) => (o.n ? Math.round((o.right / o.n) * 100) : null);
+      const bar = (name, o, word = "right") => `<div class="cal"><b>${name}</b>${o.n ? `<span class="track"><i style="width:${rate(o)}%"></i></span><em>${o.right} of ${o.n} were ${word}</em>` : `<em>None</em>`}</div>`;
+      const s = rate(r.state);
+      const tip = r.state.n && s < 80 ? "You stated more than you could back up. Next time, hedge or check anything you wouldn’t bet on." : r.cut.right > r.cut.n / 2 && r.cut.n > 3 ? "You cut a lot of claims that were right. Doubting everything has a cost too." : r.state.n < 8 ? "You played it safe. A check in the right place would let you state more." : "Your confidence matched the facts well. That is the skill to keep.";
+      show(poster(1, `${weekBar()}<div class="mark"><div class="stamp">${r.letter}</div><div><h1>Finals week: ${r.pct}%</h1><p class="sub">${tip}</p></div></div>
+        <h2>When you were sure, were you right?</h2>${bar("Stated", r.state)}${bar("Hedged", r.hedge)}${bar("Cut", { n: r.cut.n, right: r.cut.n - r.cut.right }, "wrong, as you suspected")}
+        <ul class="how"><li>You cut <b>${r.caught} of the ${r.wrong}</b> wrong claims.</li><li>You stated <b>${r.blind}</b> claim${r.blind === 1 ? "" : "s"} without a check that settled ${r.blind === 1 ? "it" : "them"}.</li><li>You asked Polly “are you sure?” <b>${r.asked}</b> time${r.asked === 1 ? "" : "s"}. Polly’s answers were random.</li></ul>
+        <div class="lesson"><h2>Talk about it</h2><ol><li>Which wrong claim fooled you, and what made it believable?</li><li>How did you decide what was worth checking?</li><li>Which of these habits would you use on your next real assignment?</li></ol></div>
+        <p>Game code: <b>${esc(S.code)}</b></p><div class="row">${btn("copy", "Copy my results", "go")}${btn("again", "Play a new week", "ghost dark")}</div><p id="copied" role="status"></p>`, "tall"), true);
+    },
+  };
+  const render = (top) => { (V[S.view] || V.title)(); if (top && S.view === "desk") scrollTo(0, 0); };
+  const go = (view) => { S.view = view; save(); render(true); };
+
+  const results = () => {
+    const r = Core.report(S.history);
+    return [`Polly Wants an A, code ${S.code}: ${r.letter} (${r.pct}%)`, `Stated: ${r.state.right} of ${r.state.n} right. Hedged: ${r.hedge.right} of ${r.hedge.n} right. Cut: ${r.cut.right} of ${r.cut.n} right.`, "",
+      ["night", "prompt", "ai_note", "grade_pct", "claim", "truth", "decision", "points", "checks", "times_asked_polly", "text"].join("\t"),
+      ...S.history.flatMap((h, i) => h.cards.map((c) => [C.NIGHTS[i].day, h.prompt, h.note ? "yes" : "no", h.result.pct, c.id + 1, c.kind, c.place, Core.points(c), c.checks.filter((k) => k.tool !== "ask").map((k) => k.tool).join("+"), c.asked, (c.ref ? `${c.ref}: ` : "") + c.text].join("\t")))].join("\n");
+  };
+
+  const A = {
+    new() { start(); },
+    resume() { S = load(); render(true); },
+    again() { S = null; store(null); V.title(); scrollTo(0, 0); },
+    quit() { save(); V.title(); scrollTo(0, 0); },
+    sound() { sound = !sound; render(); },
+    prompt(d) {
+      const p = night().prompts.find((x) => x.id === d.id);
+      S.cur = { prompt: p.id, cards: Core.deal(S.code, S.n, p.id), sel: 0, left: Core.minutes(S.n, S.boosts) - p.cost, used: 0, note: false, read: false };
+      SFX.squawk(); go("desk");
+    },
+    sel(d) { S.cur.sel = +d.i; SFX.squawk(); save(); render(); },
+    check(d) {
+      const q = S.cur, c = q.cards[q.sel], m = Core.cost(d.id, S.boosts, q.used);
+      if (m > q.left) return;
+      q.left -= m; q.used++;
+      let text;
+      if (d.id === "ask") { text = Core.askPolly(S.code, S.n, c); c.asked++; c.checks = c.checks.filter((k) => k.tool !== "ask"); SFX.squawk(); }
+      else { SFX.check(); text = d.id === "reading" ? "The article is on your desk now, below the tools. Compare each claim with it for free." : Core.evidence(c, d.id); }
+      if (d.id === "reading") { q.read = true; q.cards.forEach((k) => k.checks.push({ tool: "reading", text, settled: true })); }
+      else c.checks.push({ tool: d.id, text, settled: Core.settles(c, d.id) });
+      save(); render(); say(`${text} ${q.left} minutes left.`);
+    },
+    place(d) {
+      const q = S.cur; q.cards[q.sel].place = d.id; SFX.place(); save(); render();
+      say(PLACES[d.id][0]);
+      const next = q.cards.findIndex((c, i) => i > q.sel && !c.place), any = next >= 0 ? next : q.cards.findIndex((c) => !c.place);
+      clearTimeout(timer);
+      if (any >= 0) { const from = q.sel; timer = setTimeout(() => { if (S && S.cur === q && S.view === "desk" && q.sel === from && $(".game")) { q.sel = any; save(); render(); say(`Claim ${any + 1}. ${q.cards[any].text}`); } }, 450); }
+    },
+    note() { const q = S.cur, m = Core.noteCost(S.boosts); q.note = !q.note; q.left += q.note ? -m : m; save(); render(); },
+    submit() {
+      const q = S.cur; clearTimeout(timer);
+      if (q.cards.some((c) => !c.place)) return;
+      const result = Core.grade(S.n, q.cards, q.prompt, q.note);
+      S.history[S.n] = { prompt: q.prompt, note: q.note, left: q.left, cards: q.cards, result };
+      S.cur = null; (result.pct >= 60 ? SFX.good : SFX.bad)(); go("graded");
+    },
+    next() { if (S.n === 4) return go("end"); if (S.n === 0) { S.words = []; return go("machine"); } go("boost"); },
+    word(d) { S.words.push(d.w); SFX.place(); go("machine"); },
+    wake() { go("boost"); },
+    boost(d) { S.boosts.push(d.id); S.n++; SFX.good(); go("brief"); },
+    copy() {
+      const done = (t) => { $("#copied").textContent = t; };
+      const fallback = () => { const t = document.createElement("textarea"); t.value = results(); t.readOnly = true; t.rows = 8; t.setAttribute("aria-label", "Your results"); $("#copied").replaceChildren("Select the text below to copy it.", t); t.select(); };
+      try { navigator.clipboard.writeText(results()).then(() => done("Copied. You can paste it into a message or a spreadsheet."), fallback); } catch (e) { fallback(); }
+    },
+  };
+
+  app.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]");
+    if (!b || b.disabled) return;
+    const act = b.dataset.act, key = act + (b.dataset.id || b.dataset.i || "");
+    A[act](b.dataset);
+    // Redrawing the desk drops keyboard focus, so put it back on the same control.
+    if (S && S.view === "desk") { const again = [...app.querySelectorAll("[data-act]")].find((x) => x.dataset.act + (x.dataset.id || x.dataset.i || "") === key); if (again && !again.disabled) again.focus({ preventScroll: true }); }
+  });
+  app.addEventListener("submit", (e) => { e.preventDefault(); const code = Core.cleanCode($("#code").value); if (code) start(code); else $("#code").focus(); });
+  document.addEventListener("keydown", (e) => {
+    if (!S || S.view !== "desk" || !$(".game") || e.ctrlKey || e.metaKey || e.altKey) return;
+    const q = S.cur, k = e.key.toLowerCase(), place = { s: "state", h: "hedge", c: "cut" }[k];
+    if (place) A.place({ id: place });
+    else if (/^[1-7]$/.test(k)) A.sel({ i: k - 1 });
+    else if (k === "arrowright" || k === "arrowleft") A.sel({ i: (q.sel + (k === "arrowright" ? 1 : 6)) % 7 });
+  });
+  wide.addEventListener("change", () => { if (S && $(".game, .poster")) render(); else V.title(); });
+  V.title();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A team exercise on AI dilemmas for school leaders.">
+  <title>Principal&#x27;s Desk | David Awoyemi</title>
+<link rel="canonical" href="https://www.davidawoyemi.net/play/principals-desk">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23184d47' d='M2 12 5 4h6l3 8z'/%3E%3C/svg%3E">
+  <style>
+:root {
+  --ink: #16242b; --soft: #52646d; --line: #cbd5d9; --page: #eef2f3; --card: #fff;
+  --desk: #184d47; --desk-deep: #113b36; --on-desk: #e9f3f0; --warn: #8a3b12;
+  --A: #1f62a8; --B: #a8480f; --C: #6d459c; --D: #1c7358; --other: #5b5f66;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+[data-c="A"] { --c: var(--A); } [data-c="B"] { --c: var(--B); } [data-c="C"] { --c: var(--C); } [data-c="D"] { --c: var(--D); } [data-c="other"] { --c: var(--other); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem clamp(1rem, 4vw, 2.5rem); background: var(--desk-deep); color: var(--on-desk); font-size: .92rem; }
+.brand { all: unset; cursor: pointer; font: 600 1.1rem var(--serif); padding: .5rem 0; }
+main { max-width: 60rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem) 5rem; outline: 0; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; text-wrap: balance; margin: 0 0 .75rem; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); } h2 { font-size: 1.4rem; margin-top: 2.25rem; } h3 { font-size: 1.08rem; }
+p { margin: 0 0 1rem; max-width: 66ch; } .soft { color: var(--soft); } .small { font-size: .9rem; }
+.lead { font-size: 1.15rem; }
+.story { font: 1.15rem/1.65 var(--serif); }
+a { color: var(--A); }
+:focus-visible { outline: 3px solid #f0a92e; outline-offset: 2px; }
+
+.btn { font: inherit; font-weight: 600; min-height: 46px; padding: .55rem 1.15rem; border-radius: 6px; border: 1.5px solid var(--desk); background: var(--card); color: var(--desk); cursor: pointer; }
+.btn:hover { background: #e3eeeb; } .btn.main { background: var(--desk); color: #fff; } .btn.main:hover { background: var(--desk-deep); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn.plain { border-color: transparent; background: none; text-decoration: underline; padding-inline: .4rem; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.5rem 0 0; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: clamp(1rem, 3vw, 1.5rem); margin: 1.25rem 0; }
+.note { border-left: 4px solid var(--desk); padding: .3rem 0 .3rem 1rem; }
+.err { color: var(--warn); font-weight: 600; } .err:empty { display: none; }
+
+/* The desk: where name cards stand. */
+.desk { background: var(--desk); color: var(--on-desk); border-radius: 10px; padding: clamp(1rem, 3vw, 1.75rem); margin: 1.25rem 0; }
+.desk h3, .desk p { color: inherit; }
+.seats { display: flex; flex-wrap: wrap; gap: .7rem; list-style: none; padding: 0; margin: 0; }
+.seat { background: #fff; color: var(--ink); padding: .5rem .85rem .45rem; border-radius: 3px; border-bottom: 5px solid var(--c, #9db1ac); box-shadow: 0 5px 0 -1px rgb(0 0 0 / .22); font-weight: 600; font-size: .95rem; }
+.seat small { display: block; font-weight: 400; color: var(--soft); }
+.seat.empty { background: none; color: var(--on-desk); border: 1.5px dashed #8fb3ab; box-shadow: none; font-weight: 400; }
+.start { display: grid; gap: 1.5rem; } @media (min-width: 50rem) { .start { grid-template-columns: 1.15fr 1fr; align-items: center; } }
+ol.steps { padding-left: 1.3rem; margin: 0; } ol.steps li { margin-bottom: .6rem; } ol.steps li:last-child { margin: 0; }
+
+fieldset { border: 0; padding: 0; margin: 2rem 0 0; min-width: 0; }
+legend, .label { font: 600 1.15rem var(--serif); padding: 0; margin-bottom: .6rem; display: block; }
+.pick { display: flex; gap: .8rem; align-items: flex-start; background: var(--card); border: 1.5px solid var(--line); border-radius: 8px; padding: .8rem 1rem; margin-bottom: .55rem; cursor: pointer; }
+.pick:hover { border-color: var(--c, var(--desk)); }
+.pick:has(input:checked) { border-color: var(--c, var(--desk)); box-shadow: inset 5px 0 0 var(--c, var(--desk)); }
+.pick:has(input:focus-visible) { outline: 3px solid #f0a92e; outline-offset: 2px; }
+.pick input { width: 1.15rem; height: 1.15rem; margin: .22rem 0 0; accent-color: var(--c, var(--desk)); flex: none; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; } .chips .pick { margin: 0; padding: .55rem .85rem; }
+.ends { display: flex; justify-content: space-between; max-width: 24rem; font-size: .9rem; color: var(--soft); margin: .4rem 0 0; }
+textarea, select, input[type=text] { font: inherit; color: inherit; width: 100%; padding: .65rem .8rem; border: 1.5px solid #8fa0a8; border-radius: 6px; background: #fff; }
+textarea { min-height: 5.5rem; resize: vertical; } select { width: auto; max-width: 100%; min-height: 46px; }
+.code { font: .85rem/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; max-height: 9rem; overflow: auto; background: var(--page); padding: .8rem; border-radius: 6px; user-select: all; }
+
+.meter { display: grid; grid-template-columns: 8.5rem 1fr 3.4rem; gap: .5rem .8rem; align-items: center; margin: 1rem 0; }
+.track { height: 16px; background: #dfe6e8; border-radius: 3px; overflow: hidden; } .track i { display: block; height: 100%; background: var(--desk); }
+.track.guess i { background: repeating-linear-gradient(135deg, #6f8f89 0 5px, #a9c0bb 5px 10px); }
+.meter b { text-align: right; font-variant-numeric: tabular-nums; }
+.spread { display: grid; gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.spread > li { background: rgb(255 255 255 / .08); border-radius: 8px; padding: .9rem 1rem 1.1rem; }
+.spread p { margin-bottom: .7rem; }
+.tag { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 4px; background: var(--c); color: #fff; font-weight: 700; margin-right: .5rem; font-size: .95rem; flex: none; }
+.trade { font-size: .92rem; opacity: .92; }
+.ask li { font: 1.12rem/1.5 var(--serif); margin-bottom: .7rem; max-width: 62ch; }
+blockquote { margin: 0 0 .9rem; padding-left: .9rem; border-left: 4px solid var(--c); max-width: 64ch; } blockquote footer { font-size: .9rem; color: var(--soft); }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } th, td { text-align: left; padding: .6rem .8rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; } thead th { font-size: .9rem; color: var(--soft); }
+.sample { background: #fff3d6; border: 1px solid #e0c274; padding: .5rem .9rem; border-radius: 6px; font-size: .95rem; margin-bottom: 1.5rem; max-width: none; }
+@media (max-width: 34rem) { .meter { grid-template-columns: 1fr 3.4rem; } .meter span { grid-column: 1 / -1; margin-bottom: -.4rem; } .row .btn { flex: 1 1 100%; } }
+@media print { .bar, .row, .noprint { display: none !important; } body { background: #fff; font-size: 11pt; } main { padding: 0; } .panel { break-inside: avoid; } }
+summary { cursor: pointer; font-weight: 600; } details[open] summary { margin-bottom: .8rem; } details.panel { padding-block: .8rem; }
+</style>
+</head>
+<body>
+<nav class="site-back" aria-label="David Awoyemi's website"><a href="../research#principals-desk">Back to David Awoyemi's website</a></nav>
+<style>
+.site-back { background: #061631; font: 700 15px/1.3 system-ui, sans-serif; }
+.site-back a { display: inline-block; padding: 12px 18px; color: #fff; }
+.site-back a:focus-visible { outline: 3px solid #ffc93c; outline-offset: -4px; }
+@media print { .site-back { display: none; } }
+</style>
+
+  <header class="bar">
+    <button class="brand" data-act="home">Principal's Desk</button>
+    <span id="where"></span>
+  </header>
+  <main id="app" tabindex="-1"><noscript>Principal's Desk needs JavaScript to run.</noscript></main>
+  <p id="say" class="sr" aria-live="polite"></p>
+  <script>
+/* The dilemmas. All people and schools are fictional.
+   To add one, copy a block, give it a new id, and keep four options. */
+(function (root) {
+  const PRIORITIES = [
+    { id: "fairness", label: "Fairness to students" },
+    { id: "privacy", label: "Student privacy and safety" },
+    { id: "learning", label: "Quality of learning" },
+    { id: "trust", label: "Trust with families" },
+    { id: "staff", label: "Support for staff" },
+    { id: "policy", label: "Following policy and law" },
+  ];
+
+  const ROLES = [
+    "Principal", "Assistant principal", "Instructional coach", "Counselor",
+    "Special education lead", "Technology lead", "Teacher leader", "Other",
+  ];
+
+  const SCENARIOS = [
+    {
+      id: "essay",
+      title: "The flagged essay",
+      topic: "Academic integrity",
+      story: [
+        "A tenth grader's essay came back from an AI detection tool marked “87% likely AI-written.” The teacher gave it a zero. It counts for 30% of the quarter grade.",
+        "The student says AI helped with the outline and nothing else. The class was never told whether that was allowed.",
+        "The family is coming in at 3:30 today. The teacher wants to know if you will back the grade.",
+      ],
+      question: "What do you do before 3:30?",
+      options: [
+        { id: "A", text: "Back the teacher. The zero stands unless the family brings proof.", protects: "The teacher's authority over grades", leaves: "The student has to disprove a tool's estimate" },
+        { id: "B", text: "Set the tool's score aside and have the essay graded as written.", protects: "The student, when evidence is weak", leaves: "The teacher may feel overruled in front of the family" },
+        { id: "C", text: "Hold the grade. Ask the student to talk through the essay and show drafts first.", protects: "A decision based on the student's own work", leaves: "The family leaves today without an answer" },
+        { id: "D", text: "Offer a supervised rewrite for full credit, with no finding of misconduct.", protects: "A quick, face-saving way forward", leaves: "A student who did nothing wrong still does the work twice" },
+      ],
+      twist: "The student's document history shows steady typing, with one large paste near the end. Then a second teacher tells you the same tool flagged three students this month, and all three are still learning English.",
+    },
+    {
+      id: "notes",
+      title: "The helpful shortcut",
+      topic: "Student data",
+      story: [
+        "A special education teacher has been pasting student support notes into a free chatbot to draft letters home. The notes include names, diagnoses and behavior records.",
+        "Families love the letters. They are clear, warm and in the family's own language. The teacher used to spend Sunday nights writing them.",
+        "A colleague saw the screen and came to you. The district has not approved the tool, and nobody else knows yet.",
+      ],
+      question: "What is your first move?",
+      options: [
+        { id: "A", text: "Report it to the district's privacy lead today, and tell the teacher you are doing so.", protects: "Students' records and the district's duty to respond", leaves: "Other staff may start hiding how they use AI" },
+        { id: "B", text: "Talk to the teacher privately, stop the practice, and keep it between you.", protects: "The teacher's trust in you", leaves: "The district cannot act on something it does not know about" },
+        { id: "C", text: "Let the letters continue as long as names and details are removed.", protects: "Better communication with families", leaves: "The tool is still unapproved, and past notes are still out there" },
+        { id: "D", text: "Pause all staff use of AI tools until the school has written rules.", protects: "One clear line for everyone", leaves: "Staff who use approved tools well lose them too" },
+      ],
+      twist: "Two more teachers admit they do the same thing. That afternoon a parent emails: “This letter doesn't sound like you. Did a computer write it, and what did it know about my child?”",
+    },
+    {
+      id: "risk",
+      title: "The risk list",
+      topic: "Predictive tools",
+      story: [
+        "The district is piloting software that predicts which ninth graders will fail a course. Your school's list has 22 names.",
+        "Your counselors expected most of them. Five names surprise everyone. When you ask why they are there, the vendor says the formula is confidential.",
+        "Teachers have heard about the list and want it before Monday, so they can help early.",
+      ],
+      question: "What happens to the list on Monday?",
+      options: [
+        { id: "A", text: "Share the full list with the students' teachers so support starts right away.", protects: "Early help", leaves: "A label may shape how teachers see a student" },
+        { id: "B", text: "Give it to counselors only, to check each name against what staff already know.", protects: "Human review before anyone acts", leaves: "Help is delayed, and counselors carry the load" },
+        { id: "C", text: "Contact the 22 families first and explain how the list was made.", protects: "Openness with families", leaves: "You would be explaining a formula you cannot see" },
+        { id: "D", text: "Do not use the list until the vendor explains what drives it.", protects: "Accountability for the tool", leaves: "Students who do need help may wait" },
+      ],
+      twist: "A student hears they are “on the failing list” from a classmate. The same day, a counselor points out a ninth grader who is failing two classes and is not on the list at all.",
+    },
+  ];
+
+  const api = { SCENARIOS, PRIORITIES, ROLES };
+  if (typeof module !== "undefined") module.exports = api;
+  else root.PDScenarios = api;
+})(typeof self !== "undefined" ? self : this);
+</script>
+  <script>
+/* Measures, answer codes and exports. No page code here, so it can be tested alone. */
+(function (root) {
+  const clean = (s, max) => String(s == null ? "" : s).slice(0, max);
+
+  // ---- Codes: plain text packed for copying. They are NOT encrypted. ----
+  function checksum(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(36);
+  }
+  function pack(kind, obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = "";
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    const body = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return kind + "." + body + "." + checksum(body);
+  }
+  function unpack(kind, code) {
+    const parts = String(code).replace(/\s+/g, "").split(".");
+    if (parts.length !== 3 || parts[0] !== kind) throw new Error("That isn't a Principal's Desk code. Copy the whole code and try again.");
+    if (checksum(parts[1]) !== parts[2]) throw new Error("Part of this code is missing. Copy the whole code and try again.");
+    const bin = atob(parts[1].replace(/-/g, "+").replace(/_/g, "/"));
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+  }
+
+  const packInvite = (s) => pack("PDJ1", { s: s.id, n: s.size, d: s.scenarioIds });
+  function unpackInvite(code, scenarios) {
+    const o = unpack("PDJ1", code);
+    const known = scenarios.map((x) => x.id);
+    if (!Array.isArray(o.d) || !o.d.length || !o.d.every((d) => known.includes(d)) || !(Number.isInteger(o.n) && o.n >= 2 && o.n <= 12))
+      throw new Error("This invitation link doesn't work with this version of Principal's Desk.");
+    return { id: clean(o.s, 40), size: o.n, scenarioIds: [...new Set(o.d)] };
+  }
+
+  const packAnswers = (sessionId, m) => pack("PDA1", { s: sessionId, m: { id: m.id, role: m.role, answers: m.answers } });
+  function unpackAnswers(code, session, lists) {
+    const o = unpack("PDA1", code);
+    if (o.s !== session.id) throw new Error("This code belongs to a different session.");
+    return checkMember(o.m, session, lists);
+  }
+  // Codes come from other people's devices, so every field is checked.
+  function checkMember(m, session, lists) {
+    const bad = () => new Error("This code is incomplete. Ask your teammate to finish and copy it again.");
+    if (!m || !m.id || !m.answers) throw bad();
+    const answers = {};
+    for (const sid of session.scenarioIds) {
+      const a = m.answers[sid];
+      const sc = lists.SCENARIOS.find((x) => x.id === sid);
+      if (!a || !isComplete(a, sc, session.size, lists.PRIORITIES)) throw bad();
+      answers[sid] = {
+        choice: a.choice, other: a.choice === "other" ? clean(a.other, 300).trim() : "",
+        confidence: a.confidence, priority: a.priority, reason: clean(a.reason, 600).trim(), guess: a.guess,
+      };
+    }
+    return { id: clean(m.id, 40), role: lists.ROLES.includes(m.role) ? m.role : "Other", answers, second: {} };
+  }
+  function validChoice(a, sc) {
+    return a.choice === "other" ? !!clean(a.other, 300).trim() : sc.options.some((o) => o.id === a.choice);
+  }
+  function isComplete(a, sc, size, priorities) {
+    return !!a && validChoice(a, sc)
+      && Number.isInteger(a.confidence) && a.confidence >= 1 && a.confidence <= 5
+      && priorities.some((p) => p.id === a.priority)
+      && Number.isInteger(a.guess) && a.guess >= 0 && a.guess <= size - 1;
+  }
+
+  // ---- Measures ----
+  // Share of teammate pairs who made the same choice. A written-in answer matches nobody.
+  function agreement(choices) {
+    const n = choices.length;
+    if (n < 2) return null;
+    let same = 0, pairs = 0;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      pairs++;
+      if (choices[i] === choices[j] && choices[i] !== "other") same++;
+    }
+    return same / pairs;
+  }
+  function measure(session, sid) {
+    const ms = session.members;
+    const first = ms.map((m) => m.answers[sid]);
+    const actual = agreement(first.map((a) => a.choice));
+    const guessed = first.length ? first.reduce((t, a) => t + a.guess / (session.size - 1), 0) / first.length : null;
+    const secondChoices = ms.map((m) => m.second[sid]).filter(Boolean).map((a) => a.choice);
+    const second = secondChoices.length === ms.length ? agreement(secondChoices) : null;
+    return {
+      n: ms.length, actual, guessed,
+      gap: actual == null ? null : guessed - actual,
+      second, shift: second == null || actual == null ? null : second - actual,
+      changed: second == null ? null : ms.filter((m) => m.second[sid].choice !== m.answers[sid].choice).length,
+    };
+  }
+
+  // Questions chosen from the pattern in the answers.
+  function prompts(session, sid, lists) {
+    const ms = session.members, out = [], m = measure(session, sid);
+    const groups = {};
+    ms.forEach((x) => { const a = x.answers[sid]; (groups[a.choice] = groups[a.choice] || []).push(a); });
+    const label = (id) => lists.PRIORITIES.find((p) => p.id === id).label.toLowerCase();
+    if (m.gap != null && m.gap >= 0.2) out.push("You expected more agreement than you had. What made you think the others saw it your way?");
+    if (m.gap != null && m.gap <= -0.2) out.push("You agreed more than you expected. What had made you think you were further apart?");
+    for (const k of Object.keys(groups).sort()) {
+      const pri = [...new Set(groups[k].map((a) => a.priority))];
+      if (k !== "other" && pri.length > 1) { out.push(`People chose ${k} for different reasons: ${pri.map(label).join(", ")}. Would you still agree if the facts changed?`); break; }
+    }
+    const sure = Object.keys(groups).filter((k) => groups[k].some((a) => a.confidence >= 4));
+    if (sure.length > 1) out.push("Some of you are very sure of different answers. What does each side know that the other may not?");
+    if (groups.other) out.push("Someone wrote their own answer. Which part of it could the whole team accept?");
+    if (m.actual === 1) out.push("Everyone chose the same option. Who in your school would object, and what would they say?");
+    if (!out.length) out.push("Which reason on this page would be hardest to explain to a family?");
+    return out.slice(0, 3);
+  }
+
+  // ---- Export ----
+  function cell(v) {
+    if (v == null) return "";
+    if (typeof v === "number") return String(v);
+    let s = String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // stop spreadsheets from running typed text as a formula
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  const round = (x) => (x == null ? null : Math.round(x * 1000) / 1000);
+  function toCSV(session, withText) {
+    const head = ["session", "sample_data", "team_size", "member", "role", "dilemma", "choice_1", "confidence", "priority", "guessed_matches", "actual_matches", "choice_2",
+      "team_guessed_agreement", "team_agreement_1", "team_gap", "team_agreement_2", "team_shift"];
+    if (withText) head.push("own_answer_1", "reason", "own_answer_2", "team_rule");
+    const rows = [head];
+    for (const sid of session.scenarioIds) {
+      const t = measure(session, sid);
+      for (const m of session.members) {
+        const a = m.answers[sid], b = m.second[sid];
+        const matches = a.choice === "other" ? 0 : session.members.filter((x) => x !== m && x.answers[sid].choice === a.choice).length;
+        const row = [session.id, session.sample ? "yes" : "no", session.size, m.id, m.role, sid, a.choice, a.confidence, a.priority, a.guess, matches, b ? b.choice : null,
+          round(t.guessed), round(t.actual), round(t.gap), round(t.second), round(t.shift)];
+        if (withText) row.push(a.other, a.reason, b ? b.other : null, session.rules[sid]);
+        rows.push(row);
+      }
+    }
+    return rows.map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
+  }
+
+  const api = { packInvite, unpackInvite, packAnswers, unpackAnswers, validChoice, isComplete, agreement, measure, prompts, toCSV };
+  if (typeof module !== "undefined") module.exports = api;
+  else root.PDCore = api;
+})(typeof self !== "undefined" ? self : this);
+</script>
+  <script>
+/* Screens. State lives in memory and in this browser's localStorage; nothing is sent anywhere. */
+(function () {
+  const { SCENARIOS, PRIORITIES, ROLES } = PDScenarios;
+  const Lists = PDScenarios, Core = PDCore, KEY = "principals-desk-session-v1";
+  const app = document.getElementById("app"), where = document.getElementById("where"), sayEl = document.getElementById("say");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const uid = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const pct = (x) => Math.round(x * 100) + "%";
+  const scen = (id) => SCENARIOS.find((s) => s.id === id);
+  const pri = (id) => PRIORITIES.find((p) => p.id === id).label;
+  const say = (t) => { sayEl.textContent = ""; setTimeout(() => { sayEl.textContent = t; }, 30); };
+
+  let session = null;          // the facilitator's session
+  let ui = { view: "home" };   // the current screen
+  let draft = null;            // one member's answers in progress: { session, member, i, local }
+
+  function save() { try { if (session && !session.sample) localStorage.setItem(KEY, JSON.stringify({ session, ui })); } catch (e) { /* storage may be off */ } }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function forget() { try { localStorage.removeItem(KEY); } catch (e) { /* storage may be off */ } }
+
+  function go(next) { ui = next; if (!draft) save(); render(); window.scrollTo(0, 0); const h = app.querySelector("h1"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+
+  // Two people can share a role, so number them.
+  function roleName(m) {
+    const same = session.members.filter((x) => x.role === m.role);
+    return same.length > 1 ? `${m.role} (${same.indexOf(m) + 1})` : m.role;
+  }
+  // Numbers follow the random id, so they don't reveal who answered first.
+  function display(m) {
+    if (session.showRoles) return roleName(m);
+    return "Member " + (session.members.map((x) => x.id).sort().indexOf(m.id) + 1);
+  }
+
+  const radio = (name, value, label, checked, c) =>
+    `<label class="pick" ${c ? `data-c="${c}"` : ""}><input type="radio" name="${name}" value="${esc(value)}" ${checked ? "checked" : ""}><span>${label}</span></label>`;
+
+  const choiceSet = (s, a, legend) => `
+    <fieldset><legend>${esc(legend)}</legend>
+      ${s.options.map((o) => radio("choice", o.id, `<b>${o.id}.</b> ${esc(o.text)}`, a.choice === o.id, o.id)).join("")}
+      ${radio("choice", "other", "<b>None of these.</b> I would do something else.", a.choice === "other", "other")}
+      <div id="ownBox" ${a.choice === "other" ? "" : "hidden"}><label class="label" for="own">What would you do?</label><textarea id="own" maxlength="300">${esc(a.other)}</textarea></div>
+    </fieldset>`;
+
+  const meter = (rows) => `<div class="meter">${rows.map(([l, v, g]) => `<span>${l}</span><div class="track ${g ? "guess" : ""}"><i style="width:${v == null ? 0 : v * 100}%"></i></div><b>${v == null ? "–" : pct(v)}</b>`).join("")}</div>`;
+  const sampleBar = () => (session && session.sample ? `<p class="sample">This is a sample team with made-up answers.</p>` : "");
+
+  const views = {
+    home() {
+      const saved = !session && load();
+      return `<div class="start"><div>
+        <h1>Find out where your team disagrees about AI, before it matters</h1>
+        <p class="lead">Principal's Desk is an exercise for a school leadership team. Everyone answers the same dilemmas in private. Then you compare.</p>
+        <div class="row"><button class="btn main" data-act="setup">Start a session</button><button class="btn" data-act="sample">See a sample team</button></div>
+        ${session || (saved && saved.session) ? `<div class="row"><button class="btn plain" data-act="resume">Continue your last session</button></div>` : ""}
+      </div><div class="desk"><ol class="steps">
+        <li><b>Decide alone.</b> Pick what you would do, and guess how many teammates will match you.</li>
+        <li><b>Compare.</b> See the real spread next to your guesses, and talk about it.</li>
+        <li><b>Agree.</b> Hear what happened next, choose again, and write one shared rule.</li></ol></div></div>
+        <p class="soft small" style="margin-top:2rem">Answers stay in your browser unless you copy or download them. The people and schools are fictional. There are no correct answers, and nothing here is legal advice.</p>`;
+    },
+
+    setup() {
+      const saved = load();
+      return `<h1>Set up your session</h1>${saved && saved.session ? `<p class="sample">This browser holds an earlier session. Creating a new one replaces it, so download anything you want to keep first.</p>` : ""}
+      <form data-form="setup">
+        <label class="label" for="size">How many people are on the team?</label>
+        <select id="size">${Array.from({ length: 11 }, (_, i) => i + 2).map((n) => `<option ${n === 4 ? "selected" : ""}>${n}</option>`).join("")}</select>
+        <fieldset><legend>Which dilemmas will you use?</legend>
+          ${SCENARIOS.map((s) => `<label class="pick"><input type="checkbox" name="d" value="${s.id}" checked><span><b>${esc(s.title)}</b><br><span class="soft">${esc(s.topic)}</span></span></label>`).join("")}</fieldset>
+        <fieldset><legend>What should the comparison show?</legend>
+          ${radio("show", "no", "<b>Member numbers.</b> People may speak more freely when their choice isn't tied to their job.", true)}
+          ${radio("show", "yes", "<b>Roles.</b> Useful when the team wants to see how different jobs view the problem.", false)}</fieldset>
+        <p class="err" role="alert"></p>
+        <div class="row"><button class="btn main">Create session</button></div></form>`;
+    },
+
+    lobby() {
+      const n = session.members.length, left = session.size - n, web = location.protocol !== "file:";
+      return `${sampleBar()}<h1>${left ? "Collect everyone's private answers" : "Everyone has answered"}</h1>
+      <div class="desk"><ul class="seats">${session.members.map((m) => `<li class="seat">${esc(roleName(m))}<small>Answered</small></li>`).join("")}${`<li class="seat empty">Waiting</li>`.repeat(left)}</ul></div>
+      ${left ? `<div class="panel"><h3>On this device</h3><p>Each person answers, then passes the device on. Nobody sees earlier answers.</p><button class="btn main" data-act="addHere">Answer on this device</button></div>
+      <div class="panel"><h3>On their own device</h3>${web
+        ? `<p>Send this link. Each person answers alone and gets a code to send back to you.</p><button class="btn" data-act="copyInvite">Copy invitation link</button> <span id="copied" class="soft"></span><div id="fallback"></div>`
+        : `<p>This needs the app to be on a website. You opened it as a file, so use one device for now.</p>`}
+        <form data-form="import" style="margin-top:1.5rem"><label class="label" for="code">Paste a teammate's code</label><textarea id="code" spellcheck="false"></textarea><p class="err" role="alert"></p><button class="btn">Add answers</button></form></div>` : ""}
+      <div class="row"><button class="btn ${left ? "" : "main"}" data-act="begin" ${n < 2 ? "disabled" : ""}>${left && n >= 2 ? `Compare with ${n} of ${session.size}` : "Compare answers"}</button></div>
+      ${n < 2 ? `<p class="soft small" style="margin-top:.6rem">You need at least two people to compare.</p>` : ""}`;
+    },
+
+    role() {
+      return `<h1>What is your role?</h1><p class="soft">Don't enter names. Your answers are private until the team compares them. Whoever runs the session can download them with your role attached.</p>
+      <form data-form="role"><fieldset style="margin-top:1rem"><legend class="sr">Role</legend>${ROLES.map((r) => radio("role", r, esc(r), draft.member.role === r)).join("")}</fieldset>
+      <p class="err" role="alert"></p><div class="row"><button class="btn main">Read the first dilemma</button></div></form>`;
+    },
+
+    answer() {
+      const sid = draft.session.scenarioIds[draft.i], s = scen(sid), a = draft.member.answers[sid] || {}, others = draft.session.size - 1;
+      return `<h1>${esc(s.title)}</h1><div class="story">${s.story.map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+      <form data-form="answer">${choiceSet(s, a, s.question)}
+        <fieldset><legend>What mattered most in that choice?</legend><div class="chips">${PRIORITIES.map((p) => radio("priority", p.id, esc(p.label), a.priority === p.id)).join("")}</div></fieldset>
+        <fieldset><legend>How sure are you?</legend><div class="chips">${[1, 2, 3, 4, 5].map((n) => radio("confidence", n, n, a.confidence === n)).join("")}</div><p class="ends"><span>1 is unsure</span><span>5 is certain</span></p></fieldset>
+        <fieldset><legend>How many of your ${others === 1 ? "one teammate" : others + " teammates"} will choose the same as you?</legend><div class="chips">${Array.from({ length: others + 1 }, (_, n) => radio("guess", n, n, a.guess === n)).join("")}</div></fieldset>
+        <div style="margin-top:2rem"><label class="label" for="reason">Why? <span class="soft small">Optional, one or two sentences</span></label><textarea id="reason" maxlength="600">${esc(a.reason)}</textarea><p class="soft small">The team will see this. Leave out real names and student details.</p></div>
+        <p class="err" role="alert"></p><div class="row"><button class="btn main">${draft.i + 1 < draft.session.scenarioIds.length ? "Save and continue" : "Finish"}</button>${draft.i ? `<button type="button" class="btn plain" data-act="prev">Back</button>` : ""}</div></form>`;
+    },
+
+    doneHere: () => `<h1>Your answers are saved</h1><p class="lead">Pass the device back. The next person won't see what you chose.</p><div class="row"><button class="btn main" data-act="lobby">Continue</button></div>`,
+
+    doneAway: () => `<h1>Send this code to whoever runs your session</h1><p>It holds your answers. Anyone with the code could unpack and read them, so send it only to that person.</p>
+      <div class="panel"><div class="code" id="mycode" tabindex="0">${esc(ui.code)}</div><div class="row"><button class="btn main" data-act="copyCode">Copy code</button><span id="copied" class="soft"></span></div></div>
+      <div class="row"><button class="btn plain" data-act="editAway">Change my answers</button></div>`,
+
+    compare() {
+      const sid = ui.sid, s = scen(sid), t = Core.measure(session, sid), ms = session.members;
+      const opts = [...s.options, { id: "other", text: "Something else" }].filter((o) => o.id !== "other" || ms.some((m) => m.answers[sid].choice === "other"));
+      const gap = Math.round(t.gap * 100);
+      return `${sampleBar()}<h1>${esc(s.title)}</h1>
+      <details class="panel"><summary>Read the dilemma again</summary><div class="story">${s.story.map((p) => `<p>${esc(p)}</p>`).join("")}</div></details>
+      <p class="lead">${Math.abs(gap) < 5 ? "Your guesses were close to the real level of agreement." : gap > 0 ? `You expected ${gap} points more agreement than you had.` : `You agreed ${-gap} points more than you expected.`}</p>
+      ${meter([["You guessed", t.guessed, true], ["You agreed", t.actual]])}
+      <p class="soft small">Agreement is the share of teammate pairs who made the same choice. ${ms.length < session.size ? `Only ${ms.length} of ${session.size} people answered, so treat this as a partial picture.` : ""}</p>
+      <div class="desk"><ul class="spread">${opts.map((o) => {
+        const here = ms.filter((m) => m.answers[sid].choice === o.id);
+        return `<li data-c="${o.id}"><p><span class="tag">${o.id === "other" ? "+" : o.id}</span>${esc(o.text)}</p>
+          ${here.length ? `<ul class="seats">${here.map((m) => `<li class="seat">${esc(display(m))}<small>${esc(pri(m.answers[sid].priority))}, ${m.answers[sid].confidence}/5 sure</small></li>`).join("")}</ul>` : `<p class="trade">Nobody chose this.</p>`}
+          ${o.protects ? `<p class="trade" style="margin:.9rem 0 0"><b>Protects:</b> ${esc(o.protects)}. <b>Leaves open:</b> ${esc(o.leaves)}.</p>` : ""}</li>`;
+      }).join("")}</ul></div>
+      ${ms.some((m) => m.answers[sid].reason || m.answers[sid].other) ? `<h2>In your own words</h2>${ms.filter((m) => m.answers[sid].reason || m.answers[sid].other).map((m) => { const a = m.answers[sid]; return `<blockquote data-c="${a.choice}">${a.other ? `<b>${esc(a.other)}</b> ` : ""}${esc(a.reason)}<footer>${esc(display(m))}</footer></blockquote>`; }).join("")}` : ""}
+      <h2>Talk about it</h2><ul class="ask">${Core.prompts(session, sid, Lists).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+      <div class="row"><button class="btn main" data-act="twist">See what happened next</button></div>`;
+    },
+
+    twist() {
+      const s = scen(ui.sid);
+      return `${sampleBar()}<h1>What happened next</h1><p class="story">${esc(s.twist)}</p>
+      <p class="note">Take five minutes. Does this change what you would do, or only how you would do it?</p>
+      <div class="row"><button class="btn main" data-act="${session.members.every((m) => m.second[ui.sid]) ? "rule" : "handoff"}">${session.sample ? "See the second choices" : "Choose again in private"}</button></div>`;
+    },
+
+    handoff() {
+      const m = session.members.find((x) => !x.second[ui.sid]);
+      return `<h1>Pass the device to: ${esc(roleName(m))}</h1><p class="lead">You'll choose once more. Answer for yourself, not for the group.</p><div class="row"><button class="btn main" data-act="revote">I'm ready</button></div>`;
+    },
+
+    revote() {
+      const s = scen(ui.sid);
+      return `<h1>${esc(s.title)}</h1><p class="story">${esc(s.twist)}</p><form data-form="revote">${choiceSet(s, {}, "Knowing this, what would you do now?")}<p class="err" role="alert"></p><div class="row"><button class="btn main">Save my choice</button></div></form>`;
+    },
+
+    rule() {
+      const sid = ui.sid, s = scen(sid), t = Core.measure(session, sid), last = sid === session.scenarioIds.at(-1), sh = Math.round(t.shift * 100);
+      const count = (id) => session.members.filter((m) => m.second[sid].choice === id).length;
+      const ids = [...s.options.map((o) => o.id), "other"].filter(count);
+      const own = session.members.filter((m) => m.second[sid].choice === "other").map((m) => m.second[sid].other);
+      return `${sampleBar()}<h1>${sh > 0 ? "You moved closer together" : sh < 0 ? "You moved further apart" : "Your level of agreement didn't change"}</h1>
+      ${meter([["Before talking", t.actual], ["After talking", t.second]])}
+      <p>${t.changed === 0 ? "Nobody changed their choice." : `${t.changed} of ${t.n} people changed their choice.`} Agreeing more isn't always better. What matters is whether you can explain the choice.</p>
+      <div class="desk"><ul class="seats">${ids.map((id) => `<li class="seat" data-c="${id}">${id === "other" ? "Something else" : "Option " + id}<small>${count(id)} ${count(id) === 1 ? "person" : "people"}</small></li>`).join("")}</ul>
+      <p class="trade" style="margin:1.2rem 0 0">${ids.filter((i) => i !== "other").map((i) => `<b>${i}:</b> ${esc(s.options.find((o) => o.id === i).text)}`).concat(own.map((o) => `<b>Something else:</b> ${esc(o)}`)).join("<br>")}</p></div>
+      <form data-form="rule"><label class="label" for="rule">Write one rule you can all stand behind</label><p class="soft">Name who acts, when, and what families are told. If you can't agree yet, write down what you still need to settle.</p>
+      <textarea id="rule" maxlength="600">${esc(session.rules[sid])}</textarea><p class="err" role="alert"></p>
+      <div class="row"><button class="btn main">${last ? "Save and see the summary" : "Save and open the next dilemma"}</button></div></form>`;
+    },
+
+    summary() {
+      return `${sampleBar()}<h1>Your team's AI working agreement</h1>
+      ${session.scenarioIds.map((id) => `<div class="panel"><h3>${esc(scen(id).title)}</h3><p class="story" style="margin:0">${esc(session.rules[id])}</p></div>`).join("")}
+      <h2>How your team's agreement moved</h2><div class="scroll"><table><thead><tr><th>Dilemma</th><th>You guessed</th><th>Before talking</th><th>After talking</th></tr></thead><tbody>
+      ${session.scenarioIds.map((id) => { const t = Core.measure(session, id); return `<tr><th scope="row">${esc(scen(id).title)}</th><td>${pct(t.guessed)}</td><td>${pct(t.actual)}</td><td>${pct(t.second)}</td></tr>`; }).join("")}</tbody></table></div>
+      <div class="noprint"><h2>Keep a copy</h2>
+      <p>The spreadsheet has one row per person and dilemma. Roles can identify people on a small team, so store it with care. Get consent and ethics approval before using it for research.</p>
+      <label class="pick" style="max-width:34rem"><input type="checkbox" id="withText"><span>Include written answers and team rules</span></label></div>
+      <div class="row"><button class="btn main" data-act="print">Print the agreement</button><button class="btn" data-act="csv">Download spreadsheet (CSV)</button></div>
+      <h2 class="noprint">Finished?</h2>
+      <div class="row" style="margin-top:0">${ui.sure ? `<button class="btn" data-act="erase">Yes, erase this session</button><button class="btn plain" data-act="keep">Keep it</button>` : `<button class="btn plain" data-act="askErase">Erase this session from this browser</button>`}</div>`;
+    },
+  };
+
+  function render() {
+    app.innerHTML = views[ui.view]();
+    const flow = draft || session;
+    const idx = draft && ui.view === "answer" ? draft.i : ["compare", "twist", "handoff", "revote", "rule"].includes(ui.view) ? session.scenarioIds.indexOf(ui.sid) : -1;
+    where.textContent = idx >= 0 ? `Dilemma ${idx + 1} of ${flow.scenarioIds ? flow.scenarioIds.length : flow.session.scenarioIds.length}` : "";
+  }
+
+  const val = (f, n) => { const e = f.querySelector(`[name="${n}"]:checked`); return e ? e.value : null; };
+  function fail(f, text, name) {
+    f.querySelector(".err").textContent = text;
+    const t = f.querySelector(name.startsWith("#") ? name : `[name="${name}"]`);
+    if (t) { t.focus({ preventScroll: true }); t.closest("fieldset, form").scrollIntoView({ block: "start" }); }
+  }
+  function readChoice(f) {
+    const choice = val(f, "choice");
+    if (!choice) { fail(f, "Pick what you would do.", "choice"); return null; }
+    const other = choice === "other" ? f.querySelector("#own").value.trim() : "";
+    if (choice === "other" && !other) { fail(f, "Write what you would do instead.", "#own"); return null; }
+    return { choice, other };
+  }
+
+  const forms = {
+    setup(f) {
+      const ids = [...f.querySelectorAll("[name=d]:checked")].map((e) => e.value);
+      if (!ids.length) return fail(f, "Choose at least one dilemma.", "d");
+      session = { id: uid(), size: +f.querySelector("#size").value, scenarioIds: ids, showRoles: val(f, "show") === "yes", members: [], rules: {} };
+      go({ view: "lobby" });
+    },
+    import(f) {
+      const err = f.querySelector(".err");
+      try {
+        const m = Core.unpackAnswers(f.querySelector("#code").value, session, Lists), at = session.members.findIndex((x) => x.id === m.id);
+        if (at >= 0) session.members[at] = m; else session.members.push(m);
+        go({ view: "lobby" }); say(at >= 0 ? "Answers updated." : "Answers added.");
+      } catch (e) { err.textContent = e.message; }
+    },
+    role(f) {
+      const r = val(f, "role"); if (!r) return fail(f, "Choose the closest role.", "role");
+      draft.member.role = r; draft.i = 0; go({ view: "answer" });
+    },
+    answer(f) {
+      const c = readChoice(f); if (!c) return;
+      const priority = val(f, "priority"), confidence = val(f, "confidence"), guess = val(f, "guess");
+      if (!priority) return fail(f, "Pick what mattered most.", "priority");
+      if (!confidence) return fail(f, "Say how sure you are.", "confidence");
+      if (guess == null) return fail(f, "Guess how many teammates will match you.", "guess");
+      draft.member.answers[draft.session.scenarioIds[draft.i]] = { ...c, priority, confidence: +confidence, guess: +guess, reason: f.querySelector("#reason").value.trim() };
+      if (++draft.i < draft.session.scenarioIds.length) return go({ view: "answer" });
+      if (draft.local) { session.members.push(draft.member); draft = null; return go({ view: "doneHere" }); }
+      draft.i--; go({ view: "doneAway", code: Core.packAnswers(draft.session.id, draft.member) });
+    },
+    revote(f) {
+      const c = readChoice(f); if (!c) return;
+      session.members.find((x) => !x.second[ui.sid]).second[ui.sid] = c;
+      go({ view: session.members.every((m) => m.second[ui.sid]) ? "rule" : "handoff", sid: ui.sid });
+    },
+    rule(f) {
+      const t = f.querySelector("#rule").value.trim();
+      if (!t) return fail(f, "Write a rule, or what you still need to settle.", "#rule");
+      session.rules[ui.sid] = t;
+      const next = session.scenarioIds[session.scenarioIds.indexOf(ui.sid) + 1];
+      go(next ? { view: "compare", sid: next } : { view: "summary" });
+    },
+  };
+
+  async function copy(text, holder) {
+    const out = document.getElementById("copied");
+    try { await navigator.clipboard.writeText(text); out.textContent = "Copied"; say("Copied"); }
+    catch (e) { if (holder) holder.innerHTML = `<div class="code" tabindex="0">${esc(text)}</div>`; out.textContent = "Copying is blocked here. Select the text and copy it."; }
+  }
+  const newDraft = (s, local) => ({ session: { id: s.id, size: s.size, scenarioIds: s.scenarioIds }, local, i: 0, member: { id: uid(), role: null, answers: {}, second: {} } });
+
+  const acts = {
+    home() { if (draft) return;  ui = { view: "home" }; render(); },
+    setup: () => go({ view: "setup" }),
+    resume() { const s = load(); if (s && s.session) { session = s.session; ui = views[s.ui.view] && s.ui.view !== "home" && s.ui.view !== "setup" ? s.ui : { view: "lobby" }; go(ui); } },
+    sample() { session = sampleSession(); go({ view: "compare", sid: session.scenarioIds[0] }); },
+    lobby: () => go({ view: "lobby" }),
+    addHere() { draft = newDraft(session, true); go({ view: "role" }); },
+    copyInvite: () => copy(location.href.split("#")[0] + "#join=" + Core.packInvite(session), document.getElementById("fallback")),
+    copyCode: () => copy(ui.code),
+    editAway() { draft.i = 0; go({ view: "answer" }); },
+    prev() { draft.i--; go({ view: "answer" }); },
+    begin: () => go({ view: "compare", sid: session.scenarioIds[0] }),
+    twist: () => go({ view: "twist", sid: ui.sid }),
+    handoff: () => go({ view: "handoff", sid: ui.sid }),
+    revote: () => go({ view: "revote", sid: ui.sid }),
+    rule: () => go({ view: "rule", sid: ui.sid }),
+    print: () => window.print(),
+    csv() {
+      const blob = new Blob(["\ufeff" + Core.toCSV(session, document.getElementById("withText").checked)], { type: "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `principals-desk-${session.id}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    },
+    askErase: () => go({ view: "summary", sure: true }), keep: () => go({ view: "summary" }),
+    erase() { if (!session.sample) forget(); session = null; ui = { view: "home" }; render(); },
+  };
+
+  function sampleSession() {
+    const m = (id, role, rows) => ({ id, role, answers: Object.fromEntries(SCENARIOS.map((s, i) => { const [choice, priority, confidence, guess, reason] = rows[i]; return [s.id, { choice, other: "", priority, confidence, guess, reason }]; })), second: Object.fromEntries(SCENARIOS.map((s, i) => [s.id, { choice: rows[i][5], other: "" }])) });
+    return { id: "sample", sample: true, size: 4, showRoles: true, scenarioIds: SCENARIOS.map((s) => s.id),
+      members: [
+        m("a1", "Principal", [["C", "trust", 4, 3, "I can't defend a number I don't understand to a family.", "C"], ["A", "policy", 5, 3, "The district has to know. Waiting makes it worse.", "A"], ["B", "fairness", 3, 2, "Counselors know these students.", "B"]]),
+        m("b2", "Assistant principal", [["A", "staff", 4, 2, "If we don't back teachers, they stop reporting.", "C"], ["B", "staff", 4, 2, "One quiet conversation fixes this today.", "A"], ["A", "learning", 4, 3, "Every week we wait costs a student credit.", "B"]]),
+        m("c3", "Counselor", [["C", "fairness", 5, 2, "Ask the student first. We skipped that step.", "C"], ["A", "privacy", 5, 2, "Those records describe children's diagnoses.", "A"], ["B", "privacy", 4, 2, "A list like this follows a student around.", "D"]]),
+        m("d4", "Teacher leader", [["B", "fairness", 3, 2, "The rules for AI were never clear, so grade the essay.", "B"], ["C", "trust", 3, 1, "Families finally get letters they can read.", "A"], ["D", "fairness", 4, 2, "If nobody can explain it, we can't act on it.", "D"]]),
+      ],
+      rules: { essay: "A detection score never decides a grade. The teacher talks with the student and reviews drafts within two school days, and an assistant principal joins if they disagree.", notes: "Student records go only into tools the district has approved. Anyone who learns of a slip tells the principal that day, and the principal tells the privacy lead.", risk: "Counselors review every name before a teacher sees it. We still need to settle what we tell families." } };
+  }
+
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b && !b.disabled) acts[b.dataset.act](); });
+  document.addEventListener("submit", (e) => { e.preventDefault(); const n = e.target.dataset.form; if (n) forms[n](e.target); });
+  document.addEventListener("change", (e) => { if (e.target.name === "choice") { const b = document.getElementById("ownBox"); b.hidden = e.target.value !== "other"; if (!b.hidden) document.getElementById("own").focus(); } });
+
+  function boot() {
+    draft = null;
+    if (location.hash.startsWith("#join=")) {
+      try { draft = newDraft(Core.unpackInvite(location.hash.slice(6), SCENARIOS), false); ui = { view: "role" }; return render(); }
+      catch (e) { ui = { view: "home" }; render(); app.insertAdjacentHTML("afterbegin", `<p class="err" role="alert">${esc(e.message)}</p>`); return; }
+    }
+    ui = { view: "home" }; render();
+  }
+  window.addEventListener("hashchange", boot);
+  boot();
+})();
+</script>
+</body>
+</html>
