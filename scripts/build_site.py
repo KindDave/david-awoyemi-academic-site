@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import html
+import hashlib
 import json
 import re
 import shutil
@@ -662,40 +663,37 @@ RESEARCH_CASE_STUDIES = [
     },
 ]
 
-# Original AI literacy tools shown on the Research page. The first one is the lead card.
+# Original AI literacy tools shown on the Research page. "art" names an illustration in
+# scripts/tool_art/, which the page includes inline so that it can use the page fonts.
+TOOL_ART_DIR = ROOT / "scripts" / "tool_art"
 AI_TOOLS = [
     {
+        "slug": "polly",
         "name": "Polly Wants an A",
         "audience": "Game for college students",
         "question": "When should you believe an AI that always sounds sure?",
-        "body": "It is finals week, and your AI study partner is a parrot who writes fast, sounds certain, and is often wrong. Over five nights, players spend limited minutes checking Polly's claims, then state, hedge, or cut each one. The ending shows how well their confidence matched the facts.",
-        "tags": ["AI Literacy", "Higher Education", "Game-Based Learning"],
-        "image": "tool-polly-title.jpg",
-        "alt": "Title screen of Polly Wants an A: a red parrot in a graduation cap sits on a stack of books beside a laptop at night",
-        "width": 1600,
-        "height": 1000,
+        "body": "It is finals week, and your AI study partner is a parrot who is often wrong. Players spend limited minutes checking Polly's claims, then state, hedge, or cut each one, and see how well their confidence matched the facts.",
     },
     {
+        "slug": "botched",
+        "name": "Botched",
+        "audience": "Red-pen challenge for teachers",
+        "question": "Can you catch what the robot got wrong?",
+        "body": "Eight lessons and feedback pieces for grades 4 to 9 hide 33 planted mistakes. Teachers mark them, rewrite them, and finish with a TPACK-based profile of what they catch and what slips past.",
+    },
+    {
+        "slug": "principals-desk",
         "name": "Principal's Desk",
         "audience": "Team exercise for school leaders",
-        "question": "Does your leadership team agree about AI as much as you think?",
-        "body": "Each leader answers the same AI dilemmas in private and guesses how many teammates will match. The team then sees the gap between expected and actual agreement, talks it through, and writes shared rules.",
-        "tags": ["School Leadership", "AI Policy", "Decision Making"],
-        "image": "tool-principals-desk.jpg",
-        "alt": "Principal's Desk results screen with sample data: the team guessed 75 percent agreement and reached 17 percent",
-        "width": 1200,
-        "height": 900,
+        "question": "Does your team agree about AI as much as you think?",
+        "body": "Each leader answers the same AI dilemmas in private and guesses how many teammates will match. The team then compares, talks it through, and writes shared rules.",
     },
     {
+        "slug": "vet-it",
         "name": "Vet It",
         "audience": "Evaluation kit for schools",
         "question": "What does an AI tool really do before it reaches students?",
         "body": "A small team picks one AI tool and one job for it, and everyone runs the same short tests alone. They compare results, starting where they disagree, and print a decision record that others can check.",
-        "tags": ["AI Evaluation", "K-12", "Fairness Testing"],
-        "image": "tool-vet-it.jpg",
-        "alt": "Vet It comparison screen with sample data: three staff members rate the same AI tool differently",
-        "width": 1200,
-        "height": 888,
     },
 ]
 
@@ -3602,6 +3600,12 @@ def clean_page_links(page: str) -> str:
     return FOLDER_INDEX_RE.sub(lambda m: f'href="{m.group(1)}{m.group(2) or ""}"', page)
 
 
+def shared_css_version() -> str:
+    """Short content hash, so browsers fetch the stylesheet again whenever it changes."""
+    text = ROOT_SHARED_CSS.read_text(encoding="utf-8")
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]
+
+
 def render_page(title: str, description: str, active: str, body: str, data: dict[str, Any], canonical: str | None = None) -> str:
     body = add_section_anchors(body)
     validate_nav_anchors(active, body)
@@ -3616,7 +3620,7 @@ def render_page(title: str, description: str, active: str, body: str, data: dict
   <link rel="canonical" href="{SITE_URL}{canonical_path}">
   <link rel="icon" type="image/png" sizes="any" href="assets/images/brand-logo.png">
   <link rel="apple-touch-icon" href="assets/images/brand-logo.png">
-  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="shared.css?v={shared_css_version()}">
 </head>
 <body>
   <canvas id="particles" aria-hidden="true"></canvas>
@@ -4280,20 +4284,19 @@ def render_case_studies(cases: list[dict[str, Any]]) -> str:
 def render_ai_tools(tools: list[dict[str, Any]]) -> str:
     return "\n".join(
         f"""
-        <article class="tool-card{' tool-card--lead' if index == 0 else ''} fade">
-          <div class="tool-media">
-            <img src="assets/images/{escape(tool['image'])}" alt="{escape(tool['alt'])}" width="{tool['width']}" height="{tool['height']}" loading="lazy" decoding="async">
+        <article class="tool-card tool-card--{tool['slug']} fade">
+          <div class="tool-stage">
+{(TOOL_ART_DIR / (tool['slug'] + '.svg')).read_text(encoding='utf-8').strip()}
           </div>
           <div class="tool-body">
             <p class="tool-audience">{escape(tool['audience'])}</p>
             <h3>{escape(tool['name'])}</h3>
             <p class="tool-question">{escape(tool['question'])}</p>
             <p>{escape(tool['body'])}</p>
-            {render_tag_group(tool['tags'])}
           </div>
         </article>
         """.rstrip()
-        for index, tool in enumerate(tools)
+        for tool in tools
     )
 
 
@@ -4395,7 +4398,7 @@ def render_research(data: dict[str, Any]) -> str:
       <div class="section-heading">
         <span class="eyebrow">AI Literacy Tools</span>
         <h2>Tools for thinking clearly about AI.</h2>
-        <p>Three original web tools that let students, school leaders, and teachers practice judging AI for themselves.</p>
+        <p>Four original web tools that let students, teachers, and school leaders practice judging AI for themselves.</p>
       </div>
       <div class="tool-grid">
         {render_ai_tools(AI_TOOLS)}
