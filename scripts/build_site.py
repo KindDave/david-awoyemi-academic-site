@@ -4400,8 +4400,7 @@ def render_research(data: dict[str, Any]) -> str:
       <div class="tool-grid">
         {render_ai_tools(AI_TOOLS)}
       </div>
-      <div class="tool-status">
-        <p><strong>Where they stand.</strong> These are first versions, built with AI assistance. They have not yet been tried with real users, and their measures are not validated. Screens show made-up sample data.</p>
+      <div class="tool-cta">
         <a class="button" href="contact.html">Ask about a pilot</a>
       </div>
     </div>
