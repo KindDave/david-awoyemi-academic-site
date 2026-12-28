@@ -662,6 +662,43 @@ RESEARCH_CASE_STUDIES = [
     },
 ]
 
+# Original AI literacy tools shown on the Research page. The first one is the lead card.
+AI_TOOLS = [
+    {
+        "name": "Polly Wants an A",
+        "audience": "Game for college students",
+        "question": "When should you believe an AI that always sounds sure?",
+        "body": "It is finals week, and your AI study partner is a parrot who writes fast, sounds certain, and is often wrong. Over five nights, players spend limited minutes checking Polly's claims, then state, hedge, or cut each one. The ending shows how well their confidence matched the facts.",
+        "tags": ["AI Literacy", "Higher Education", "Game-Based Learning"],
+        "image": "tool-polly-title.jpg",
+        "alt": "Title screen of Polly Wants an A: a red parrot in a graduation cap sits on a stack of books beside a laptop at night",
+        "width": 1600,
+        "height": 1000,
+    },
+    {
+        "name": "Principal's Desk",
+        "audience": "Team exercise for school leaders",
+        "question": "Does your leadership team agree about AI as much as you think?",
+        "body": "Each leader answers the same AI dilemmas in private and guesses how many teammates will match. The team then sees the gap between expected and actual agreement, talks it through, and writes shared rules.",
+        "tags": ["School Leadership", "AI Policy", "Decision Making"],
+        "image": "tool-principals-desk.jpg",
+        "alt": "Principal's Desk results screen with sample data: the team guessed 75 percent agreement and reached 17 percent",
+        "width": 1200,
+        "height": 900,
+    },
+    {
+        "name": "Vet It",
+        "audience": "Evaluation kit for schools",
+        "question": "What does an AI tool really do before it reaches students?",
+        "body": "A small team picks one AI tool and one job for it, and everyone runs the same short tests alone. They compare results, starting where they disagree, and print a decision record that others can check.",
+        "tags": ["AI Evaluation", "K-12", "Fairness Testing"],
+        "image": "tool-vet-it.jpg",
+        "alt": "Vet It comparison screen with sample data: three staff members rate the same AI tool differently",
+        "width": 1200,
+        "height": 888,
+    },
+]
+
 ABOUT_BIO = [
     "I am Idowu David Awoyemi, a Ph.D. candidate in Instructional Technology at the University of Alabama whose work bridges learning sciences, instructional design, and emerging technologies for more equitable educational experiences.",
     "Across research, teaching, and design practice, I build learning environments that are analytically rigorous, human-centered, and responsive to the realities of learners, instructors, and institutions.",
@@ -3348,6 +3385,7 @@ NAV_MENUS: dict[str, list[tuple[str, str]]] = {
         ("Core Roles", "core-roles"),
         ("Selected Case Studies", "selected-case-studies"),
         ("Current Project", "current-project"),
+        ("AI Literacy Tools", "ai-literacy-tools"),
     ],
     "teaching": [
         ("Teaching as Design", "teaching-as-design"),
@@ -4239,6 +4277,26 @@ def render_case_studies(cases: list[dict[str, Any]]) -> str:
     return "\n".join(html_blocks)
 
 
+def render_ai_tools(tools: list[dict[str, Any]]) -> str:
+    return "\n".join(
+        f"""
+        <article class="tool-card{' tool-card--lead' if index == 0 else ''} fade">
+          <div class="tool-media">
+            <img src="assets/images/{escape(tool['image'])}" alt="{escape(tool['alt'])}" width="{tool['width']}" height="{tool['height']}" loading="lazy" decoding="async">
+          </div>
+          <div class="tool-body">
+            <p class="tool-audience">{escape(tool['audience'])}</p>
+            <h3>{escape(tool['name'])}</h3>
+            <p class="tool-question">{escape(tool['question'])}</p>
+            <p>{escape(tool['body'])}</p>
+            {render_tag_group(tool['tags'])}
+          </div>
+        </article>
+        """.rstrip()
+        for index, tool in enumerate(tools)
+    )
+
+
 def render_research(data: dict[str, Any]) -> str:
     person = data["person"]
     role_cards = "\n".join(
@@ -4329,6 +4387,23 @@ def render_research(data: dict[str, Any]) -> str:
           </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section-inner">
+      <div class="section-heading">
+        <span class="eyebrow">AI Literacy Tools</span>
+        <h2>Tools for thinking clearly about AI.</h2>
+        <p>Three original web tools that let students, school leaders, and teachers practice judging AI for themselves.</p>
+      </div>
+      <div class="tool-grid">
+        {render_ai_tools(AI_TOOLS)}
+      </div>
+      <div class="tool-status">
+        <p><strong>Where they stand.</strong> These are first versions, built with AI assistance. They have not yet been tried with real users, and their measures are not validated. Screens show made-up sample data.</p>
+        <a class="button" href="contact.html">Ask about a pilot</a>
+      </div>
     </div>
   </section>
 
