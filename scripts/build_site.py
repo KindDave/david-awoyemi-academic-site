@@ -182,6 +182,12 @@ def learn_cover_html(cover: tuple[str, str] | None, asset_base: str) -> str:
     if not cover:
         return ""
     file_name, alt = cover
+    # An image supplied by the author (scripts/use_course_covers.py saves it beside the drawn
+    # cover, with the same name and a .jpg ending) takes the drawing's place. Its content is
+    # not known here, so it is marked as decoration: the course title follows straight after.
+    supplied = Path(file_name).with_suffix(".jpg").name
+    if (ROOT / "assets" / "images" / supplied).exists():
+        file_name, alt = supplied, ""
     return (
         f'<figure class="learn-card-media"><img src="{asset_base}assets/images/{file_name}" '
         f'alt="{escape(alt)}" loading="lazy" decoding="async"></figure>'

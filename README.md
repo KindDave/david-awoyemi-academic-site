@@ -78,6 +78,13 @@ block startup after an unclean shutdown). `powershell -File lms/scripts/deploy_s
 then adds the SCORM packages to the course "Interactive eLearning Modules" (ELEARN). Run it
 again after changing a package: activities are updated in place and attempts are kept.
 
+## Course card covers
+
+The Edukenda course cards use drawn covers made by `scripts/make_course_covers.py`. To use
+your own images instead, save them in `Website Images/Course Covers` (the read-me in that
+folder explains the file names) and run `python scripts/use_course_covers.py`. Add
+`--publish` to put them online, or `--reset` to return to the drawn covers.
+
 ## Suggested update loop
 
 1. Edit `David_CV.docx`.
