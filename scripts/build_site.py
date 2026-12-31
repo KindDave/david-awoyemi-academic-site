@@ -161,13 +161,21 @@ def load_learning_studio() -> list[dict[str, Any]]:
     return courses
 
 
-# Cover image for each course card: the title slide from that course's own
-# lesson videos, so the card shows the real course branding.
+# Cover image for each course card: an illustration of what the course is about. The
+# card underneath carries the code and title, so the covers hold pictures, not text.
+# They are drawn by scripts/make_course_covers.py.
 LEARN_COURSE_COVERS = {
-    "art-integrated-genai-literacy": ("learn-genai-101.jpg", "Title slide from the GENAI 101 lesson videos: Music Module Introduction"),
-    "id-553-intro-instructional-design": ("learn-id-553.jpg", "Title slide from the ID 553 lesson videos: What Is Instructional Design?"),
+    "art-integrated-genai-literacy": ("learn-cover-genai-101.svg", "Illustration: music notes and theatre masks on a stage, joined by a bright spark"),
+    "id-553-intro-instructional-design": ("learn-cover-id-553.svg", "Illustration: the five ADDIE phases in a cycle around a learner, beside storyboard cards and a pencil"),
 }
-LEARN_PLATFORM_COVER = ("learn-platform.jpg", "A published course page on Edukenda, showing the module structure and lesson list")
+LEARN_PLATFORM_COVER = ("learn-cover-platform.svg", "Illustration: course source files become a package, which is delivered to a learning platform window")
+
+
+def first_sentence(text: str, limit: int = 200) -> str:
+    """The opening sentence of a description, for cards where a full paragraph is too much."""
+    match = re.match(r"^(.+?[.!?])(?:\s|$)", text.strip())
+    sentence = match.group(1) if match else text.strip()
+    return sentence if len(sentence) <= limit else truncate_text(sentence, limit)
 
 
 def learn_cover_html(cover: tuple[str, str] | None, asset_base: str) -> str:
@@ -197,7 +205,7 @@ def render_learning_studio_cards(courses: list[dict[str, Any]], base: str, asset
           {learn_cover_html(LEARN_COURSE_COVERS.get(course['slug']), asset_base)}
           <span class="eyebrow">{escape(course['code'])}</span>
           <h3>{escape(course['title'])}</h3>
-          <p>{escape(truncate_text(course['description'], 260))}</p>
+          <p>{escape(first_sentence(course['description']))}</p>
           <p class="muted"><strong>For:</strong> {escape(course['audience'])}<br><strong>Time:</strong> {escape(course['duration'])}</p>
           <ul class="learn-facts">{''.join(f'<li>{escape(f)}</li>' for f in facts)}</ul>
           <div class="portfolio-links">

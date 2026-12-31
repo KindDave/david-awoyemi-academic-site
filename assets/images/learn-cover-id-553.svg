@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Illustration: the five ADDIE phases in a cycle around a learner, beside storyboard cards and a pencil">
+<title>Illustration: the five ADDIE phases in a cycle around a learner, beside storyboard cards and a pencil</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2147"/><stop offset="1" stop-color="#125a70"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="1.5"/></pattern><pattern id="gridbig" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0 H0 V200" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/></pattern><radialGradient id="glow" cx="31%" cy="52%" r="38%"><stop offset="0" stop-color="#9be7ff" stop-opacity=".28"/><stop offset="1" stop-color="#9be7ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<rect width="1280" height="720" fill="url(#grid)"/>
+<rect width="1280" height="720" fill="url(#gridbig)"/>
+<rect width="1280" height="720" fill="url(#glow)"/>
+<circle cx="400" cy="366" r="190" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="5"/>
+<polygon transform="translate(511.7 212.3) rotate(36.0)" points="-13,-15 16,0 -13,15" fill="#fff" opacity=".9"/>
+<polygon transform="translate(580.7 424.7) rotate(108.0)" points="-13,-15 16,0 -13,15" fill="#fff" opacity=".9"/>
+<polygon transform="translate(400.0 556.0) rotate(180.0)" points="-13,-15 16,0 -13,15" fill="#fff" opacity=".9"/>
+<polygon transform="translate(219.3 424.7) rotate(252.0)" points="-13,-15 16,0 -13,15" fill="#fff" opacity=".9"/>
+<polygon transform="translate(288.3 212.3) rotate(324.0)" points="-13,-15 16,0 -13,15" fill="#fff" opacity=".9"/>
+<circle cx="400.0" cy="182.0" r="60" fill="#051330" opacity=".3"/>
+<circle cx="400.0" cy="176.0" r="60" fill="#f6c453"/>
+<text x="400.0" y="197.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" fill="#13224d">A</text>
+<circle cx="580.7" cy="313.3" r="60" fill="#051330" opacity=".3"/>
+<circle cx="580.7" cy="307.3" r="60" fill="#4fd1c5"/>
+<text x="580.7" y="328.3" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" fill="#13224d">D</text>
+<circle cx="511.7" cy="525.7" r="60" fill="#051330" opacity=".3"/>
+<circle cx="511.7" cy="519.7" r="60" fill="#7aa7ff"/>
+<text x="511.7" y="540.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" fill="#13224d">D</text>
+<circle cx="288.3" cy="525.7" r="60" fill="#051330" opacity=".3"/>
+<circle cx="288.3" cy="519.7" r="60" fill="#ff8a70"/>
+<text x="288.3" y="540.7" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" fill="#13224d">I</text>
+<circle cx="219.3" cy="313.3" r="60" fill="#051330" opacity=".3"/>
+<circle cx="219.3" cy="307.3" r="60" fill="#b9e769"/>
+<text x="219.3" y="328.3" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" fill="#13224d">E</text>
+<circle cx="400" cy="366" r="84" fill="#fff" opacity=".1"/>
+<circle cx="400" cy="344" r="27" fill="#fff" opacity=".95"/>
+<path d="M350 420 C350 386 378 378 400 378 C422 378 450 386 450 420 Z" fill="#fff" opacity=".95"/>
+<g transform="translate(772 138) rotate(5)">
+<rect x="10" y="14" width="340" height="222" rx="18" fill="#051330" opacity=".35"/>
+<rect width="340" height="222" rx="18" fill="#ffffff"/>
+<path d="M0 46 V18 Q0 0 18 0 H322 Q340 0 340 18 V46 Z" fill="#e8eefc"/>
+<circle cx="26" cy="23" r="6.5" fill="#ff8a70"/><circle cx="48" cy="23" r="6.5" fill="#f6c453"/><circle cx="70" cy="23" r="6.5" fill="#4fd1c5"/>
+<rect x="24" y="66" width="134" height="104" rx="10" fill="#cfe3ff"/>
+<polygon points="34,160 76,110 102,140 120,122 148,160" fill="#7aa7ff"/>
+<circle cx="130" cy="90" r="11" fill="#f6c453"/>
+<rect x="176" y="72" width="140" height="12" rx="6.0" fill="#c5cfe6" opacity="1.0"/>
+<rect x="176" y="96" width="112" height="12" rx="6.0" fill="#c5cfe6" opacity="1.0"/>
+<rect x="176" y="120" width="130" height="12" rx="6.0" fill="#c5cfe6" opacity="1.0"/>
+<rect x="176" y="144" width="86" height="12" rx="6.0" fill="#c5cfe6" opacity="1.0"/>
+<rect x="24" y="190" width="292" height="10" rx="5.0" fill="#e3e8f4" opacity="1.0"/>
+</g>
+<g transform="translate(826 346) rotate(-6)">
+<rect x="10" y="14" width="350" height="238" rx="18" fill="#051330" opacity=".35"/>
+<rect width="350" height="238" rx="18" fill="#ffffff"/>
+<rect x="26" y="26" width="96" height="18" rx="9" fill="#ff8a70"/>
+<rect x="26" y="70" width="32" height="32" rx="9" fill="#4fd1c5"/>
+<path d="M34 86 l7 8 l13 -15" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="76" y="73" width="214" height="11" rx="5.5" fill="#c5cfe6" opacity="1.0"/>
+<rect x="76" y="90" width="138" height="8" rx="4.0" fill="#e3e8f4" opacity="1.0"/>
+<rect x="26" y="122" width="32" height="32" rx="9" fill="#4fd1c5"/>
+<path d="M34 138 l7 8 l13 -15" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="76" y="125" width="180" height="11" rx="5.5" fill="#c5cfe6" opacity="1.0"/>
+<rect x="76" y="142" width="138" height="8" rx="4.0" fill="#e3e8f4" opacity="1.0"/>
+<rect x="28" y="176" width="28" height="28" rx="8" fill="none" stroke="#b8c2da" stroke-width="4"/>
+<rect x="76" y="177" width="146" height="11" rx="5.5" fill="#c5cfe6" opacity="1.0"/>
+<rect x="76" y="194" width="138" height="8" rx="4.0" fill="#e3e8f4" opacity="1.0"/>
+</g>
+<g transform="translate(1136 474) rotate(38)">
+<rect x="-10" y="-176" width="34" height="306" rx="6" fill="#051330" opacity=".3"/>
+<rect x="-17" y="-190" width="34" height="34" rx="9" fill="#ff8a70"/>
+<rect x="-17" y="-160" width="34" height="14" fill="#c9cfdd"/>
+<rect x="-17" y="-146" width="34" height="232" fill="#f6c453"/>
+<rect x="-5" y="-146" width="10" height="232" fill="#d99a25"/>
+<polygon points="-17,86 17,86 0,132" fill="#f1dcb5"/>
+<polygon points="-6,116 6,116 0,132" fill="#13224d"/>
+</g>
+<path transform="translate(690 110) scale(0.26)" fill="#fff4d6" opacity="0.85" d="M0 -70 C8 -18 18 -8 70 0 C18 8 8 18 0 70 C-8 18 -18 8 -70 0 C-18 -8 -8 -18 0 -70 Z"/>
+<path transform="translate(742 612) scale(0.2)" fill="#ffffff" opacity="0.7" d="M0 -70 C8 -18 18 -8 70 0 C18 8 8 18 0 70 C-8 18 -18 8 -70 0 C-18 -8 -8 -18 0 -70 Z"/>
+<path transform="translate(120 96) scale(0.18)" fill="#ffffff" opacity="0.6" d="M0 -70 C8 -18 18 -8 70 0 C18 8 8 18 0 70 C-8 18 -18 8 -70 0 C-18 -8 -8 -18 0 -70 Z"/>
+</svg>
